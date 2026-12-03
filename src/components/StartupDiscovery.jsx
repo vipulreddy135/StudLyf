@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   computePopularityScore,
   FUNDING_STAGES,
@@ -94,13 +94,16 @@ export function StartupDiscovery({
 
   return (
     <section
-      id="discover"
-      className="scroll-mt-18 border-t border-b border-[#EAEAEA] bg-[#FAFAF8] py-18 sm:py-24"
+      data-nav-section="discover"
+      className="border-t border-b border-[#EAEAEA] bg-[#FAFAF8] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-[#EAEAEA] pb-10 md:flex-row md:items-end">
           <div className="max-w-3xl">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#F26522] uppercase">
+            <span
+              id="discover"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#D83290] uppercase"
+            >
               Discover Startups
             </span>
             <h1 className="mt-3 font-serif text-[36px] leading-[1.08] tracking-[-0.02em] text-[#000000] sm:text-[48px] lg:text-[54px]">
@@ -115,7 +118,7 @@ export function StartupDiscovery({
           <button
             type="button"
             onClick={onOpenFounderJoin}
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-[#F26522] px-5 py-3 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#dc5617]"
+            className="studylf-btn-primary inline-flex shrink-0 items-center gap-2 self-start rounded-lg px-5 py-3 text-[14.5px] font-semibold"
           >
             <span>Register Your Startup</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -137,7 +140,7 @@ export function StartupDiscovery({
                 }}
                 placeholder="Search startups, states, cities, industries, or founders..."
                 aria-label="Search startups"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2.5 pr-9 pl-10 text-[14.5px] text-[#16140F] placeholder:text-[#737373] focus:border-[#16140F] focus:bg-white focus:outline-none"
+                className="h-12 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-9 pl-10 text-[15px] text-[#16140F] placeholder:text-[#737373] focus:border-[#281058] focus:bg-white focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -148,14 +151,14 @@ export function StartupDiscovery({
                     onClearExternalCityFilter?.();
                   }}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#737373] hover:text-[#16140F]"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#737373] hover:text-[#281058]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            <div className="md:col-span-3">
+            <div className="relative md:col-span-3">
               <label htmlFor="stage-filter" className="sr-only">
                 Filter by funding stage
               </label>
@@ -166,7 +169,7 @@ export function StartupDiscovery({
                   setSelectedStage(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2.5 text-[14.5px] font-medium text-[#16140F] focus:border-[#16140F] focus:bg-white focus:outline-none"
+                className="h-12 w-full appearance-none rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-10 pl-4 text-[15px] font-medium text-[#16140F] focus:border-[#281058] focus:bg-white focus:outline-none"
               >
                 {FUNDING_STAGES.map((stage) => (
                   <option key={stage} value={stage}>
@@ -174,28 +177,28 @@ export function StartupDiscovery({
                   </option>
                 ))}
               </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
             </div>
 
-            <div className="md:col-span-3">
+            <div className="relative md:col-span-3">
               <label htmlFor="sort-startups" className="sr-only">
                 Sort startups
               </label>
-              <div className="relative">
-                <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
-                <select
-                  id="sort-startups"
-                  value={sortBy}
-                  onChange={(e) => {
-                    setSortBy(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2.5 pr-3.5 pl-10 text-[14.5px] font-medium text-[#16140F] focus:border-[#16140F] focus:bg-white focus:outline-none"
-                >
-                  <option value="popular">Sort: Popularity</option>
-                  <option value="stage">Funding Stage: Early to Late</option>
-                  <option value="name-asc">Name: A to Z</option>
-                </select>
-              </div>
+              <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#281058]" />
+              <select
+                id="sort-startups"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="h-12 w-full appearance-none rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-10 pl-10.5 text-[15px] font-medium text-[#16140F] focus:border-[#281058] focus:bg-white focus:outline-none"
+              >
+                <option value="popular">Sort: Popularity</option>
+                <option value="stage">Funding Stage: Early to Late</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
             </div>
           </div>
 
@@ -206,11 +209,10 @@ export function StartupDiscovery({
                 setSelectedCategory('All');
                 setCurrentPage(1);
               }}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                selectedCategory === 'All'
-                  ? 'bg-[#16140F] text-white'
-                  : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#16140F]/30'
-              }`}
+              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${selectedCategory === 'All'
+                ? 'bg-[#281058] text-white'
+                : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#281058]/35'
+                }`}
             >
               All Industries
             </button>
@@ -224,11 +226,10 @@ export function StartupDiscovery({
                     setSelectedCategory(category);
                     setCurrentPage(1);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                    active
-                      ? 'bg-[#F26522] text-white'
-                      : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#16140F]/30 hover:text-[#16140F]'
-                  }`}
+                  className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${active
+                    ? 'studylf-gradient-bg text-white'
+                    : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#281058]/35 hover:text-[#281058]'
+                    }`}
                 >
                   {category}
                 </button>
@@ -249,7 +250,7 @@ export function StartupDiscovery({
             <button
               type="button"
               onClick={resetFilters}
-              className="font-medium text-[#F26522] hover:underline"
+              className="font-medium text-[#D83290] hover:underline"
             >
               Reset all filters
             </button>
@@ -287,11 +288,11 @@ export function StartupDiscovery({
 
             {/* Clean Pagination Controls */}
             {totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-between border-t border-[#EAEAEA] pt-6">
+              <div className="mt-8 flex flex-col gap-3 border-t border-[#EAEAEA] pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs font-medium text-[#737373]">
                   Page {safePage} of {totalPages}
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     disabled={safePage <= 1}
@@ -306,11 +307,10 @@ export function StartupDiscovery({
                       key={pageNum}
                       type="button"
                       onClick={() => setCurrentPage(pageNum)}
-                      className={`h-8 w-8 rounded-lg text-xs font-semibold tabular-nums transition-colors ${
-                        pageNum === safePage
-                          ? 'bg-[#16140F] text-white'
-                          : 'border border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#16140F]'
-                      }`}
+                      className={`h-8 w-8 rounded-lg text-xs font-semibold tabular-nums transition-colors ${pageNum === safePage
+                        ? 'bg-[#16140F] text-white'
+                        : 'border border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#16140F]'
+                        }`}
                     >
                       {pageNum}
                     </button>

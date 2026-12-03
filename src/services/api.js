@@ -15,6 +15,16 @@ export function setStoredToken(token) {
   } catch {}
 }
 
+export class ApiRequestError extends Error {
+  constructor(message, { status, code, payload } = {}) {
+    super(message);
+    this.name = 'ApiRequestError';
+    this.status = status;
+    this.code = code;
+    this.payload = payload;
+  }
+}
+
 async function apiFetch(path, options = {}) {
   const token = getStoredToken();
   const headers = { ...(options.headers || {}) };
@@ -25,11 +35,20 @@ async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
+  const controller = new AbortController();
+  const timeoutMs = options.timeoutMs || 30000;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
   let res;
   try {
-    res = await fetch(path, { ...options, headers });
-  } catch {
-    throw new Error('Unable to connect to the server.');
+    res = await fetch(path, { ...options, headers, signal: controller.signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new ApiRequestError('Request timed out. Please try again.', { status: 408 });
+    }
+    throw new ApiRequestError('Unable to connect to the server.', { status: 0 });
+  } finally {
+    clearTimeout(timer);
   }
 
   const contentType = res.headers.get('content-type') || '';
@@ -43,19 +62,36 @@ async function apiFetch(path, options = {}) {
   }
 
   if (!res.ok) {
+    if (data?.code === 'AI_NOT_CONFIGURED') {
+      throw new ApiRequestError(data.error, {
+        status: res.status,
+        code: data.code,
+        payload: data,
+      });
+    }
     if (res.status === 503 || data?.code === 'BACKEND_UNAVAILABLE' || data?.code === 'DB_UNAVAILABLE') {
-      throw new Error('Unable to connect to the server.');
+      throw new ApiRequestError(data?.error || 'Unable to connect to the server.', {
+        status: res.status,
+        code: data?.code || 'SERVICE_UNAVAILABLE',
+        payload: data,
+      });
     }
     if (res.status === 401 && path.includes('/api/auth/login')) {
-      throw new Error('Incorrect email or password.');
+      throw new ApiRequestError('Incorrect email or password.', { status: 401 });
     }
     if (res.status === 400 && path.includes('/api/auth/login')) {
-      throw new Error('Please complete all required fields.');
+      throw new ApiRequestError('Please complete all required fields.', { status: 400 });
     }
     if (res.status >= 500) {
-      throw new Error('Something went wrong. Please try again.');
+      throw new ApiRequestError(data?.error || 'Something went wrong. Please try again.', {
+        status: res.status,
+      });
     }
-    throw new Error(data?.error || 'Something went wrong. Please try again.');
+    throw new ApiRequestError(data?.error || 'Something went wrong. Please try again.', {
+      status: res.status,
+      code: data?.code,
+      payload: data,
+    });
   }
   return data;
 }
@@ -63,16 +99,25 @@ async function apiFetch(path, options = {}) {
 export const api = {
   health: () => apiFetch('/api/health'),
   getStartups: (params = {}) => {
-    const qs = new URLSearchParams(params).toString();
+    const clean = Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')
+    );
+    const qs = new URLSearchParams(clean).toString();
     return apiFetch(`/api/startups${qs ? `?${qs}` : ''}`);
   },
   getOpportunities: () => apiFetch('/api/opportunities'),
+  reportStartup: (id, reason) =>
+    apiFetch(`/api/startups/${id}/report`, { method: 'POST', body: JSON.stringify({ reason }) }),
 
   // Auth
   register: (payload) =>
     apiFetch('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) =>
     apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  forgotPassword: (email) =>
+    apiFetch('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+  resetPassword: (payload) =>
+    apiFetch('/api/auth/reset-password', { method: 'POST', body: JSON.stringify(payload) }),
   me: () => apiFetch('/api/auth/me'),
 
   // File Uploads
@@ -87,9 +132,14 @@ export const api = {
     return `/api/documents/${docId}?token=${encodeURIComponent(token)}`;
   },
 
-  // Network Requests
+  // Network Requests & Mentor/Expert Workspace
   requestNetworkSession: (payload) =>
     apiFetch('/api/network/requests', { method: 'POST', body: JSON.stringify(payload) }),
+  getNetworkWorkspace: () => apiFetch('/api/network/workspace'),
+  updateNetworkProfile: (payload) =>
+    apiFetch('/api/network/profile', { method: 'PUT', body: JSON.stringify(payload) }),
+  respondNetworkRequest: (id, payload) =>
+    apiFetch(`/api/network/requests/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
 
   // Founder Workspace
   getFounderWorkspace: () => apiFetch('/api/founder/workspace'),
@@ -97,6 +147,15 @@ export const api = {
     apiFetch('/api/founder/startup', { method: 'PUT', body: JSON.stringify(payload) }),
   applyToInvestor: (payload) =>
     apiFetch('/api/founder/applications', { method: 'POST', body: JSON.stringify(payload) }),
+  respondApplicationInfo: (id, responseMessage) =>
+    apiFetch(`/api/founder/applications/${id}/respond`, {
+      method: 'POST',
+      body: JSON.stringify({ responseMessage }),
+    }),
+  withdrawApplication: (id) =>
+    apiFetch(`/api/founder/applications/${id}/withdraw`, { method: 'PATCH' }),
+  saveGrant: (grantId) => apiFetch(`/api/founder/grants/${grantId}/save`, { method: 'POST' }),
+  unsaveGrant: (grantId) => apiFetch(`/api/founder/grants/${grantId}/save`, { method: 'DELETE' }),
   applyToGrant: (grantId, payload) =>
     apiFetch(`/api/founder/grants/${grantId}/apply`, {
       method: 'POST',
@@ -106,6 +165,11 @@ export const api = {
     apiFetch(`/api/founder/assignments/${id}/submit`, {
       method: 'POST',
       body: JSON.stringify(payload),
+    }),
+  addAssignmentComment: (id, comment) =>
+    apiFetch(`/api/assignments/${id}/comments`, {
+      method: 'POST',
+      body: JSON.stringify({ comment }),
     }),
   respondMeetingFounder: (id, payload) =>
     apiFetch(`/api/founder/meetings/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
@@ -118,6 +182,11 @@ export const api = {
     apiFetch(`/api/investor/applications/${id}`, {
       method: 'PATCH',
       body: JSON.stringify(payload),
+    }),
+  requestApplicationInfo: (id, message) =>
+    apiFetch(`/api/investor/applications/${id}/request-info`, {
+      method: 'POST',
+      body: JSON.stringify({ message }),
     }),
   createShortlist: (name) =>
     apiFetch('/api/investor/shortlists', { method: 'POST', body: JSON.stringify({ name }) }),
@@ -133,11 +202,22 @@ export const api = {
     }),
   removeShortlistItem: (shortlistId, startupId) =>
     apiFetch(`/api/investor/shortlists/${shortlistId}/items/${startupId}`, { method: 'DELETE' }),
+  getShortlistExportUrl: (shortlistId) => {
+    const token = getStoredToken();
+    return `/api/investor/shortlists/${shortlistId}/export?token=${encodeURIComponent(token)}`;
+  },
   createOffer: (payload) =>
     apiFetch('/api/investor/offers', { method: 'POST', body: JSON.stringify(payload) }),
-  getOfferPdfUrl: (offerId) => {
+  withdrawOffer: (offerId, note) =>
+    apiFetch(`/api/investor/offers/${offerId}/withdraw`, {
+      method: 'PATCH',
+      body: JSON.stringify({ note }),
+    }),
+  getOfferPdfUrl: (offerId, inline = false) => {
     const token = getStoredToken();
-    return `/api/offers/${offerId}/pdf?token=${encodeURIComponent(token)}`;
+    return `/api/offers/${offerId}/pdf?token=${encodeURIComponent(token)}${
+      inline ? '&disposition=inline' : ''
+    }`;
   },
   createAssignment: (payload) =>
     apiFetch('/api/investor/assignments', { method: 'POST', body: JSON.stringify(payload) }),
@@ -148,12 +228,32 @@ export const api = {
   updateMeetingInvestor: (id, payload) =>
     apiFetch(`/api/investor/meetings/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
 
-  // Tags & AI
+  // Tags, Notifications & AI
   createTag: (payload) =>
     apiFetch('/api/tags', { method: 'POST', body: JSON.stringify(payload) }),
   updateTag: (id, payload) =>
     apiFetch(`/api/tags/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   deleteTag: (id) => apiFetch(`/api/tags/${id}`, { method: 'DELETE' }),
+  markNotificationRead: (id) => apiFetch(`/api/notifications/${id}/read`, { method: 'PATCH' }),
   runAiAssist: (payload) =>
     apiFetch('/api/ai/assist', { method: 'POST', body: JSON.stringify(payload) }),
+
+  // Admin Workspace
+  getAdminOverview: () => apiFetch('/api/admin/overview'),
+  verifyStartupAdmin: (id, status, note) =>
+    apiFetch(`/api/admin/startups/${id}/verify`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status, note }),
+    }),
+  verifyInvestorAdmin: (userId, verified) =>
+    apiFetch(`/api/admin/investors/${userId}/verify`, {
+      method: 'PATCH',
+      body: JSON.stringify({ verified }),
+    }),
+  createGrantAdmin: (payload) =>
+    apiFetch('/api/admin/grants', { method: 'POST', body: JSON.stringify(payload) }),
+  createDataSourceAdmin: (payload) =>
+    apiFetch('/api/admin/data-sources', { method: 'POST', body: JSON.stringify(payload) }),
+  retryEmailAdmin: (logId) =>
+    apiFetch(`/api/admin/email-logs/${logId}/retry`, { method: 'POST' }),
 };

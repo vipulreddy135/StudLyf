@@ -5,13 +5,16 @@ import { BrandLogo } from './BrandLogo';
 export function AboutSection({ onJoinFounder, onJoinInvestor }) {
   return (
     <section
-      id="about"
-      className="scroll-mt-18 border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
+      data-nav-section="about"
+      className="border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#737373] uppercase">
+            <span
+              id="about"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#737373] uppercase"
+            >
               About STUDYLF
             </span>
             <h2 className="mt-2 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px] lg:text-[46px]">
@@ -37,7 +40,7 @@ export function AboutSection({ onJoinFounder, onJoinInvestor }) {
 
             <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
               <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                <div className="h-1 w-8 rounded-full bg-[#F26522]" />
+                <div className="studylf-gradient-line h-1 w-8 rounded-full" />
                 <h3 className="mt-3 font-sans text-[15px] font-bold text-[#16140F]">
                   Clarity First
                 </h3>
@@ -81,7 +84,7 @@ export function AboutSection({ onJoinFounder, onJoinInvestor }) {
             <button
               type="button"
               onClick={onJoinFounder}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#F26522] px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#dc5617] sm:w-auto"
+              className="studylf-btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-[15px] font-semibold sm:w-auto"
             >
               <Rocket className="h-4.5 w-4.5" />
               <span>Join as a Founder</span>
@@ -90,9 +93,9 @@ export function AboutSection({ onJoinFounder, onJoinInvestor }) {
             <button
               type="button"
               onClick={onJoinInvestor}
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#16140F] px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-black sm:w-auto"
+              className="studylf-btn-secondary inline-flex w-full items-center justify-center gap-2.5 rounded-lg px-7 py-3.5 text-[15px] font-semibold sm:w-auto"
             >
-              <Briefcase className="h-4.5 w-4.5 text-[#F26522]" />
+              <Briefcase className="h-4.5 w-4.5 text-[#D83290]" />
               <span>Discover Investment Opportunities</span>
             </button>
           </div>

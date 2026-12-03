@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { LayoutDashboard, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
@@ -20,6 +20,7 @@ export function Navbar({
   onSignOut,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const topBarRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -27,6 +28,21 @@ export function Navbar({
       setMobileOpen(false);
     }
   }, [visible, mobileOpen]);
+
+  useEffect(() => {
+    if (!visible || !topBarRef.current) return;
+    const barEl = topBarRef.current;
+    const syncNavbarHeight = () => {
+      const h = Math.round(barEl.getBoundingClientRect().height) + 1;
+      if (h > 0) {
+        document.documentElement.style.setProperty('--navbar-height', `${h}px`);
+      }
+    };
+    syncNavbarHeight();
+    const ro = new ResizeObserver(syncNavbarHeight);
+    ro.observe(barEl);
+    return () => ro.disconnect();
+  }, [visible]);
 
   const handleNavClick = (e, sectionId) => {
     e.preventDefault();
@@ -45,12 +61,15 @@ export function Navbar({
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="fixed top-0 right-0 left-0 z-40 border-b border-[#EAEAEA] bg-[#FAFAF8]/95 shadow-[0_6px_24px_-16px_rgba(22,20,15,0.14)] backdrop-blur-md"
         >
-          <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div
+            ref={topBarRef}
+            className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+          >
             {/* Left: STUDYLF Logo */}
             <a
               href="#top"
               onClick={(e) => handleNavClick(e, 'top')}
-              className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522]"
+              className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#281058]"
               aria-label="STUDYLF Top"
             >
               <BrandLogo />
@@ -66,8 +85,8 @@ export function Navbar({
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.id)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative py-2 text-[14.5px] font-medium transition-colors focus:outline-none focus-visible:text-[#F26522] ${
-                      isActive ? 'font-semibold text-[#F26522]' : 'text-[#16140F]/80 hover:text-[#F26522]'
+                    className={`relative py-2 text-[14.5px] font-medium transition-colors focus:outline-none focus-visible:text-[#281058] ${
+                      isActive ? 'font-semibold text-[#281058]' : 'text-[#16140F]/80 hover:text-[#281058]'
                     }`}
                   >
                     {link.label}
@@ -75,7 +94,7 @@ export function Navbar({
                       <motion.span
                         layoutId="activeNavIndicator"
                         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#F26522]"
+                        className="studylf-gradient-line absolute right-0 bottom-0 left-0 h-[2.5px] rounded-full"
                       />
                     )}
                   </a>
@@ -83,20 +102,18 @@ export function Navbar({
               })}
             </nav>
 
-            {/* Right: Sign In / Join STUDYLF (or Workspace access when authenticated; Saved button removed) */}
+            {/* Right: Sign In / Join STUDYLF */}
             <div className="hidden items-center gap-2.5 lg:flex">
               {userSession ? (
                 <div className="flex items-center gap-3">
-                  {(userSession.role === 'investor' || userSession.role === 'founder') && (
+                  {['investor', 'founder', 'mentor', 'expert', 'admin'].includes(userSession.role) && (
                     <button
                       type="button"
                       onClick={onOpenWorkspace}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#F26522]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#281058] px-3.5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#D83290]"
                     >
                       <LayoutDashboard className="h-3.5 w-3.5" />
-                      <span>
-                        {userSession.role === 'investor' ? 'Investor Workspace' : 'Founder Workspace'}
-                      </span>
+                      <span className="capitalize">{userSession.role} Workspace</span>
                     </button>
                   )}
                   <span className="rounded-full border border-[#EAEAEA] bg-[#F5F5F0] px-3 py-1.5 text-[13px] font-medium text-[#16140F] capitalize">
@@ -105,7 +122,7 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={onSignOut}
-                    className="text-[14px] font-medium text-[#737373] transition-colors hover:text-[#16140F]"
+                    className="text-[14px] font-medium text-[#737373] transition-colors hover:text-[#281058]"
                   >
                     Sign Out
                   </button>
@@ -115,14 +132,14 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={() => onOpenAuth('signin')}
-                    className="rounded-lg px-3.5 py-2 text-[14.5px] font-medium text-[#16140F] transition-colors hover:bg-[#F5F5F0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16140F]"
+                    className="rounded-lg border border-transparent px-3.5 py-2 text-[14.5px] font-medium text-[#16140F] transition-colors hover:border-[#281058]/20 hover:bg-[#F5F1FA] hover:text-[#281058] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#281058]"
                   >
                     Sign In
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenAuth('founder')}
-                    className="rounded-lg bg-[#F26522] px-4.5 py-2.5 text-[14.5px] font-semibold text-white transition-all hover:bg-[#dc5617] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8]"
+                    className="studylf-btn-primary rounded-lg px-4.5 py-2.5 text-[14.5px] font-semibold"
                   >
                     Join STUDYLF
                   </button>
@@ -158,7 +175,7 @@ export function Navbar({
                       aria-current={isActive ? 'location' : undefined}
                       className={`rounded-lg px-3 py-2.5 text-[15px] font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#F26522]/10 font-semibold text-[#F26522]'
+                          ? 'bg-[#F5F1FA] font-semibold text-[#281058]'
                           : 'text-[#16140F] hover:bg-[#F5F5F0]'
                       }`}
                     >
@@ -171,16 +188,16 @@ export function Navbar({
               <div className="mt-4 flex flex-col gap-2.5 border-t border-[#EAEAEA] pt-4">
                 {userSession ? (
                   <div className="space-y-2.5">
-                    {(userSession.role === 'investor' || userSession.role === 'founder') && (
+                    {['investor', 'founder', 'mentor', 'expert', 'admin'].includes(userSession.role) && (
                       <button
                         type="button"
                         onClick={() => {
                           setMobileOpen(false);
                           onOpenWorkspace();
                         }}
-                        className="w-full rounded-lg bg-[#16140F] px-4 py-2.5 text-[14.5px] font-semibold text-white"
+                        className="w-full rounded-lg bg-[#281058] px-4 py-2.5 text-[14.5px] font-semibold text-white capitalize"
                       >
-                        Open {userSession.role === 'investor' ? 'Investor' : 'Founder'} Workspace
+                        Open {userSession.role} Workspace
                       </button>
                     )}
                     <div className="flex items-center justify-between px-1">
@@ -193,7 +210,7 @@ export function Navbar({
                           onSignOut();
                           setMobileOpen(false);
                         }}
-                        className="text-sm font-medium text-[#F26522]"
+                        className="text-sm font-medium text-[#D83290]"
                       >
                         Sign Out
                       </button>
@@ -207,7 +224,7 @@ export function Navbar({
                         setMobileOpen(false);
                         onOpenAuth('signin');
                       }}
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-white px-4 py-2.5 text-[15px] font-semibold text-[#16140F] transition-colors hover:bg-[#F5F5F0]"
+                      className="studylf-btn-secondary w-full rounded-lg px-4 py-2.5 text-[15px] font-semibold"
                     >
                       Sign In
                     </button>
@@ -217,7 +234,7 @@ export function Navbar({
                         setMobileOpen(false);
                         onOpenAuth('founder');
                       }}
-                      className="w-full rounded-lg bg-[#F26522] px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#dc5617]"
+                      className="studylf-btn-primary w-full rounded-lg px-4 py-2.5 text-[15px] font-semibold"
                     >
                       Join STUDYLF
                     </button>

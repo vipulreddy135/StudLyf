@@ -52,8 +52,8 @@ const FOUNDER_FEATURES = [
 export function FoundersSection({ onBringStartup }) {
   return (
     <section
-      id="founders"
-      className="scroll-mt-18 border-b border-[#EAEAEA] bg-[#FAFAF8] py-18 sm:py-24"
+      data-nav-section="founders"
+      className="border-b border-[#EAEAEA] bg-[#FAFAF8] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
@@ -64,9 +64,9 @@ export function FoundersSection({ onBringStartup }) {
               return (
                 <div
                   key={feature.title}
-                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#F26522]/40"
+                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#D83290]/40"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#F26522]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FDF2F8] text-[#D83290]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 font-sans text-[16px] font-bold text-[#16140F]">
@@ -82,7 +82,10 @@ export function FoundersSection({ onBringStartup }) {
 
           {/* Right Narrative + Blueprint + CTA */}
           <div className="order-1 lg:order-2 lg:col-span-5">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#F26522] uppercase">
+            <span
+              id="founders"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#D83290] uppercase"
+            >
               For Founders
             </span>
             <h2 className="mt-2 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px] lg:text-[46px]">
@@ -125,7 +128,7 @@ export function FoundersSection({ onBringStartup }) {
               <button
                 type="button"
                 onClick={onBringStartup}
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-[#F26522] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#dc5617] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522]"
+                className="studylf-btn-primary group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[15px] font-semibold"
               >
                 <span>Join as a Founder</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

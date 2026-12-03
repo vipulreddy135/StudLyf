@@ -6,7 +6,7 @@ export function BrandLogo({ size = 'md', showTag = false }) {
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <span
-        className={`relative inline-flex items-center justify-center rounded-[7px] bg-[#16140F] shadow-2xs ${
+        className={`relative inline-flex items-center justify-center rounded-[7px] bg-[#281058] shadow-2xs ${
           isLarge ? 'h-9 w-9' : 'h-8 w-8'
         }`}
         aria-hidden="true"
@@ -17,6 +17,13 @@ export function BrandLogo({ size = 'md', showTag = false }) {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
+          <defs>
+            <linearGradient id="studylf-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#7920A5" />
+              <stop offset="55%" stopColor="#D83290" />
+              <stop offset="100%" stopColor="#E87048" />
+            </linearGradient>
+          </defs>
           {/* Minimalist connected-ecosystem architectural mark */}
           <path
             d="M7 16.5L12 6.5L17 16.5"
@@ -31,9 +38,9 @@ export function BrandLogo({ size = 'md', showTag = false }) {
             strokeWidth="1.5"
             strokeLinecap="round"
           />
-          <circle cx="12" cy="6.2" r="2.1" fill="#F26522" />
-          <circle cx="7" cy="16.8" r="1.7" fill="#138808" />
-          <circle cx="17" cy="16.8" r="1.7" fill="#FFFFFF" />
+          <circle cx="12" cy="6.2" r="2.2" fill="url(#studylf-logo-grad)" />
+          <circle cx="7" cy="16.8" r="1.7" fill="#D83290" />
+          <circle cx="17" cy="16.8" r="1.7" fill="#E87048" />
         </svg>
       </span>
 

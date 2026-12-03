@@ -231,7 +231,7 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
           fromId,
           toId,
           d: buildCorridorPath(a, b, idx),
-          accent: idx % 2 === 0 ? '#F26522' : '#138808',
+          accent: idx % 2 === 0 ? '#281058' : '#D83290',
           delay: (idx * 0.4) % 3,
           duration: 3.6 + (idx % 3) * 0.7,
         };
@@ -558,17 +558,17 @@ export function InteractiveIndiaMap({
   const activeHighlightId = selectedState || hoveredState;
   const activeHighlightLoc = activeHighlightId ? STATE_BY_ID[activeHighlightId] : null;
   const activeHighlightAccent =
-    (activeHighlightId && STATE_HUB_METADATA[activeHighlightId]?.accent) || '#F26522';
+    (activeHighlightId && STATE_HUB_METADATA[activeHighlightId]?.accent) || '#281058';
 
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      {/* Subtle ambient saffron & green backdrop */}
+      {/* Subtle ambient purple & magenta backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-[660px] opacity-55 blur-3xl"
         style={{
           background:
-            'radial-gradient(circle at 44% 24%, rgba(242, 101, 34, 0.12), transparent 48%), radial-gradient(circle at 56% 78%, rgba(19, 136, 8, 0.1), transparent 50%)',
+            'radial-gradient(circle at 44% 24%, rgba(40, 16, 88, 0.11), transparent 48%), radial-gradient(circle at 56% 78%, rgba(216, 50, 144, 0.09), transparent 50%)',
         }}
       />
 
@@ -581,9 +581,9 @@ export function InteractiveIndiaMap({
       >
         <defs>
           <linearGradient id="india-surfaceGrad" x1="25%" y1="0%" x2="75%" y2="100%">
-            <stop offset="0%" stopColor="#FFF6F0" />
+            <stop offset="0%" stopColor="#F7F3FC" />
             <stop offset="48%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#F3FAF2" />
+            <stop offset="100%" stopColor="#FDF4F8" />
           </linearGradient>
         </defs>
 
@@ -607,7 +607,7 @@ export function InteractiveIndiaMap({
             <path
               d={activeHighlightLoc.path}
               transform="translate(0, -2.5)"
-              fill={activeHighlightAccent === '#138808' ? '#ECF7EB' : '#FFF1E8'}
+              fill={activeHighlightAccent === '#D83290' || activeHighlightAccent === '#E87048' ? '#FCECF5' : '#F3ECFB'}
               stroke={activeHighlightAccent}
               strokeWidth="1.6"
               strokeLinejoin="round"
@@ -667,7 +667,7 @@ export function InteractiveIndiaMap({
             <div className="w-[336px] rounded-[12px] border border-[#EAEAEA] bg-white p-4 shadow-[0_18px_40px_-12px_rgba(22,20,15,0.2)]">
               <div className="flex items-start justify-between gap-2 border-b border-[#EAEAEA] pb-2.5">
                 <div>
-                  <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#F26522] uppercase">
+                  <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#D83290] uppercase">
                     Headquarters State
                   </span>
                   <h3 className="font-serif text-[21px] leading-tight text-[#000000]">
@@ -712,7 +712,7 @@ export function InteractiveIndiaMap({
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`Visit ${st.name} official website`}
-                          className="shrink-0 rounded p-1 text-[#737373] transition-colors hover:text-[#F26522]"
+                          className="shrink-0 rounded p-1 text-[#737373] transition-colors hover:text-[#281058]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -728,7 +728,7 @@ export function InteractiveIndiaMap({
               <button
                 type="button"
                 onClick={() => handleStateClick(hoveredState)}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#F26522]"
+                className="studylf-btn-primary mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[12.5px] font-semibold"
               >
                 <span>View All Startups</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -784,7 +784,7 @@ export function InteractiveIndiaMap({
                   <button
                     type="button"
                     onClick={() => setSelectedState(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F26522] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Return to Complete India Map</span>
@@ -833,7 +833,7 @@ export function InteractiveIndiaMap({
                           setSelectedState(null);
                           onOpenFounderJoin?.();
                         }}
-                        className="rounded-lg bg-[#F26522] px-4.5 py-2.5 text-sm font-semibold text-white hover:bg-[#dc5617]"
+                        className="studylf-btn-primary rounded-lg px-4.5 py-2.5 text-sm font-semibold"
                       >
                         Register a Startup
                       </button>
@@ -891,7 +891,7 @@ export function InteractiveIndiaMap({
                             value={panelSort}
                             onChange={(e) => setPanelSort(e.target.value)}
                             aria-label="Sort startups"
-                            className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-3 pl-8.5 text-[13px] font-medium text-[#16140F] focus:border-[#16140F] focus:outline-none"
+                            className="w-full appearance-none rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-8 pl-9 text-[13px] font-medium text-[#16140F] focus:border-[#281058] focus:outline-none"
                           >
                             <option value="popular">Sort: Popularity</option>
                             <option value="stage">Sort: Stage</option>
@@ -906,8 +906,8 @@ export function InteractiveIndiaMap({
                           onClick={() => setPanelCategory('All')}
                           className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
                             panelCategory === 'All'
-                              ? 'bg-[#16140F] text-white'
-                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#16140F]/30'
+                              ? 'bg-[#281058] text-white'
+                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#281058]/30'
                           }`}
                         >
                           All
@@ -919,8 +919,8 @@ export function InteractiveIndiaMap({
                             onClick={() => setPanelCategory(cat)}
                             className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
                               panelCategory === cat
-                                ? 'bg-[#F26522] text-white'
-                                : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#16140F]/30'
+                                ? 'studylf-gradient-bg text-white'
+                                : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#281058]/30'
                             }`}
                           >
                             {cat}

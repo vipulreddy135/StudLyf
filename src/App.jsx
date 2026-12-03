@@ -10,6 +10,8 @@ import { OpportunitiesNetwork } from './components/OpportunitiesNetwork';
 import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
+import { ScrollDownHint } from './components/ScrollDownHint';
+import { ReelsSection } from './components/ReelsSection';
 
 const InvestorWorkspace = lazy(() =>
   import('./components/workspaces/InvestorWorkspace').then((m) => ({
@@ -19,6 +21,16 @@ const InvestorWorkspace = lazy(() =>
 const FounderWorkspace = lazy(() =>
   import('./components/workspaces/FounderWorkspace').then((m) => ({
     default: m.FounderWorkspace,
+  }))
+);
+const MentorExpertWorkspace = lazy(() =>
+  import('./components/workspaces/MentorExpertWorkspace').then((m) => ({
+    default: m.MentorExpertWorkspace,
+  }))
+);
+const AdminWorkspace = lazy(() =>
+  import('./components/workspaces/AdminWorkspace').then((m) => ({
+    default: m.AdminWorkspace,
   }))
 );
 
@@ -38,11 +50,21 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState(null);
   const [legalModalType, setLegalModalType] = useState(null);
   const [userSession, setUserSession] = useState(null);
-  const [workspaceOpen, setWorkspaceOpen] = useState(false);
+  const [workspaceOpen, setWorkspaceOpenState] = useState(false);
   const [cityFilter, setCityFilter] = useState('');
+
+  const setWorkspaceOpen = useCallback((open) => {
+    try {
+      localStorage.setItem('studylf_workspace_open', open ? '1' : '0');
+    } catch {
+      // Ignore storage failures
+    }
+    setWorkspaceOpenState(open);
+  }, []);
 
   // Scroll-triggered navigation: hidden at top while India Map Hero fills 100svh
   const heroRef = useRef(null);
+  const cleanupScrollCorrectionRef = useRef(null);
   const [navVisible, setNavVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('discover');
 
@@ -72,9 +94,17 @@ export default function App() {
       api
         .me()
         .then((res) => {
-          if (res?.user) setUserSession(res.user);
+          if (res?.user) {
+            setUserSession(res.user);
+            if (localStorage.getItem('studylf_workspace_open') === '1') {
+              setWorkspaceOpenState(true);
+            }
+          }
         })
-        .catch(() => setStoredToken(''));
+        .catch(() => {
+          setStoredToken('');
+          localStorage.removeItem('studylf_workspace_open');
+        });
     }
   }, [refreshPublicData]);
 
@@ -99,7 +129,9 @@ export default function App() {
   useEffect(() => {
     if (workspaceOpen) return;
     const observedIds = ['discover', 'investors', 'founders', 'opportunities', 'about'];
-    const sectionEls = observedIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const sectionEls = observedIds
+      .map((id) => document.querySelector(`[data-nav-section="${id}"]`))
+      .filter(Boolean);
     if (sectionEls.length === 0) return;
 
     const sectionObserver = new IntersectionObserver(
@@ -108,9 +140,9 @@ export default function App() {
         if (visibleEntries.length === 0) return;
 
         visibleEntries.sort(
-          (a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top)
+          (a, b) => Math.abs(a.boundingClientRect.top - 105) - Math.abs(b.boundingClientRect.top - 105)
         );
-        const topId = visibleEntries[0].target.id;
+        const topId = visibleEntries[0].target.getAttribute('data-nav-section');
         if (NAV_SECTION_IDS.includes(topId)) {
           setActiveSection(topId);
         } else if (topId === 'opportunities') {
@@ -118,21 +150,164 @@ export default function App() {
         }
       },
       {
-        rootMargin: '-28% 0px -52% 0px',
+        rootMargin: '-110px 0px -55% 0px',
         threshold: 0,
       }
     );
 
     sectionEls.forEach((el) => sectionObserver.observe(el));
-    return () => sectionObserver.disconnect();
+
+    const handleBottomCheck = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        setActiveSection('about');
+      }
+    };
+    window.addEventListener('scroll', handleBottomCheck, { passive: true });
+
+    return () => {
+      sectionObserver.disconnect();
+      window.removeEventListener('scroll', handleBottomCheck);
+    };
   }, [workspaceOpen]);
 
-  const handleNavigateSection = useCallback((sectionId) => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const target = document.getElementById(sectionId);
+  const scrollToSection = useCallback((sectionId, { behavior = 'smooth', updateHistory = true } = {}) => {
+    const cleanId = (sectionId || 'top').replace(/^#/, '');
+    const target = document.getElementById(cleanId);
     if (!target) return;
-    target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+
+    const targetHash = cleanId === 'top' ? '' : `#${cleanId}`;
+    if (updateHistory && window.location.hash !== targetHash) {
+      const nextUrl = targetHash || window.location.pathname + window.location.search;
+      window.history.pushState({ sectionId: cleanId }, '', nextUrl);
+    }
+
+    if (NAV_SECTION_IDS.includes(cleanId)) {
+      setActiveSection(cleanId);
+    } else if (cleanId === 'opportunities') {
+      setActiveSection('founders');
+    }
+
+    cleanupScrollCorrectionRef.current?.();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const effectiveBehavior = prefersReduced ? 'auto' : behavior;
+    let settled = effectiveBehavior === 'auto';
+    let userInterrupted = false;
+
+    const cancelAll = () => {
+      userInterrupted = true;
+      ro.disconnect();
+      window.removeEventListener('wheel', cancelAll);
+      window.removeEventListener('touchstart', cancelAll);
+      window.removeEventListener('keydown', onKeyInterrupt);
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('scroll', onScrollDebounce);
+      clearTimeout(scrollDebounceTimer);
+      clearTimeout(idleDisconnectTimer);
+    };
+
+    const onKeyInterrupt = (e) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+        cancelAll();
+      }
+    };
+
+    let scrollDebounceTimer = null;
+    let idleDisconnectTimer = null;
+
+    const getExpectedTop = () => {
+      if (cleanId === 'top') return 0;
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--navbar-height');
+      const navH = Number.parseFloat(raw) || 73;
+      return navH + 32;
+    };
+
+    const realignIfShifted = () => {
+      if (userInterrupted || !settled) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const expectedTop = getExpectedTop();
+      const diff = target.getBoundingClientRect().top - expectedTop;
+      const currentY = window.scrollY;
+      // Skip adjustment if section is near page bottom and already clamped at maxScroll
+      const atBottomClamp = diff > 0 && currentY >= maxScroll - 2;
+      if (Math.abs(diff) > 3 && !atBottomClamp) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    };
+
+    const onScrollEnd = () => {
+      settled = true;
+      realignIfShifted();
+    };
+
+    const onScrollDebounce = () => {
+      if (settled) return;
+      clearTimeout(scrollDebounceTimer);
+      scrollDebounceTimer = setTimeout(() => {
+        settled = true;
+        realignIfShifted();
+      }, 140);
+    };
+
+    const mainEl = document.querySelector('main') || document.body;
+    const ro = new ResizeObserver(() => {
+      if (userInterrupted) return;
+      realignIfShifted();
+      clearTimeout(idleDisconnectTimer);
+      idleDisconnectTimer = setTimeout(cancelAll, 500);
+    });
+    ro.observe(mainEl);
+
+    window.addEventListener('wheel', cancelAll, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelAll, { passive: true, once: true });
+    window.addEventListener('keydown', onKeyInterrupt, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    window.addEventListener('scroll', onScrollDebounce, { passive: true });
+    idleDisconnectTimer = setTimeout(cancelAll, 1800);
+
+    cleanupScrollCorrectionRef.current = cancelAll;
+
+    target.scrollIntoView({ behavior: effectiveBehavior, block: 'start' });
+    if (effectiveBehavior === 'auto') {
+      requestAnimationFrame(() => realignIfShifted());
+    }
   }, []);
+
+  const handleNavigateSection = useCallback(
+    (sectionId) => {
+      scrollToSection(sectionId, { behavior: 'smooth', updateHistory: true });
+    },
+    [scrollToSection]
+  );
+
+  // Sync direct #hash URL on load/refresh, workspace exit, and browser Back/Forward
+  useEffect(() => {
+    if (workspaceOpen) return;
+
+    const syncFromHash = (behavior = 'auto') => {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId) {
+        requestAnimationFrame(() => {
+          scrollToSection(hashId, { behavior, updateHistory: false });
+        });
+      }
+    };
+
+    syncFromHash('auto');
+
+    const onHistoryChange = () => {
+      const hashId = window.location.hash.replace(/^#/, '') || 'top';
+      scrollToSection(hashId, { behavior: 'smooth', updateHistory: false });
+    };
+
+    window.addEventListener('hashchange', onHistoryChange);
+    window.addEventListener('popstate', onHistoryChange);
+    return () => {
+      window.removeEventListener('hashchange', onHistoryChange);
+      window.removeEventListener('popstate', onHistoryChange);
+      cleanupScrollCorrectionRef.current?.();
+    };
+  }, [workspaceOpen, scrollToSection]);
 
   const handleViewDetails = useCallback((startup) => {
     setSelectedStartup(startup);
@@ -152,7 +327,7 @@ export default function App() {
     setStoredToken(token);
     setUserSession(user);
     refreshPublicData();
-    if (user.role === 'investor' || user.role === 'founder') {
+    if (['investor', 'founder', 'mentor', 'expert', 'admin'].includes(user.role)) {
       setWorkspaceOpen(true);
     }
   };
@@ -175,7 +350,6 @@ export default function App() {
       >
         <InvestorWorkspace
           user={userSession}
-          startups={startups}
           onCloseWorkspace={() => setWorkspaceOpen(false)}
           onSignOut={handleSignOut}
           onViewStartup={handleViewDetails}
@@ -199,6 +373,43 @@ export default function App() {
           onCloseWorkspace={() => setWorkspaceOpen(false)}
           onSignOut={handleSignOut}
           onStartupUpdated={refreshPublicData}
+        />
+      </Suspense>
+    );
+  }
+
+  if (workspaceOpen && (userSession?.role === 'mentor' || userSession?.role === 'expert')) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FAFAF8] text-sm text-[#737373]">
+            Loading {userSession.role === 'mentor' ? 'Mentor' : 'Expert'} Workspace...
+          </div>
+        }
+      >
+        <MentorExpertWorkspace
+          user={userSession}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+        />
+      </Suspense>
+    );
+  }
+
+  if (workspaceOpen && userSession?.role === 'admin') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FAFAF8] text-sm text-[#737373]">
+            Loading Admin Operations Workspace...
+          </div>
+        }
+      >
+        <AdminWorkspace
+          user={userSession}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+          onDataUpdated={refreshPublicData}
         />
       </Suspense>
     );
@@ -285,7 +496,10 @@ export default function App() {
           }}
         />
 
-        {/* 6. About STUDYLF */}
+        {/* 6. Curated 9:16 Reels */}
+        <ReelsSection />
+
+        {/* 7. About STUDYLF */}
         <AboutSection
           onJoinFounder={() => setAuthModalMode('founder')}
           onJoinInvestor={() => setAuthModalMode('investor')}
@@ -296,6 +510,8 @@ export default function App() {
         onOpenInfo={(type) => setLegalModalType(type)}
         onNavigateSection={handleNavigateSection}
       />
+
+      <ScrollDownHint />
 
       {/* Modals */}
       <StartupDetailModal

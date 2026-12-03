@@ -2,37 +2,111 @@ import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
 import { db } from '../db.js';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function getEmailProviderConfig() {
   if (process.env.RESEND_API_KEY) {
-    return { configured: true, provider: 'resend' };
+    return {
+      configured: true,
+      provider: 'resend',
+      from: process.env.RESEND_FROM || 'STUDYLF <onboarding@resend.dev>',
+    };
   }
   if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-    return { configured: true, provider: 'smtp' };
+    return {
+      configured: true,
+      provider: 'smtp',
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT || 587),
+      from: process.env.SMTP_FROM || process.env.SMTP_USER,
+    };
   }
   return {
     configured: false,
     provider: null,
-    requiredEnv: ['RESEND_API_KEY (or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS)'],
+    requiredEnv: ['RESEND_API_KEY (and RESEND_FROM)', 'or SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM'],
   };
 }
 
-export async function sendTransactionalEmail({ to, subject, text, html, attachments = [] }) {
-  const cfg = getEmailProviderConfig();
-  if (!cfg.configured) {
-    return {
-      sent: false,
-      status: 'not_configured',
+function logEmailAttempt({
+  userId = null,
+  recipientEmail,
+  eventType = 'notification',
+  subject,
+  provider,
+  status,
+  providerMessageId = null,
+  errorMessage = null,
+}) {
+  const id = `eml-${crypto.randomUUID()}`;
+  const now = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO email_logs (
+      id, user_id, recipient_email, event_type, subject, provider, status,
+      provider_message_id, error_message, attempt_count, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+  `).run(
+    id,
+    userId,
+    recipientEmail || '',
+    eventType,
+    subject,
+    provider || null,
+    status,
+    providerMessageId,
+    errorMessage,
+    now,
+    now
+  );
+  return id;
+}
+
+export async function sendTransactionalEmail({
+  userId = null,
+  eventType = 'notification',
+  to,
+  subject,
+  text,
+  html,
+  attachments = [],
+}) {
+  if (!to || typeof to !== 'string' || !EMAIL_RE.test(to.trim())) {
+    const error = 'Invalid recipient email address.';
+    const logId = logEmailAttempt({
+      userId,
+      recipientEmail: String(to || ''),
+      eventType,
+      subject,
       provider: null,
-      error:
-        'Email provider not configured. Set RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS in environment variables.',
-    };
+      status: 'failed',
+      errorMessage: error,
+    });
+    return { sent: false, status: 'failed', provider: null, logId, error };
+  }
+
+  const recipient = to.trim();
+  const cfg = getEmailProviderConfig();
+
+  if (!cfg.configured) {
+    const error =
+      'Email provider not configured. Set RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS on the server.';
+    const logId = logEmailAttempt({
+      userId,
+      recipientEmail: recipient,
+      eventType,
+      subject,
+      provider: null,
+      status: 'not_configured',
+      errorMessage: error,
+    });
+    return { sent: false, status: 'not_configured', provider: null, logId, error };
   }
 
   try {
     if (cfg.provider === 'resend') {
       const payload = {
-        from: process.env.RESEND_FROM || 'STUDYLF <onboarding@resend.dev>',
-        to: [to],
+        from: cfg.from,
+        to: [recipient],
         subject,
         text,
         html: html || `<p>${text.replace(/\n/g, '<br/>')}</p>`,
@@ -45,6 +119,8 @@ export async function sendTransactionalEmail({ to, subject, text, html, attachme
             : Buffer.from(att.content).toString('base64'),
         }));
       }
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -52,21 +128,39 @@ export async function sendTransactionalEmail({ to, subject, text, html, attachme
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
-      });
-      const data = await res.json();
+        signal: controller.signal,
+      }).finally(() => clearTimeout(timeout));
+
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        return {
-          sent: false,
-          status: 'failed',
+        const error = data.message || `Resend API error (${res.status})`;
+        const logId = logEmailAttempt({
+          userId,
+          recipientEmail: recipient,
+          eventType,
+          subject,
           provider: 'resend',
-          error: data.message || `Resend API error (${res.status})`,
-        };
+          status: 'failed',
+          errorMessage: error,
+        });
+        return { sent: false, status: 'failed', provider: 'resend', logId, error };
       }
+
+      const logId = logEmailAttempt({
+        userId,
+        recipientEmail: recipient,
+        eventType,
+        subject,
+        provider: 'resend',
+        status: 'sent',
+        providerMessageId: data.id || null,
+      });
       return {
         sent: true,
         status: 'sent',
         provider: 'resend',
         messageId: data.id || null,
+        logId,
       };
     }
 
@@ -78,15 +172,27 @@ export async function sendTransactionalEmail({ to, subject, text, html, attachme
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
     });
 
     const info = await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to,
+      from: cfg.from,
+      to: recipient,
       subject,
       text,
       html: html || `<p>${text.replace(/\n/g, '<br/>')}</p>`,
       attachments,
+    });
+
+    const logId = logEmailAttempt({
+      userId,
+      recipientEmail: recipient,
+      eventType,
+      subject,
+      provider: 'smtp',
+      status: 'sent',
+      providerMessageId: info.messageId || null,
     });
 
     return {
@@ -94,14 +200,20 @@ export async function sendTransactionalEmail({ to, subject, text, html, attachme
       status: 'sent',
       provider: 'smtp',
       messageId: info.messageId || null,
+      logId,
     };
   } catch (err) {
-    return {
-      sent: false,
-      status: 'failed',
+    const error = err instanceof Error ? err.message : 'Email delivery failed';
+    const logId = logEmailAttempt({
+      userId,
+      recipientEmail: recipient,
+      eventType,
+      subject,
       provider: cfg.provider,
-      error: err instanceof Error ? err.message : 'Email delivery failed',
-    };
+      status: 'failed',
+      errorMessage: error,
+    });
+    return { sent: false, status: 'failed', provider: cfg.provider, logId, error };
   }
 }
 
@@ -115,6 +227,8 @@ export async function createNotificationAndEmail({
 }) {
   const emailResult = recipientEmail
     ? await sendTransactionalEmail({
+        userId,
+        eventType: type,
         to: recipientEmail,
         subject: `[STUDYLF] ${title}`,
         text: body,

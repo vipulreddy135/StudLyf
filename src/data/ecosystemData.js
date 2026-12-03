@@ -552,7 +552,7 @@ export const STATE_HUB_METADATA = {
   ka: {
     id: 'ka',
     name: 'Karnataka',
-    accent: '#F26522',
+    accent: '#281058',
     lat: 12.9716,
     lon: 77.5946,
     labelOffset: { dx: 11, dy: 4, anchor: 'start' },
@@ -582,7 +582,7 @@ export const STATE_HUB_METADATA = {
   hr: {
     id: 'hr',
     name: 'Haryana',
-    accent: '#F26522',
+    accent: '#D83290',
     lat: 28.4595,
     lon: 77.0266,
     labelOffset: { dx: -11, dy: 4, anchor: 'end' },
@@ -592,7 +592,7 @@ export const STATE_HUB_METADATA = {
   dl: {
     id: 'dl',
     name: 'Delhi',
-    accent: '#F26522',
+    accent: '#281058',
     lat: 28.6139,
     lon: 77.209,
     labelOffset: { dx: 11, dy: -6, anchor: 'start' },
@@ -632,7 +632,7 @@ export const STATE_HUB_METADATA = {
   rj: {
     id: 'rj',
     name: 'Rajasthan',
-    accent: '#F26522',
+    accent: '#D83290',
     lat: 26.9124,
     lon: 75.7873,
     labelOffset: { dx: -11, dy: -4, anchor: 'end' },
@@ -642,7 +642,7 @@ export const STATE_HUB_METADATA = {
   kl: {
     id: 'kl',
     name: 'Kerala',
-    accent: '#F26522',
+    accent: '#281058',
     lat: 9.9312,
     lon: 76.2673,
     labelOffset: { dx: -11, dy: 6, anchor: 'end' },
@@ -652,7 +652,7 @@ export const STATE_HUB_METADATA = {
   wb: {
     id: 'wb',
     name: 'West Bengal',
-    accent: '#F26522',
+    accent: '#E87048',
     lat: 22.5726,
     lon: 88.3639,
     labelOffset: { dx: 11, dy: 6, anchor: 'start' },
@@ -703,7 +703,7 @@ export const VERIFIED_STARTUPS = Object.values(STARTUP_DATABASE_BY_STATE)
       .map((w) => w[0])
       .join('')
       .toUpperCase(),
-    accent: STATE_HUB_METADATA[item.stateId]?.accent || '#F26522',
+    accent: STATE_HUB_METADATA[item.stateId]?.accent || '#281058',
     fundingAsk: item.stage,
     featuredRank: idx + 1,
     problem: `Addressing large-scale market inefficiencies from its ${item.headquarters}, ${item.stateName} headquarters.`,

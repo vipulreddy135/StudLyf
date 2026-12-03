@@ -51,14 +51,17 @@ const INVESTOR_FEATURES = [
 export function InvestorsSection({ savedStartups, onViewDetails, onJoinInvestor }) {
   return (
     <section
-      id="investors"
-      className="scroll-mt-18 border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
+      data-nav-section="investors"
+      className="border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Narrative + Watchlist Preview + CTA */}
           <div className="lg:col-span-5">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#138808] uppercase">
+            <span
+              id="investors"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#281058] uppercase"
+            >
               For Investors
             </span>
             <h2 className="mt-2 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px] lg:text-[46px]">
@@ -73,7 +76,7 @@ export function InvestorsSection({ savedStartups, onViewDetails, onJoinInvestor 
             <div className="mt-7 rounded-xl border border-[#EAEAEA] bg-white p-5">
               <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
                 <div className="flex items-center gap-2">
-                  <Bookmark className="h-4 w-4 text-[#F26522]" />
+                  <Bookmark className="h-4 w-4 text-[#D83290]" />
                   <span className="text-[13.5px] font-semibold text-[#16140F]">
                     Saved Startups Watchlist
                   </span>
@@ -101,7 +104,7 @@ export function InvestorsSection({ savedStartups, onViewDetails, onJoinInvestor 
                       <button
                         type="button"
                         onClick={() => onViewDetails(item)}
-                        className="text-[12.5px] font-semibold text-[#F26522] hover:underline"
+                        className="text-[12.5px] font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
                       >
                         Profile
                       </button>
@@ -115,10 +118,10 @@ export function InvestorsSection({ savedStartups, onViewDetails, onJoinInvestor 
               <button
                 type="button"
                 onClick={onJoinInvestor}
-                className="group inline-flex items-center gap-2.5 rounded-lg bg-[#16140F] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16140F]"
+                className="studylf-btn-primary group inline-flex items-center gap-2.5 rounded-lg px-6 py-3.5 text-[15px] font-semibold"
               >
                 <span>Discover Investment Opportunities</span>
-                <ArrowRight className="h-4 w-4 text-[#F26522] transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>
           </div>
@@ -130,9 +133,9 @@ export function InvestorsSection({ savedStartups, onViewDetails, onJoinInvestor 
               return (
                 <div
                   key={feature.title}
-                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#138808]/35"
+                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#281058]/35"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#138808]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#F5F1FA] text-[#281058]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 font-sans text-[16px] font-bold text-[#16140F]">

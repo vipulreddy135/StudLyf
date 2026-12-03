@@ -95,7 +95,7 @@ export function StartupDetailModal({
               href={startup.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#16140F] hover:text-[#F26522] hover:underline"
+              className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#16140F] hover:text-[#281058] hover:underline"
             >
               <Globe className="h-3.5 w-3.5 text-[#138808]" />
               <span>{startup.website.replace(/^https?:\/\/(www\.)?/, '')}</span>
@@ -115,7 +115,7 @@ export function StartupDetailModal({
             Headquarters
           </span>
           <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#16140F]">
-            <MapPin className="h-3.5 w-3.5 text-[#F26522]" />
+            <MapPin className="h-3.5 w-3.5 text-[#D83290]" />
             {startup.location}
           </p>
         </div>
@@ -134,7 +134,7 @@ export function StartupDetailModal({
         {(startup.businessModel || startup.fundingRequirements) && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-              <h4 className="text-xs font-semibold tracking-wider text-[#F26522] uppercase">
+              <h4 className="text-xs font-semibold tracking-wider text-[#281058] uppercase">
                 Business Model
               </h4>
               <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
@@ -189,7 +189,7 @@ export function StartupDetailModal({
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F26522] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#dc5617]"
+                className="studylf-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
               >
                 <Send className="h-4 w-4" />
                 <span>Save to Shortlist</span>
@@ -204,11 +204,11 @@ export function StartupDetailModal({
             onClick={() => onToggleSave(startup.id)}
             className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
               isSaved
-                ? 'border-[#F26522]/40 bg-[#F26522]/10 text-[#F26522]'
-                : 'border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#16140F]'
+                ? 'border-[#D83290]/40 bg-[#FDF2F8] text-[#D83290]'
+                : 'border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#281058]'
             }`}
           >
-            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#F26522]' : ''}`} />
+            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#D83290]' : ''}`} />
             <span>{isSaved ? 'Saved in Shortlist' : 'Save Startup'}</span>
           </button>
 
@@ -216,9 +216,9 @@ export function StartupDetailModal({
             <button
               type="button"
               onClick={() => setShowConnectForm(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#281058] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D83290]"
             >
-              <Send className="h-4 w-4 text-[#F26522]" />
+              <Send className="h-4 w-4 text-[#E87048]" />
               <span>Shortlist / Connect</span>
             </button>
           ) : (
@@ -284,10 +284,14 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
   const [profileDescription, setProfileDescription] = useState('');
   const [availability, setAvailability] = useState('');
   const [linkedin, setLinkedin] = useState('');
+  const [resetMode, setResetMode] = useState('none'); // 'none' | 'forgot' | 'reset'
+  const [resetToken, setResetToken] = useState('');
+  const [newResetPassword, setNewResetPassword] = useState('');
 
   useEffect(() => {
     setError('');
     setSuccessMsg('');
+    setResetMode('none');
     if (mode === 'signin') setActiveTab('signin');
     else if (mode === 'investor') setActiveTab('investor');
     else if (mode === 'mentor' || mode === 'expert') {
@@ -384,7 +388,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
       maxWidth="max-w-2xl"
     >
       <div className="pr-8">
-        <span className="text-xs font-semibold tracking-[0.14em] text-[#F26522] uppercase">
+        <span className="text-xs font-semibold tracking-[0.14em] text-[#D83290] uppercase">
           STUDYLF Platform Access
         </span>
         <h3 className="mt-1 font-serif text-3xl text-[#000000]">
@@ -413,11 +417,10 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               setActiveTab(tab.id);
               setError('');
             }}
-            className={`rounded-lg py-2 text-xs font-semibold transition-colors sm:text-[13px] ${
-              activeTab === tab.id
-                ? 'bg-[#16140F] text-white'
-                : 'text-[#737373] hover:text-[#16140F]'
-            }`}
+            className={`rounded-lg py-2 text-xs font-semibold transition-colors sm:text-[13px] ${activeTab === tab.id
+              ? 'bg-[#16140F] text-white'
+              : 'text-[#737373] hover:text-[#16140F]'
+              }`}
           >
             {tab.label}
           </button>
@@ -436,65 +439,202 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
       )}
 
       {activeTab === 'signin' ? (
-        <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
-          <div className="rounded-lg border border-[#EAEAEA] bg-white p-3.5 text-xs text-[#737373]">
-            <p className="font-semibold text-[#16140F]">Demo Evaluation Accounts:</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('investor@studylf.in');
-                  setPassword('Studylf@2026');
+        resetMode !== 'none' ? (
+          <div className="mt-6 space-y-4">
+            {resetMode === 'forgot' ? (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setSubmitting(true);
+                  setError('');
+                  setSuccessMsg('');
+                  try {
+                    const res = await api.forgotPassword(email.trim());
+                    setSuccessMsg(
+                      res.message ||
+                      'If that account exists, a password reset email has been dispatched.'
+                    );
+                    setResetMode('reset');
+                  } catch (err) {
+                    setError(err.message);
+                  } finally {
+                    setSubmitting(false);
+                  }
                 }}
-                className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#F26522]"
+                className="space-y-3"
               >
-                Fill Investor (investor@studylf.in)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail('founder@studylf.in');
-                  setPassword('Studylf@2026');
+                <p className="text-xs text-[#737373]">
+                  Enter your account email. Requires configured SMTP or Resend delivery on the
+                  server to dispatch reset tokens.
+                </p>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Account email"
+                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                />
+                <div className="flex gap-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex-1 rounded-lg bg-[#16140F] py-2.5 text-sm font-semibold text-white"
+                  >
+                    {submitting ? 'Sending...' : 'Send Reset Token'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setResetMode('reset')}
+                    className="rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-xs font-semibold"
+                  >
+                    Have Token?
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setSubmitting(true);
+                  setError('');
+                  setSuccessMsg('');
+                  try {
+                    await api.resetPassword({
+                      email: email.trim(),
+                      token: resetToken.trim(),
+                      newPassword: newResetPassword,
+                    });
+                    setSuccessMsg('Password updated. You can sign in now.');
+                    setResetMode('none');
+                    setResetToken('');
+                    setNewResetPassword('');
+                  } catch (err) {
+                    setError(err.message);
+                  } finally {
+                    setSubmitting(false);
+                  }
                 }}
-                className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#F26522]"
+                className="space-y-3"
               >
-                Fill Founder (founder@studylf.in)
-              </button>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Account email"
+                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  value={resetToken}
+                  onChange={(e) => setResetToken(e.target.value)}
+                  placeholder="Reset token from email"
+                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                />
+                <input
+                  type="password"
+                  required
+                  value={newResetPassword}
+                  onChange={(e) => setNewResetPassword(e.target.value)}
+                  placeholder="New password (min 6 chars)"
+                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full rounded-lg bg-[#16140F] py-2.5 text-sm font-semibold text-white"
+                >
+                  {submitting ? 'Updating...' : 'Reset Password'}
+                </button>
+              </form>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setResetMode('none');
+                setError('');
+              }}
+              className="text-xs font-semibold text-[#281058] hover:text-[#D83290]"
+            >
+              Back to Sign In
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
+            <div className="rounded-lg border border-[#EAEAEA] bg-white p-3.5 text-xs text-[#737373]">
+              <p className="font-semibold text-[#16140F]">Demo Evaluation Accounts:</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('investor@studylf.in');
+                    setPassword('Studylf@2026');
+                  }}
+                  className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#281058]"
+                >
+                  Fill Investor (investor@studylf.in)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('founder@studylf.in');
+                    setPassword('Studylf@2026');
+                  }}
+                  className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#281058]"
+                >
+                  Fill Founder (founder@studylf.in)
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-[#737373] uppercase">
-              Email *
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-[#737373] uppercase">
-              Password *
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
-          >
-            {submitting ? 'Signing In...' : 'Sign In'}
-          </button>
-        </form>
+            <div>
+              <label className="block text-xs font-semibold text-[#737373] uppercase">
+                Email *
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Password *
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResetMode('forgot');
+                    setError('');
+                    setSuccessMsg('');
+                  }}
+                  className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
+            >
+              {submitting ? 'Signing In...' : 'Sign In'}
+            </button>
+          </form>
+        )
       ) : (
         <form onSubmit={handleRegister} className="mt-5 space-y-3.5">
           {activeTab === 'mentor' && (
@@ -504,11 +644,10 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   key={r}
                   type="button"
                   onClick={() => setNetworkRole(r)}
-                  className={`flex-1 rounded-lg border py-2 text-xs font-semibold capitalize ${
-                    networkRole === r
-                      ? 'border-[#16140F] bg-[#16140F] text-white'
-                      : 'border-[#EAEAEA] bg-white text-[#16140F]'
-                  }`}
+                  className={`flex-1 rounded-lg border py-2 text-xs font-semibold capitalize ${networkRole === r
+                    ? 'border-[#16140F] bg-[#16140F] text-white'
+                    : 'border-[#EAEAEA] bg-white text-[#16140F]'
+                    }`}
                 >
                   Register as {r}
                 </button>
@@ -703,8 +842,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 <label className="block text-xs font-semibold text-[#737373] uppercase">
                   Pitch Deck Upload (PDF)
                 </label>
-                <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#EAEAEA] bg-white px-3.5 py-2.5 text-xs text-[#737373] hover:border-[#F26522]">
-                  <Upload className="h-4 w-4 text-[#F26522]" />
+                <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#EAEAEA] bg-white px-3.5 py-2.5 text-xs text-[#737373] hover:border-[#281058]">
+                  <Upload className="h-4 w-4 text-[#D83290]" />
                   <span>{pitchDeckName || 'Select PDF pitch deck (max 10 MB)'}</span>
                   <input
                     type="file"
@@ -816,11 +955,10 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                       key={c}
                       type="button"
                       onClick={() => toggleArr(preferredIndustries, setPreferredIndustries, c)}
-                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                        preferredIndustries.includes(c)
-                          ? 'bg-[#16140F] text-white'
-                          : 'border border-[#EAEAEA] bg-white text-[#16140F]'
-                      }`}
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${preferredIndustries.includes(c)
+                        ? 'bg-[#16140F] text-white'
+                        : 'border border-[#EAEAEA] bg-white text-[#16140F]'
+                        }`}
                     >
                       {c}
                     </button>
@@ -840,7 +978,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                       onClick={() => toggleArr(investmentStages, setInvestmentStages, st)}
                       className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                         investmentStages.includes(st)
-                          ? 'bg-[#F26522] text-white'
+                          ? 'studylf-gradient-bg text-white'
                           : 'border border-[#EAEAEA] bg-white text-[#16140F]'
                       }`}
                     >
@@ -986,7 +1124,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#F26522] py-3 text-sm font-semibold text-white hover:bg-[#dc5617] disabled:opacity-50"
+            className="studylf-btn-primary w-full rounded-lg py-3 text-sm font-semibold disabled:opacity-50"
           >
             {submitting ? 'Creating Account...' : 'Create STUDYLF Account'}
           </button>

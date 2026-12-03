@@ -14,10 +14,10 @@ import {
 } from 'lucide-react';
 
 const TABS = [
-  { id: 'grants', label: 'Grants', icon: Award, accent: '#F26522' },
-  { id: 'investors', label: 'Investors', icon: Briefcase, accent: '#138808' },
+  { id: 'grants', label: 'Grants', icon: Award, accent: '#281058' },
+  { id: 'investors', label: 'Investors', icon: Briefcase, accent: '#D83290' },
   { id: 'mentors', label: 'Mentors', icon: Users, accent: '#16140F' },
-  { id: 'experts', label: 'Experts', icon: ShieldCheck, accent: '#F26522' },
+  { id: 'experts', label: 'Experts', icon: ShieldCheck, accent: '#E87048' },
 ];
 
 const EXPERT_CATEGORIES = [
@@ -100,14 +100,17 @@ export function OpportunitiesNetwork({
 
   return (
     <section
-      id="opportunities"
-      className="scroll-mt-18 border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
+      data-nav-section="opportunities"
+      className="border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#138808] uppercase">
+            <span
+              id="opportunities"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#138808] uppercase"
+            >
               Ecosystem Hub
             </span>
             <h2 className="mt-2 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px] lg:text-[46px]">
@@ -124,7 +127,7 @@ export function OpportunitiesNetwork({
               <button
                 type="button"
                 onClick={onOpenWorkspace}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#F26522]"
+                className="studylf-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-[14px] font-semibold"
               >
                 <span>Open My Workspace</span>
                 <ArrowRight className="h-4 w-4" />
@@ -175,7 +178,7 @@ export function OpportunitiesNetwork({
                 <div className="flex items-center gap-2.5">
                   <span
                     className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${
-                      active ? 'bg-white/15 text-white' : 'bg-[#FAFAF8] text-[#F26522]'
+                      active ? 'bg-white/15 text-white' : 'bg-[#F5F1FA] text-[#281058]'
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -217,7 +220,7 @@ export function OpportunitiesNetwork({
                   onClick={() => setGrantTypeFilter(type)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                     grantTypeFilter === type
-                      ? 'bg-[#F26522] text-white'
+                      ? 'studylf-gradient-bg text-white'
                       : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
                   }`}
                 >
@@ -258,7 +261,7 @@ export function OpportunitiesNetwork({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-md border border-[#F26522]/25 bg-[#F26522]/8 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#b5440f]">
+                      <span className="rounded-md border border-[#D83290]/25 bg-[#FDF2F8] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#9E1C66]">
                         {grant.grant_type}
                       </span>
                       <span className="text-[11.5px] font-semibold text-[#138808]">
@@ -301,7 +304,7 @@ export function OpportunitiesNetwork({
                     <button
                       type="button"
                       onClick={() => onApplyGrant(grant)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#F26522]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#281058] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
                     >
                       <span>Apply for Grant</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -351,7 +354,7 @@ export function OpportunitiesNetwork({
                       {(inv.investmentStages || []).map((st) => (
                         <span
                           key={st}
-                          className="rounded-full bg-[#F26522]/10 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#b5440f]"
+                          className="rounded-full bg-[#F5F1FA] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#281058]"
                         >
                           {st}
                         </span>
@@ -366,7 +369,7 @@ export function OpportunitiesNetwork({
                     <button
                       type="button"
                       onClick={() => onApplyInvestor(inv)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F26522] px-4 py-2 text-xs font-semibold text-white hover:bg-[#dc5617]"
+                      className="studylf-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
                     >
                       <span>Apply / Connect</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -396,7 +399,7 @@ export function OpportunitiesNetwork({
                     <h3 className="mt-3 font-sans text-[17px] font-bold text-[#16140F]">
                       {mtr.name}
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-[#F26522]">{mtr.organization}</p>
+                    <p className="mt-0.5 text-xs font-medium text-[#D83290]">{mtr.organization}</p>
                     <p className="mt-2 text-[13px] font-semibold text-[#16140F]">{mtr.expertise}</p>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-[#737373]">
                       {mtr.description}
@@ -411,7 +414,7 @@ export function OpportunitiesNetwork({
                     <button
                       type="button"
                       onClick={() => onRequestNetwork('mentor', mtr)}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#16140F] px-4 py-2 text-xs font-semibold text-white hover:bg-[#F26522]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
                     >
                       <span>Request Mentorship</span>
                       <ArrowRight className="h-3.5 w-3.5" />
