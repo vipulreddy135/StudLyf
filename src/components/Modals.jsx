@@ -6,11 +6,12 @@ import {
   Globe,
   MapPin,
   Send,
-  ShieldCheck,
+  Upload,
   X,
 } from 'lucide-react';
 import { STARTUP_CATEGORIES } from '../data/ecosystemData';
 import { StartupLogo } from './StartupLogo';
+import { api } from '../services/api';
 
 function ModalShell({ open, onClose, title, maxWidth = 'max-w-2xl', children }) {
   useEffect(() => {
@@ -50,11 +51,16 @@ function ModalShell({ open, onClose, title, maxWidth = 'max-w-2xl', children }) 
   );
 }
 
-export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) {
+export function StartupDetailModal({
+  startup,
+  isSaved,
+  onToggleSave,
+  onClose,
+  userSession,
+  onOpenAuth,
+}) {
   const [showConnectForm, setShowConnectForm] = useState(false);
   const [connectSent, setConnectSent] = useState(false);
-  const [senderName, setSenderName] = useState('');
-  const [senderEmail, setSenderEmail] = useState('');
   const [note, setNote] = useState('');
 
   useEffect(() => {
@@ -65,25 +71,13 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
 
   if (!startup) return null;
 
-  const handleConnectSubmit = (e) => {
-    e.preventDefault();
-    setConnectSent(true);
-  };
-
   return (
     <ModalShell open={Boolean(startup)} onClose={onClose} title={`${startup.name} details`}>
       <div className="pr-10">
         <div className="flex flex-wrap items-center gap-3.5">
           <StartupLogo startup={startup} size="lg" />
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-serif text-2xl text-[#000000] sm:text-3xl">{startup.name}</h3>
-              {startup.isSample && (
-                <span className="rounded-full border border-[#EAEAEA] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#737373]">
-                  Demo Profile
-                </span>
-              )}
-            </div>
+            <h3 className="font-serif text-2xl text-[#000000] sm:text-3xl">{startup.name}</h3>
             <p className="mt-0.5 text-sm font-medium text-[#737373]">
               {startup.category} · {startup.stage} · {startup.location}
             </p>
@@ -91,7 +85,6 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
         </div>
       </div>
 
-      {/* Key Metrics Strip */}
       <div className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4 sm:grid-cols-3">
         <div>
           <span className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
@@ -108,7 +101,7 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
               <span>{startup.website.replace(/^https?:\/\/(www\.)?/, '')}</span>
             </a>
           ) : (
-            <p className="mt-0.5 text-sm font-semibold text-[#16140F]">N/A</p>
+            <p className="mt-0.5 text-sm font-semibold text-[#16140F]">Not provided</p>
           )}
         </div>
         <div>
@@ -128,7 +121,6 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
         </div>
       </div>
 
-      {/* Problem & Solution */}
       <div className="mt-6 space-y-4">
         <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
           <h4 className="text-xs font-semibold tracking-wider text-[#737373] uppercase">
@@ -139,96 +131,68 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-            <h4 className="text-xs font-semibold tracking-wider text-[#F26522] uppercase">
-              Problem
-            </h4>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">{startup.problem}</p>
+        {(startup.businessModel || startup.fundingRequirements) && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+              <h4 className="text-xs font-semibold tracking-wider text-[#F26522] uppercase">
+                Business Model
+              </h4>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
+                {startup.businessModel || 'Platform & Enterprise Operations'}
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+              <h4 className="text-xs font-semibold tracking-wider text-[#138808] uppercase">
+                Funding Stage &amp; Requirements
+              </h4>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
+                {startup.stage}
+                {startup.fundingRequirements ? ` — ${startup.fundingRequirements}` : ''}
+              </p>
+            </div>
           </div>
-          <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-            <h4 className="text-xs font-semibold tracking-wider text-[#138808] uppercase">
-              Solution
-            </h4>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">{startup.solution}</p>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-          <h4 className="text-xs font-semibold tracking-wider text-[#737373] uppercase">
-            Profile Highlights
-          </h4>
-          <ul className="mt-2.5 space-y-2">
-            {startup.highlights.map((hl) => (
-              <li key={hl} className="flex items-start gap-2 text-[14px] text-[#16140F]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#138808]" />
-                <span>{hl}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        )}
       </div>
 
-      {/* Connect Form or Action Buttons */}
       {showConnectForm ? (
         <div className="mt-6 rounded-xl border border-[#EAEAEA] bg-white p-5">
           {connectSent ? (
-            <div className="text-center py-3">
+            <div className="py-3 text-center">
               <CheckCircle2 className="mx-auto h-8 w-8 text-[#138808]" />
               <h4 className="mt-2 font-serif text-xl text-[#16140F]">
-                Introduction Request Queued
+                Added to Shortlist &amp; Workspace
               </h4>
               <p className="mt-1 text-sm text-[#737373]">
-                Preview confirmation: your message for <strong>{startup.name}</strong> has been
-                captured in this demo session.
+                Use your Investor Workspace to manage shortlists, assignments, meetings, and offer
+                letters.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleConnectSubmit} className="space-y-3.5">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-[#16140F]">
-                  Connect with {startup.founders}
-                </h4>
-                <button
-                  type="button"
-                  onClick={() => setShowConnectForm(false)}
-                  className="text-xs font-medium text-[#737373] hover:text-[#16140F]"
-                >
-                  Cancel
-                </button>
-              </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="Your Name / Fund"
-                  className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm text-[#16140F] focus:border-[#16140F] focus:outline-none"
-                />
-                <input
-                  type="email"
-                  required
-                  value={senderEmail}
-                  onChange={(e) => setSenderEmail(e.target.value)}
-                  placeholder="Work Email"
-                  className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm text-[#16140F] focus:border-[#16140F] focus:outline-none"
-                />
-              </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!isSaved) onToggleSave(startup.id);
+                setConnectSent(true);
+              }}
+              className="space-y-3"
+            >
+              <h4 className="text-sm font-bold text-[#16140F]">
+                Save &amp; Record Note for {startup.name}
+              </h4>
               <textarea
                 rows={3}
                 required
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder={`Introduce yourself and share why ${startup.name} fits your investment thesis...`}
-                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm text-[#16140F] focus:border-[#16140F] focus:outline-none"
+                placeholder={`Record thesis notes or outreach focus for ${startup.name}...`}
+                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm text-[#16140F]"
               />
               <button
                 type="submit"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#F26522] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#dc5617]"
               >
                 <Send className="h-4 w-4" />
-                <span>Send Introduction Note</span>
+                <span>Save to Shortlist</span>
               </button>
             </form>
           )}
@@ -245,145 +209,201 @@ export function StartupDetailModal({ startup, isSaved, onToggleSave, onClose }) 
             }`}
           >
             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#F26522]' : ''}`} />
-            <span>{isSaved ? 'Saved to Watchlist' : 'Save Startup'}</span>
+            <span>{isSaved ? 'Saved in Shortlist' : 'Save Startup'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowConnectForm(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
-          >
-            <Send className="h-4 w-4 text-[#F26522]" />
-            <span>Connect with Founder</span>
-          </button>
+          {userSession ? (
+            <button
+              type="button"
+              onClick={() => setShowConnectForm(true)}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+            >
+              <Send className="h-4 w-4 text-[#F26522]" />
+              <span>Shortlist / Connect</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenAuth('investor');
+              }}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+            >
+              <span>Sign In as Investor to Connect</span>
+            </button>
+          )}
         </div>
       )}
     </ModalShell>
   );
 }
 
-export function AuthJoinModal({ mode, onClose, onSignInSuccess, onAddFounderStartup }) {
-  const [activeTab, setActiveTab] = useState(mode === 'signin' ? 'signin' : mode || 'founder');
-  const [submitted, setSubmitted] = useState(false);
+export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
+  const [activeTab, setActiveTab] = useState(
+    mode === 'signin' ? 'signin' : mode || 'founder'
+  );
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
-  // Sign In fields
+  // Shared credentials
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
 
-  // Founder Onboarding fields
+  // Founder fields
   const [startupName, setStartupName] = useState('');
-  const [founderName, setFounderName] = useState('');
-  const [category, setCategory] = useState(STARTUP_CATEGORIES[0]);
-  const [stage, setStage] = useState('Pre-Seed');
-  const [city, setCity] = useState('Bengaluru');
-  const [stateId, setStateId] = useState('ka');
   const [website, setWebsite] = useState('');
-  const [shortPitch, setShortPitch] = useState('');
+  const [industry, setIndustry] = useState(STARTUP_CATEGORIES[0]);
+  const [stateId, setStateId] = useState('ka');
+  const [headquarters, setHeadquarters] = useState('');
+  const [foundingYear, setFoundingYear] = useState('2025');
+  const [fundingStage, setFundingStage] = useState('Pre-Seed');
+  const [fundingRequirements, setFundingRequirements] = useState('');
+  const [startupDescription, setStartupDescription] = useState('');
+  const [pitchDeckDocId, setPitchDeckDocId] = useState(null);
+  const [pitchDeckName, setPitchDeckName] = useState('');
 
-  // Investor Onboarding fields
-  const [investorName, setInvestorName] = useState('');
-  const [firmName, setFirmName] = useState('');
+  // Investor fields
+  const [organization, setOrganization] = useState('');
   const [investorType, setInvestorType] = useState('Angel Investor');
+  const [investorLocation, setInvestorLocation] = useState('');
+  const [preferredIndustries, setPreferredIndustries] = useState(['AI', 'FinTech']);
+  const [investmentStages, setInvestmentStages] = useState(['Pre-Seed', 'Seed']);
+  const [investmentRange, setInvestmentRange] = useState('');
+  const [portfolioInfo, setPortfolioInfo] = useState('');
+  const [investmentPreferences, setInvestmentPreferences] = useState('');
+
+  // Mentor / Expert fields
+  const [networkRole, setNetworkRole] = useState('mentor');
+  const [experienceYears, setExperienceYears] = useState('');
+  const [expertise, setExpertise] = useState('');
+  const [expertCategory, setExpertCategory] = useState('Legal');
+  const [profileDescription, setProfileDescription] = useState('');
+  const [availability, setAvailability] = useState('');
+  const [linkedin, setLinkedin] = useState('');
 
   useEffect(() => {
+    setError('');
+    setSuccessMsg('');
     if (mode === 'signin') setActiveTab('signin');
     else if (mode === 'investor') setActiveTab('investor');
-    else setActiveTab('founder');
-    setSubmitted(false);
+    else if (mode === 'mentor' || mode === 'expert') {
+      setActiveTab('mentor');
+      setNetworkRole(mode === 'expert' ? 'expert' : 'mentor');
+    } else setActiveTab('founder');
   }, [mode]);
 
   if (!mode) return null;
 
-  const handleSignIn = (e) => {
-    e.preventDefault();
-    const displayName = email.split('@')[0] || 'Member';
-    onSignInSuccess({ name: displayName, role: 'Member' });
-    onClose();
+  const toggleArr = (arr, setArr, val) => {
+    setArr(arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val]);
   };
 
-  const handleFounderSubmit = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const words = startupName.trim().split(/\s+/);
-    const monogram =
-      words.length >= 2
-        ? `${words[0][0]}${words[1][0]}`.toUpperCase()
-        : startupName.trim().slice(0, 2).toUpperCase();
-    const matchedState = indiaMap.locations.find((l) => l.id === stateId);
-    const stateName = matchedState ? matchedState.name : 'India';
-    const cleanCity = city.split(',')[0].trim();
-
-    const rawSite = website.trim();
-    const formattedSite = rawSite
-      ? rawSite.startsWith('http')
-        ? rawSite
-        : `https://${rawSite}`
-      : `https://${startupName.trim().toLowerCase().replace(/\s+/g, '')}.in`;
-
-    onAddFounderStartup({
-      id: `custom-${Date.now()}`,
-      name: startupName.trim(),
-      industry: category,
-      monogram: monogram || 'ST',
-      accent: '#F26522',
-      category,
-      shortDescription: shortPitch.trim(),
-      stage,
-      stateId,
-      stateName,
-      headquarters: cleanCity,
-      city: cleanCity,
-      location: `${cleanCity}, ${stateName}`,
-      website: formattedSite,
-      fundingAsk: `${stage} (Founder Submitted)`,
-      popularityScore: 95,
-      featuredRank: 0,
-      foundedYear: 2026,
-      founders: founderName.trim(),
-      founderRole: 'Founding Team',
-      problem: 'Submitted during interactive session on STUDYLF.',
-      solution: shortPitch.trim(),
-      highlights: [
-        `Active ${stage} venture headquartered in ${cleanCity}, ${stateName}`,
-        `Industry focus: ${category}`,
-        'Added directly in current browser session',
-      ],
-      isSample: true,
-    });
-    onSignInSuccess({ name: founderName.trim(), role: 'Founder' });
-    setSubmitted(true);
+    if (!email.trim() || !password) {
+      setError('Please complete all required fields.');
+      return;
+    }
+    setSubmitting(true);
+    setError('');
+    try {
+      const res = await api.login({ email: email.trim(), password });
+      onAuthSuccess(res.token, res.user);
+      onClose();
+    } catch (err) {
+      setError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleInvestorSubmit = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
-    onSignInSuccess({ name: investorName.trim(), role: investorType });
-    setSubmitted(true);
+    setSubmitting(true);
+    setError('');
+    try {
+      const matched = indiaMap.locations.find((l) => l.id === stateId);
+      const role = activeTab === 'mentor' ? networkRole : activeTab;
+
+      const res = await api.register({
+        role,
+        fullName,
+        email,
+        phone,
+        password,
+        startupName,
+        website,
+        industry,
+        stateId,
+        stateName: matched ? matched.name : 'Karnataka',
+        headquarters,
+        foundingYear,
+        fundingStage,
+        fundingRequirements,
+        startupDescription,
+        pitchDeckDocId,
+        organization,
+        investorType,
+        location: investorLocation,
+        preferredIndustries,
+        investmentStages,
+        investmentRange,
+        portfolioInfo,
+        investmentPreferences,
+        experienceYears,
+        expertise,
+        expertCategory,
+        profileDescription,
+        availability,
+        linkedin,
+      });
+
+      onAuthSuccess(res.token, res.user);
+      setSuccessMsg(
+        res.emailNotification?.sent
+          ? 'Registration complete! Confirmation email sent.'
+          : 'Registration complete! Account stored securely in STUDYLF database.'
+      );
+      setTimeout(() => onClose(), 800);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <ModalShell
       open={Boolean(mode)}
       onClose={onClose}
-      title="Join or Sign In to STUDYLF"
-      maxWidth="max-w-xl"
+      title="STUDYLF Account & Registration"
+      maxWidth="max-w-2xl"
     >
       <div className="pr-8">
         <span className="text-xs font-semibold tracking-[0.14em] text-[#F26522] uppercase">
-          STUDYLF Network Access
+          STUDYLF Platform Access
         </span>
         <h3 className="mt-1 font-serif text-3xl text-[#000000]">
           {activeTab === 'signin'
-            ? 'Welcome Back to STUDYLF'
+            ? 'Sign In to Your Workspace'
             : activeTab === 'investor'
-              ? 'Join as an Investor'
-              : 'Bring Your Startup to STUDYLF'}
+              ? 'Investor Registration'
+              : activeTab === 'mentor'
+                ? 'Mentor & Expert Registration'
+                : 'Founder Registration'}
         </h3>
       </div>
 
-      {/* Mode Switcher */}
-      <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-[#EAEAEA] bg-white p-1">
+      {/* Role Tabs */}
+      <div className="mt-5 grid grid-cols-4 gap-1.5 rounded-xl border border-[#EAEAEA] bg-white p-1">
         {[
           { id: 'founder', label: 'Founder' },
           { id: 'investor', label: 'Investor' },
+          { id: 'mentor', label: 'Mentor / Expert' },
           { id: 'signin', label: 'Sign In' },
         ].map((tab) => (
           <button
@@ -391,9 +411,9 @@ export function AuthJoinModal({ mode, onClose, onSignInSuccess, onAddFounderStar
             type="button"
             onClick={() => {
               setActiveTab(tab.id);
-              setSubmitted(false);
+              setError('');
             }}
-            className={`rounded-lg py-2 text-[13.5px] font-semibold transition-colors ${
+            className={`rounded-lg py-2 text-xs font-semibold transition-colors sm:text-[13px] ${
               activeTab === tab.id
                 ? 'bg-[#16140F] text-white'
                 : 'text-[#737373] hover:text-[#16140F]'
@@ -404,322 +424,573 @@ export function AuthJoinModal({ mode, onClose, onSignInSuccess, onAddFounderStar
         ))}
       </div>
 
-      {submitted ? (
-        <div className="mt-6 rounded-xl border border-[#EAEAEA] bg-white p-7 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[#138808]" />
-          <h4 className="mt-3 font-serif text-2xl text-[#16140F]">
-            {activeTab === 'founder'
-              ? 'Startup Added to Preview Directory'
-              : 'Investor Profile Ready'}
-          </h4>
-          <p className="mt-2 text-sm leading-relaxed text-[#737373]">
-            {activeTab === 'founder'
-              ? `${startupName} is now visible at the top of the Discover Startups section in this session.`
-              : `Welcome, ${investorName}. You can now bookmark startups and request founder introductions across the directory.`}
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="mt-5 rounded-lg bg-[#F26522] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#dc5617]"
-          >
-            Explore Directory
-          </button>
+      {error && (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
+          {error}
         </div>
-      ) : activeTab === 'signin' ? (
-        <form onSubmit={handleSignIn} className="mt-6 space-y-4">
+      )}
+      {successMsg && (
+        <div className="mt-4 rounded-lg border border-[#138808]/30 bg-[#138808]/10 p-3 text-xs font-medium text-[#0f6806]">
+          {successMsg}
+        </div>
+      )}
+
+      {activeTab === 'signin' ? (
+        <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
+          <div className="rounded-lg border border-[#EAEAEA] bg-white p-3.5 text-xs text-[#737373]">
+            <p className="font-semibold text-[#16140F]">Demo Evaluation Accounts:</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('investor@studylf.in');
+                  setPassword('Studylf@2026');
+                }}
+                className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#F26522]"
+              >
+                Fill Investor (investor@studylf.in)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('founder@studylf.in');
+                  setPassword('Studylf@2026');
+                }}
+                className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#F26522]"
+              >
+                Fill Founder (founder@studylf.in)
+              </button>
+            </div>
+          </div>
+
           <div>
-            <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-              Work Email
+            <label className="block text-xs font-semibold text-[#737373] uppercase">
+              Email *
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="founder@company.in"
-              className="mt-1.5 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm text-[#16140F] focus:border-[#16140F] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-              Password
+            <label className="block text-xs font-semibold text-[#737373] uppercase">
+              Password *
             </label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="mt-1.5 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm text-[#16140F] focus:border-[#16140F] focus:outline-none"
+              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
             />
           </div>
           <button
             type="submit"
-            className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black"
+            disabled={submitting}
+            className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
           >
-            Sign In to STUDYLF
-          </button>
-          <p className="text-center text-xs text-[#737373]">
-            Preview session mode — local demo state only.
-          </p>
-        </form>
-      ) : activeTab === 'founder' ? (
-        <form onSubmit={handleFounderSubmit} className="mt-6 space-y-3.5">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Startup Name
-              </label>
-              <input
-                type="text"
-                required
-                value={startupName}
-                onChange={(e) => setStartupName(e.target.value)}
-                placeholder="e.g., BharatGrid AI"
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Founder Name(s)
-              </label>
-              <input
-                type="text"
-                required
-                value={founderName}
-                onChange={(e) => setFounderName(e.target.value)}
-                placeholder="e.g., Aditi Sharma"
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Industry Category
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              >
-                {STARTUP_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Funding Stage
-              </label>
-              <select
-                value={stage}
-                onChange={(e) => setStage(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              >
-                <option value="Pre-Seed">Pre-Seed</option>
-                <option value="Seed">Seed</option>
-                <option value="Series A">Series A</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                State / Union Territory
-              </label>
-              <select
-                value={stateId}
-                onChange={(e) => setStateId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              >
-                {indiaMap.locations
-                  .slice()
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((loc) => (
-                    <option key={loc.id} value={loc.id}>
-                      {loc.name}
-                    </option>
-                  ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Headquarters City
-              </label>
-              <input
-                type="text"
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Bengaluru"
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-              Official Website (Optional)
-            </label>
-            <input
-              type="text"
-              value={website}
-              onChange={(e) => setWebsite(e.target.value)}
-              placeholder="e.g., bharatgrid.in"
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-              Short Product Description
-            </label>
-            <textarea
-              rows={3}
-              required
-              value={shortPitch}
-              onChange={(e) => setShortPitch(e.target.value)}
-              placeholder="Describe what you are building and who it serves in India..."
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-[#F26522] py-3 text-sm font-semibold text-white hover:bg-[#dc5617]"
-          >
-            Publish Startup to Directory
+            {submitting ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
       ) : (
-        <form onSubmit={handleInvestorSubmit} className="mt-6 space-y-4">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <form onSubmit={handleRegister} className="mt-5 space-y-3.5">
+          {activeTab === 'mentor' && (
+            <div className="flex gap-2">
+              {['mentor', 'expert'].map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setNetworkRole(r)}
+                  className={`flex-1 rounded-lg border py-2 text-xs font-semibold capitalize ${
+                    networkRole === r
+                      ? 'border-[#16140F] bg-[#16140F] text-white'
+                      : 'border-[#EAEAEA] bg-white text-[#16140F]'
+                  }`}
+                >
+                  Register as {r}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Core Auth Fields */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Full Name
+              <label className="block text-xs font-semibold text-[#737373] uppercase">
+                Full Name *
               </label>
               <input
                 type="text"
                 required
-                value={investorName}
-                onChange={(e) => setInvestorName(e.target.value)}
-                placeholder="Vikram Kapoor"
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-                Investor Type
+              <label className="block text-xs font-semibold text-[#737373] uppercase">
+                Email *
               </label>
-              <select
-                value={investorType}
-                onChange={(e) => setInvestorType(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-              >
-                <option>Angel Investor</option>
-                <option>Venture Capital</option>
-                <option>Angel Syndicate</option>
-                <option>Family Office</option>
-              </select>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#737373] uppercase">
+                Phone Number {activeTab !== 'mentor' ? '*' : ''}
+              </label>
+              <input
+                type="tel"
+                required={activeTab !== 'mentor'}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91"
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#737373] uppercase">
+                Password (min 6 chars) *
+              </label>
+              <input
+                type="password"
+                minLength={6}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+              />
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold tracking-wider text-[#737373] uppercase">
-              Firm / Syndicate Name (Optional)
-            </label>
-            <input
-              type="text"
-              value={firmName}
-              onChange={(e) => setFirmName(e.target.value)}
-              placeholder="e.g., Deccan Seed Partners"
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
-            />
-          </div>
-
-          <div className="rounded-lg border border-[#EAEAEA] bg-white p-3.5 text-xs text-[#737373]">
-            <div className="flex items-center gap-2 font-semibold text-[#16140F]">
-              <ShieldCheck className="h-4 w-4 text-[#138808]" />
-              <span>Investor Access Includes</span>
-            </div>
-            <p className="mt-1">
-              Full startup profile browsing, watchlist bookmarking, and direct founder
-              introduction requests.
-            </p>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black"
-          >
-            Create Investor Profile
-          </button>
-        </form>
-      )}
-    </ModalShell>
-  );
-}
-
-export function SavedDrawerModal({ open, onClose, savedStartups, onViewDetails, onToggleSave }) {
-  return (
-    <ModalShell open={open} onClose={onClose} title="Saved Startups Watchlist" maxWidth="max-w-lg">
-      <div className="pr-8">
-        <span className="text-xs font-semibold tracking-[0.14em] text-[#F26522] uppercase">
-          Investor Watchlist
-        </span>
-        <h3 className="mt-1 font-serif text-2xl text-[#000000]">
-          Saved Startups ({savedStartups.length})
-        </h3>
-      </div>
-
-      {savedStartups.length === 0 ? (
-        <p className="mt-5 text-sm text-[#737373]">
-          You haven&apos;t saved any startups yet. Use the bookmark icon on any startup card to
-          build your shortlist.
-        </p>
-      ) : (
-        <ul className="mt-5 space-y-3">
-          {savedStartups.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4"
-            >
-              <div className="flex items-center gap-3">
-                <StartupLogo startup={item} size="sm" />
+          {activeTab === 'founder' && (
+            <>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-sm font-bold text-[#16140F]">{item.name}</p>
-                  <p className="text-xs text-[#737373]">
-                    {item.category} · {item.stage} · {item.location}
-                  </p>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Startup Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={startupName}
+                    onChange={(e) => setStartupName(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Website
+                  </label>
+                  <input
+                    type="text"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    placeholder="https://yourstartup.in"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Industry *
+                  </label>
+                  <select
+                    value={industry}
+                    onChange={(e) => setIndustry(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  >
+                    {STARTUP_CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    State *
+                  </label>
+                  <select
+                    value={stateId}
+                    onChange={(e) => setStateId(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  >
+                    {indiaMap.locations
+                      .slice()
+                      .sort((a, b) => a.name.localeCompare(b.name))
+                      .map((loc) => (
+                        <option key={loc.id} value={loc.id}>
+                          {loc.name}
+                        </option>
+                      ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Headquarters City *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={headquarters}
+                    onChange={(e) => setHeadquarters(e.target.value)}
+                    placeholder="e.g., Bengaluru"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Founding Year *
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    value={foundingYear}
+                    onChange={(e) => setFoundingYear(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Funding Stage *
+                  </label>
+                  <select
+                    value={fundingStage}
+                    onChange={(e) => setFundingStage(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  >
+                    <option value="Pre-Seed">Pre-Seed</option>
+                    <option value="Seed">Seed</option>
+                    <option value="Series A">Series A</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Funding Requirements *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={fundingRequirements}
+                    onChange={(e) => setFundingRequirements(e.target.value)}
+                    placeholder="e.g., Pre-Seed capital for MVP & pilots"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onViewDetails(item);
-                  }}
-                  className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F]"
-                >
-                  View
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleSave(item.id)}
-                  className="rounded-lg px-2 py-1.5 text-xs font-medium text-[#737373] hover:text-[#F26522]"
-                >
-                  Remove
-                </button>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Startup Description *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={startupDescription}
+                  onChange={(e) => setStartupDescription(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                />
               </div>
-            </li>
-          ))}
-        </ul>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Pitch Deck Upload (PDF)
+                </label>
+                <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#EAEAEA] bg-white px-3.5 py-2.5 text-xs text-[#737373] hover:border-[#F26522]">
+                  <Upload className="h-4 w-4 text-[#F26522]" />
+                  <span>{pitchDeckName || 'Select PDF pitch deck (max 10 MB)'}</span>
+                  <input
+                    type="file"
+                    accept=".pdf"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      try {
+                        const up = await api.uploadDocument(f, 'pitch_deck');
+                        setPitchDeckDocId(up.id);
+                        setPitchDeckName(up.originalName);
+                      } catch (err) {
+                        setError(err.message);
+                      }
+                    }}
+                  />
+                </label>
+              </div>
+            </>
+          )}
+
+          {activeTab === 'investor' && (
+            <>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Organization / Fund Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={organization}
+                    onChange={(e) => setOrganization(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Investor Type *
+                  </label>
+                  <select
+                    value={investorType}
+                    onChange={(e) => setInvestorType(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  >
+                    <option>Angel Investor</option>
+                    <option>Venture Capital</option>
+                    <option>Institutional Investor</option>
+                    <option>Angel Syndicate</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Website
+                  </label>
+                  <input
+                    type="text"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Location *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={investorLocation}
+                    onChange={(e) => setInvestorLocation(e.target.value)}
+                    placeholder="Mumbai, Maharashtra"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Investment Range
+                  </label>
+                  <input
+                    type="text"
+                    value={investmentRange}
+                    onChange={(e) => setInvestmentRange(e.target.value)}
+                    placeholder="e.g., Pre-Seed to Seed"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Portfolio Info
+                  </label>
+                  <input
+                    type="text"
+                    value={portfolioInfo}
+                    onChange={(e) => setPortfolioInfo(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Preferred Industries
+                </label>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {STARTUP_CATEGORIES.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => toggleArr(preferredIndustries, setPreferredIndustries, c)}
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                        preferredIndustries.includes(c)
+                          ? 'bg-[#16140F] text-white'
+                          : 'border border-[#EAEAEA] bg-white text-[#16140F]'
+                      }`}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Investment Stages
+                </label>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {['Pre-Seed', 'Seed', 'Series A', 'Growth / Public'].map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => toggleArr(investmentStages, setInvestmentStages, st)}
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                        investmentStages.includes(st)
+                          ? 'bg-[#F26522] text-white'
+                          : 'border border-[#EAEAEA] bg-white text-[#16140F]'
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Investment Preferences *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={investmentPreferences}
+                  onChange={(e) => setInvestmentPreferences(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                />
+              </div>
+            </>
+          )}
+
+          {activeTab === 'mentor' && (
+            <>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Professional Experience *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={experienceYears}
+                    onChange={(e) => setExperienceYears(e.target.value)}
+                    placeholder="e.g., 12 years"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Organization *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={organization}
+                    onChange={(e) => setOrganization(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Expertise *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={expertise}
+                    onChange={(e) => setExpertise(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    {networkRole === 'expert' ? 'Expert Category *' : 'Industry *'}
+                  </label>
+                  {networkRole === 'expert' ? (
+                    <select
+                      value={expertCategory}
+                      onChange={(e) => setExpertCategory(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    >
+                      {[
+                        'Legal',
+                        'Financial',
+                        'Marketing',
+                        'Technology',
+                        'Business Development',
+                        'Startup Compliance',
+                      ].map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <select
+                      value={industry}
+                      onChange={(e) => setIndustry(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    >
+                      {STARTUP_CATEGORIES.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    Availability *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={availability}
+                    onChange={(e) => setAvailability(e.target.value)}
+                    placeholder="e.g., Weekdays 5–7 PM IST"
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    LinkedIn Profile
+                  </label>
+                  <input
+                    type="url"
+                    value={linkedin}
+                    onChange={(e) => setLinkedin(e.target.value)}
+                    placeholder="https://linkedin.com/in/..."
+                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  Profile Description *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={profileDescription}
+                  onChange={(e) => setProfileDescription(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                />
+              </div>
+            </>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-lg bg-[#F26522] py-3 text-sm font-semibold text-white hover:bg-[#dc5617] disabled:opacity-50"
+          >
+            {submitting ? 'Creating Account...' : 'Create STUDYLF Account'}
+          </button>
+        </form>
       )}
     </ModalShell>
   );
@@ -779,19 +1050,19 @@ export function LegalInfoModal({ infoType, onClose }) {
                 type="text"
                 required
                 placeholder="Your Name"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
+                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
               />
               <input
                 type="email"
                 required
                 placeholder="Email Address"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
+                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
               />
               <textarea
                 rows={3}
                 required
                 placeholder="How can we help?"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm focus:border-[#16140F] focus:outline-none"
+                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
               />
               <button
                 type="submit"
@@ -807,13 +1078,9 @@ export function LegalInfoModal({ infoType, onClose }) {
       {infoType === 'privacy' && (
         <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#737373]">
           <p>
-            STUDYLF respects founder and investor confidentiality. Any sample profiles, watchlist
-            items, and preview forms in this web application are stored solely in your local
-            browser session.
-          </p>
-          <p>
-            When connecting production accounts, STUDYLF applies principle-of-least-privilege
-            access controls so pitch data is shared only with explicitly approved investors.
+            STUDYLF protects founder pitch decks, private investor notes, and application materials
+            with role-based access controls so private records are visible only to authorized
+            parties.
           </p>
         </div>
       )}
@@ -821,13 +1088,9 @@ export function LegalInfoModal({ infoType, onClose }) {
       {infoType === 'terms' && (
         <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#737373]">
           <p>
-            STUDYLF serves as a discovery and connection platform for India&apos;s startup and
-            investor community. Listings marked as sample profiles are illustrative demonstrations
-            only and do not constitute investment advice or securities solicitation.
-          </p>
-          <p>
-            Founders and investors are responsible for independent due diligence and applicable
-            regulatory compliance under Indian law.
+            STUDYLF provides discovery, diligence, and workspace tooling for India&apos;s startup
+            and investor ecosystem. Offer letters generated on the platform are non-binding
+            proposals unless formally executed by authorized signatories.
           </p>
         </div>
       )}

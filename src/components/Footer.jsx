@@ -57,9 +57,9 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <Mail className="h-4 w-4" />
               </button>
               <a
-                href="#ecosystem"
-                onClick={(e) => handleAnchor(e, 'ecosystem')}
-                aria-label="Explore India Startup Ecosystem Map"
+                href="#top"
+                onClick={(e) => handleAnchor(e, 'top')}
+                aria-label="Explore India Startup Map"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] transition-colors hover:border-[#16140F]"
               >
                 <Globe className="h-4 w-4" />
@@ -101,11 +101,11 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               </li>
               <li>
                 <a
-                  href="#ecosystem"
-                  onClick={(e) => handleAnchor(e, 'ecosystem')}
+                  href="#opportunities"
+                  onClick={(e) => handleAnchor(e, 'opportunities')}
                   className="text-[#16140F]/80 transition-colors hover:text-[#F26522]"
                 >
-                  India Ecosystem Map
+                  Opportunities &amp; Network
                 </a>
               </li>
               <li>

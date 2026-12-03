@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import indiaMap from '@svg-maps/india';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -107,75 +107,111 @@ function buildCorridorPath(a, b, idx) {
   return `M ${a.x} ${a.y} Q ${(mx - dy * bend).toFixed(1)} ${(my + dx * bend).toFixed(1)} ${b.x} ${b.y}`;
 }
 
-export function InteractiveIndiaMap({
-  startups,
-  savedIds,
-  viewCounts,
-  onToggleSave,
-  onViewDetails,
-  onOpenFounderJoin,
-  variant = 'ecosystem', // 'hero' | 'ecosystem'
-  externalSelectedStateId = null,
-  onExternalStateClear,
+// Precompute static geographical paths & bounding boxes once at module load
+const STATIC_STATE_LOCATIONS = indiaMap.locations.map((loc) => ({
+  ...loc,
+  bbox: getPathBBox(loc.path),
+}));
+
+const STATE_BY_ID = Object.fromEntries(STATIC_STATE_LOCATIONS.map((loc) => [loc.id, loc]));
+
+const CHAKRA_CENTER = { x: 222, y: 405, r: 44 };
+const CHAKRA_SPOKES = Array.from({ length: 24 }, (_, i) => {
+  const angle = (i * Math.PI * 2) / 24;
+  return {
+    x1: CHAKRA_CENTER.x + Math.cos(angle) * 7,
+    y1: CHAKRA_CENTER.y + Math.sin(angle) * 7,
+    x2: CHAKRA_CENTER.x + Math.cos(angle) * (CHAKRA_CENTER.r - 3),
+    y2: CHAKRA_CENTER.y + Math.sin(angle) * (CHAKRA_CENTER.r - 3),
+  };
+});
+
+/**
+ * Memoized static base layer of India map: never re-renders on hover state changes!
+ */
+const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
+  countsByState,
+  onStateEnter,
+  onStateLeave,
+  onStateClick,
 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const svgRef = useRef(null);
-  const floatingCardRef = useRef(null);
-  const hoverCloseTimer = useRef(null);
-  const isPointerOverCard = useRef(false);
-  const isPointerOverStateId = useRef(null);
+  return (
+    <>
+      {/* Extruded 3D depth silhouette (zero expensive SVG blur filter) */}
+      <g transform="translate(3.5, 5.5)" opacity="0.48" pointerEvents="none" aria-hidden="true">
+        {STATIC_STATE_LOCATIONS.map((loc) => (
+          <path key={`depth-${loc.id}`} d={loc.path} fill="#E4E1D7" />
+        ))}
+      </g>
 
-  // Required explicit React state for hovered & selected states
-  const [hoveredState, setHoveredState] = useState(null);
-  const [selectedState, setSelectedState] = useState(null);
-  const [cardCoords, setCardCoords] = useState({ left: 0, top: 0, visible: false });
+      {/* Subtle architectural Chakra watermark */}
+      <g opacity="0.035" pointerEvents="none" aria-hidden="true">
+        <circle
+          cx={CHAKRA_CENTER.x}
+          cy={CHAKRA_CENTER.y}
+          r={CHAKRA_CENTER.r}
+          fill="none"
+          stroke="#16140F"
+          strokeWidth="1.2"
+        />
+        <circle cx={CHAKRA_CENTER.x} cy={CHAKRA_CENTER.y} r="5.5" fill="#16140F" />
+        {CHAKRA_SPOKES.map((s, i) => (
+          <line
+            key={`spoke-${i}`}
+            x1={s.x1}
+            y1={s.y1}
+            x2={s.x2}
+            y2={s.y2}
+            stroke="#16140F"
+            strokeWidth="0.9"
+          />
+        ))}
+      </g>
 
-  // Side-panel / bottom-sheet filters
-  const [panelSearch, setPanelSearch] = useState('');
-  const [panelCategory, setPanelCategory] = useState('All');
-  const [panelStage, setPanelStage] = useState('All Stages');
-  const [panelSort, setPanelSort] = useState('popular');
-
-  useEffect(() => {
-    if (externalSelectedStateId) {
-      setSelectedState(externalSelectedStateId);
-      setHoveredState(null);
-    }
-  }, [externalSelectedStateId]);
-
-  const stateLocations = useMemo(
-    () =>
-      indiaMap.locations.map((loc) => ({
-        ...loc,
-        bbox: getPathBBox(loc.path),
-      })),
-    []
+      {/* 36 stable state paths with O(1) delegated-friendly handlers */}
+      <g>
+        {STATIC_STATE_LOCATIONS.map((loc) => {
+          const count = countsByState[loc.id] || 0;
+          const hasData = count > 0;
+          return (
+            <path
+              key={loc.id}
+              id={`hero-state-${loc.id}`}
+              data-state-id={loc.id}
+              data-state-name={loc.name}
+              d={loc.path}
+              role="button"
+              tabIndex={0}
+              aria-label={`${loc.name}${hasData ? ` — ${count} startups` : ''}`}
+              onMouseEnter={() => onStateEnter(loc.id)}
+              onMouseLeave={() => onStateLeave(loc.id)}
+              onClick={() => onStateClick(loc.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onStateClick(loc.id);
+                }
+              }}
+              fill={hasData ? '#FFFFFF' : 'url(#india-surfaceGrad)'}
+              stroke={hasData ? '#CBC6B9' : '#DFDCD2'}
+              strokeWidth={0.8}
+              strokeLinejoin="round"
+              className="cursor-pointer focus:outline-none"
+            />
+          );
+        })}
+      </g>
+    </>
   );
+});
 
-  const stateById = useMemo(() => {
-    const map = {};
-    for (const loc of stateLocations) map[loc.id] = loc;
-    return map;
-  }, [stateLocations]);
-
-  // Group startups dynamically by stateId (supporting both static verified dataset and user-added startups)
-  const startupsByState = useMemo(() => {
-    const grouped = {};
-    for (const s of startups) {
-      if (!s.stateId) continue;
-      if (!grouped[s.stateId]) grouped[s.stateId] = [];
-      grouped[s.stateId].push(s);
-    }
-    for (const stId of Object.keys(grouped)) {
-      grouped[stId].sort(
-        (a, b) =>
-          computePopularityScore(b, savedIds, viewCounts) -
-          computePopularityScore(a, savedIds, viewCounts)
-      );
-    }
-    return grouped;
-  }, [startups, savedIds, viewCounts]);
-
+/**
+ * Memoized static corridors & state hub markers (zero re-render on hover!)
+ */
+const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
+  countsByState,
+  shouldReduceMotion,
+}) {
   const hubCoords = useMemo(() => {
     const map = {};
     for (const [id, meta] of Object.entries(STATE_HUB_METADATA)) {
@@ -196,29 +232,173 @@ export function InteractiveIndiaMap({
           toId,
           d: buildCorridorPath(a, b, idx),
           accent: idx % 2 === 0 ? '#F26522' : '#138808',
-          delay: (idx * 0.35) % 3,
-          duration: 3.4 + (idx % 3) * 0.65,
+          delay: (idx * 0.4) % 3,
+          duration: 3.6 + (idx % 3) * 0.7,
         };
       }).filter(Boolean),
     [hubCoords]
   );
 
-  const chakraCenter = { x: 222, y: 405, r: 44 };
-  const chakraSpokes = useMemo(
-    () =>
-      Array.from({ length: 24 }, (_, i) => {
-        const angle = (i * Math.PI * 2) / 24;
-        return {
-          x1: chakraCenter.x + Math.cos(angle) * 7,
-          y1: chakraCenter.y + Math.sin(angle) * 7,
-          x2: chakraCenter.x + Math.cos(angle) * (chakraCenter.r - 3),
-          y2: chakraCenter.y + Math.sin(angle) * (chakraCenter.r - 3),
-        };
-      }),
-    []
-  );
+  return (
+    <>
+      {/* Connecting ecosystem corridor arcs */}
+      <g fill="none" pointerEvents="none" aria-hidden="true">
+        {corridorPaths.map((arc) => (
+          <line
+            key={`base-arc-${arc.id}`}
+            x1={hubCoords[arc.fromId].x}
+            y1={hubCoords[arc.fromId].y}
+            x2={hubCoords[arc.toId].x}
+            y2={hubCoords[arc.toId].y}
+            stroke="#16140F"
+            strokeOpacity="0.09"
+            strokeWidth="0.85"
+            strokeDasharray="3 3"
+          />
+        ))}
 
-  // Cancel pending close timer cleanly
+        {!shouldReduceMotion &&
+          corridorPaths.map((arc) => (
+            <motion.path
+              key={`pulse-${arc.id}`}
+              d={arc.d}
+              stroke={arc.accent}
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeDasharray="24 180"
+              initial={{ strokeDashoffset: 204, opacity: 0 }}
+              animate={{
+                strokeDashoffset: [204, 0],
+                opacity: [0, 0.75, 0.75, 0],
+              }}
+              transition={{
+                duration: arc.duration,
+                delay: arc.delay,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+            />
+          ))}
+      </g>
+
+      {/* Geographic hub markers & state names for states with startups */}
+      <g pointerEvents="none">
+        {Object.values(STATE_HUB_METADATA).map((meta) => {
+          const count = countsByState[meta.id] || 0;
+          if (count === 0) return null;
+          const pt = hubCoords[meta.id];
+          return (
+            <g key={`hub-${meta.id}`}>
+              {!shouldReduceMotion && (
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="8"
+                  fill={meta.accent}
+                  opacity="0.18"
+                  className="animate-ping"
+                  style={{ transformOrigin: `${pt.x}px ${pt.y}px`, animationDuration: '3.2s' }}
+                />
+              )}
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r="4.5"
+                fill="#FFFFFF"
+                stroke={meta.accent}
+                strokeWidth="1.7"
+              />
+              <circle cx={pt.x} cy={pt.y} r="2" fill={meta.accent} />
+              <text
+                x={pt.x + meta.labelOffset.dx}
+                y={pt.y + meta.labelOffset.dy}
+                textAnchor={meta.labelOffset.anchor}
+                className="fill-[#16140F]/85 font-sans text-[10.5px] font-semibold"
+                style={{
+                  paintOrder: 'stroke',
+                  stroke: '#FFFFFF',
+                  strokeWidth: '3.2px',
+                  strokeLinejoin: 'round',
+                }}
+              >
+                {meta.name}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+    </>
+  );
+});
+
+export function InteractiveIndiaMap({
+  startups,
+  savedIds,
+  viewCounts,
+  onToggleSave,
+  onViewDetails,
+  onOpenFounderJoin,
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const svgRef = useRef(null);
+  const cachedSvgRectRef = useRef(null);
+  const floatingCardRef = useRef(null);
+  const hoverCloseTimer = useRef(null);
+  const rafRef = useRef(null);
+  const isPointerOverCard = useRef(false);
+  const isPointerOverStateId = useRef(null);
+
+  const [hoveredState, setHoveredState] = useState(null);
+  const [selectedState, setSelectedState] = useState(null);
+  const [cardTransform, setCardTransform] = useState({ x: 0, y: 0, visible: false });
+
+  // Panel filter state
+  const [panelSearch, setPanelSearch] = useState('');
+  const [panelCategory, setPanelCategory] = useState('All');
+  const [panelStage, setPanelStage] = useState('All Stages');
+  const [panelSort, setPanelSort] = useState('popular');
+
+  // Cache grouped startups & counts so hover never scans arrays
+  const { startupsByState, countsByState } = useMemo(() => {
+    const grouped = {};
+    const counts = {};
+    for (const s of startups) {
+      if (!s.stateId) continue;
+      if (!grouped[s.stateId]) grouped[s.stateId] = [];
+      grouped[s.stateId].push(s);
+    }
+    for (const stId of Object.keys(grouped)) {
+      grouped[stId].sort(
+        (a, b) =>
+          computePopularityScore(b, savedIds, viewCounts) -
+          computePopularityScore(a, savedIds, viewCounts)
+      );
+      counts[stId] = grouped[stId].length;
+    }
+    return { startupsByState: grouped, countsByState: counts };
+  }, [startups, savedIds, viewCounts]);
+
+  const refreshSvgRect = useCallback(() => {
+    if (svgRef.current) {
+      cachedSvgRectRef.current = svgRef.current.getBoundingClientRect();
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSvgRect();
+    const onResizeOrScroll = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(refreshSvgRect);
+    };
+    window.addEventListener('resize', onResizeOrScroll, { passive: true });
+    window.addEventListener('scroll', onResizeOrScroll, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResizeOrScroll);
+      window.removeEventListener('scroll', onResizeOrScroll);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [refreshSvgRect]);
+
   const cancelCloseTimer = useCallback(() => {
     if (hoverCloseTimer.current) {
       clearTimeout(hoverCloseTimer.current);
@@ -232,23 +412,64 @@ export function InteractiveIndiaMap({
       if (!isPointerOverCard.current && !isPointerOverStateId.current) {
         setHoveredState(null);
       }
-    }, 140);
+    }, 130);
   }, [cancelCloseTimer]);
 
-  const handleStateMouseEnter = useCallback(
+  const positionCardForState = useCallback(
     (stateId) => {
-      // Ignore hover cards on coarse-pointer touch taps
+      if (!stateId || selectedState) return;
+      const loc = STATE_BY_ID[stateId];
+      if (!loc) return;
+
+      if (!cachedSvgRectRef.current && svgRef.current) {
+        cachedSvgRectRef.current = svgRef.current.getBoundingClientRect();
+      }
+      const svgRect = cachedSvgRectRef.current;
+      if (!svgRect || svgRect.width === 0) return;
+
+      const scaleX = svgRect.width / VIEWBOX_W;
+      const scaleY = svgRect.height / VIEWBOX_H;
+
+      const { bbox } = loc;
+      const stateLeftPx = svgRect.left + (bbox.minX - VIEWBOX_X) * scaleX;
+      const stateRightPx = svgRect.left + (bbox.maxX - VIEWBOX_X) * scaleX;
+      const stateCenterYPx = svgRect.top + (bbox.cy - VIEWBOX_Y) * scaleY;
+
+      const count = Math.min(3, countsByState[stateId] || 0);
+      const hasStartups = count > 0;
+      const cardW = hasStartups ? Math.min(336, window.innerWidth - 24) : 248;
+      const cardH = hasStartups ? 148 + count * 78 : 88;
+      const gap = 14;
+
+      let x = stateRightPx + gap;
+      if (x + cardW > window.innerWidth - 16) {
+        x = stateLeftPx - cardW - gap;
+      }
+      x = Math.max(12, Math.min(x, window.innerWidth - cardW - 12));
+
+      let y = stateCenterYPx - cardH * 0.45;
+      y = Math.max(12, Math.min(y, window.innerHeight - cardH - 12));
+
+      setCardTransform({ x: Math.round(x), y: Math.round(y), visible: true });
+    },
+    [countsByState, selectedState]
+  );
+
+  const handleStateEnter = useCallback(
+    (stateId) => {
       if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
         return;
       }
       isPointerOverStateId.current = stateId;
       cancelCloseTimer();
       setHoveredState(stateId);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => positionCardForState(stateId));
     },
-    [cancelCloseTimer]
+    [cancelCloseTimer, positionCardForState]
   );
 
-  const handleStateMouseLeave = useCallback(
+  const handleStateLeave = useCallback(
     (stateId) => {
       if (isPointerOverStateId.current === stateId) {
         isPointerOverStateId.current = null;
@@ -269,12 +490,6 @@ export function InteractiveIndiaMap({
     [cancelCloseTimer]
   );
 
-  const closeSelectedPanel = useCallback(() => {
-    setSelectedState(null);
-    onExternalStateClear?.();
-  }, [onExternalStateClear]);
-
-  // Reset panel filters when state selection changes
   useEffect(() => {
     setPanelSearch('');
     setPanelCategory('All');
@@ -282,74 +497,32 @@ export function InteractiveIndiaMap({
     setPanelSort('popular');
   }, [selectedState]);
 
-  // Close drawer on Escape
   useEffect(() => {
     if (!selectedState) return;
     const onKey = (e) => {
-      if (e.key === 'Escape') closeSelectedPanel();
+      if (e.key === 'Escape') setSelectedState(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedState, closeSelectedPanel]);
+  }, [selectedState]);
 
-  const activeHoverLoc = hoveredState ? stateById[hoveredState] : null;
+  // Refine vertical clamp once actual floating card height renders
+  useEffect(() => {
+    if (!hoveredState || !floatingCardRef.current || selectedState) return;
+    const h = floatingCardRef.current.offsetHeight;
+    if (h > 0 && cardTransform.y + h > window.innerHeight - 12) {
+      setCardTransform((prev) => ({
+        ...prev,
+        y: Math.max(12, window.innerHeight - h - 12),
+      }));
+    }
+  }, [hoveredState, cardTransform.y, selectedState]);
+
+  const activeHoverLoc = hoveredState ? STATE_BY_ID[hoveredState] : null;
   const activeHoverStartups = hoveredState ? startupsByState[hoveredState] || [] : [];
   const topHoverStartups = activeHoverStartups.slice(0, 3);
 
-  // Compute exact viewport-safe floating card position beside the hovered state
-  const updateCardPosition = useCallback(() => {
-    if (!hoveredState || !svgRef.current || !activeHoverLoc || selectedState) {
-      setCardCoords((prev) => (prev.visible ? { ...prev, visible: false } : prev));
-      return;
-    }
-
-    const svgRect = svgRef.current.getBoundingClientRect();
-    const scaleX = svgRect.width / VIEWBOX_W;
-    const scaleY = svgRect.height / VIEWBOX_H;
-
-    const { bbox } = activeHoverLoc;
-    const stateLeftPx = svgRect.left + (bbox.minX - VIEWBOX_X) * scaleX;
-    const stateRightPx = svgRect.left + (bbox.maxX - VIEWBOX_X) * scaleX;
-    const stateCenterYPx = svgRect.top + (bbox.cy - VIEWBOX_Y) * scaleY;
-
-    const hasStartups = topHoverStartups.length > 0;
-    const measuredW = floatingCardRef.current?.offsetWidth;
-    const measuredH = floatingCardRef.current?.offsetHeight;
-    const cardW = measuredW || (hasStartups ? Math.min(336, window.innerWidth - 24) : 248);
-    const cardH = measuredH || (hasStartups ? 140 + topHoverStartups.length * 78 : 88);
-    const gap = 14;
-
-    // Prefer placing beside the right edge of the hovered state; flip to left if overflowing
-    let left = stateRightPx + gap;
-    if (left + cardW > window.innerWidth - 16) {
-      left = stateLeftPx - cardW - gap;
-    }
-    left = Math.max(12, Math.min(left, window.innerWidth - cardW - 12));
-
-    let top = stateCenterYPx - cardH * 0.45;
-    top = Math.max(12, Math.min(top, window.innerHeight - cardH - 12));
-
-    setCardCoords({ left, top, visible: true });
-  }, [hoveredState, activeHoverLoc, selectedState, topHoverStartups.length]);
-
-  useLayoutEffect(() => {
-    updateCardPosition();
-    const raf = requestAnimationFrame(updateCardPosition);
-    return () => cancelAnimationFrame(raf);
-  }, [updateCardPosition]);
-
-  useEffect(() => {
-    if (!hoveredState) return;
-    const onScrollOrResize = () => updateCardPosition();
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize);
-    return () => {
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
-    };
-  }, [hoveredState, updateCardPosition]);
-
-  const selectedLoc = selectedState ? stateById[selectedState] : null;
+  const selectedLoc = selectedState ? STATE_BY_ID[selectedState] : null;
   const selectedStartups = selectedState ? startupsByState[selectedState] || [] : [];
 
   const filteredPanelStartups = useMemo(() => {
@@ -383,19 +556,16 @@ export function InteractiveIndiaMap({
   }, [selectedStartups, panelSearch, panelCategory, panelStage, panelSort, savedIds, viewCounts]);
 
   const activeHighlightId = selectedState || hoveredState;
-  const activeHighlightLoc = activeHighlightId ? stateById[activeHighlightId] : null;
+  const activeHighlightLoc = activeHighlightId ? STATE_BY_ID[activeHighlightId] : null;
   const activeHighlightAccent =
     (activeHighlightId && STATE_HUB_METADATA[activeHighlightId]?.accent) || '#F26522';
 
-  const isHero = variant === 'hero';
-  const prefix = isHero ? 'hero' : 'eco';
-
   return (
     <div className="relative flex h-full w-full items-center justify-center">
-      {/* Subtle saffron & green ambient lighting */}
+      {/* Subtle ambient saffron & green backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mx-auto max-w-[680px] opacity-60 blur-3xl"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[660px] opacity-55 blur-3xl"
         style={{
           background:
             'radial-gradient(circle at 44% 24%, rgba(242, 101, 34, 0.12), transparent 48%), radial-gradient(circle at 56% 78%, rgba(19, 136, 8, 0.1), transparent 50%)',
@@ -407,146 +577,39 @@ export function InteractiveIndiaMap({
         viewBox={`${VIEWBOX_X} ${VIEWBOX_Y} ${VIEWBOX_W} ${VIEWBOX_H}`}
         role="img"
         aria-label="Interactive geographical map of India startup ecosystem"
-        className={`relative w-auto max-w-full overflow-visible select-none ${
-          isHero ? 'h-full max-h-[86dvh]' : 'h-auto max-h-[76dvh]'
-        }`}
+        className="relative h-full max-h-[85svh] w-auto max-w-full overflow-visible select-none"
       >
         <defs>
-          <linearGradient id={`${prefix}-surfaceGrad`} x1="25%" y1="0%" x2="75%" y2="100%">
+          <linearGradient id="india-surfaceGrad" x1="25%" y1="0%" x2="75%" y2="100%">
             <stop offset="0%" stopColor="#FFF6F0" />
             <stop offset="48%" stopColor="#FFFFFF" />
             <stop offset="100%" stopColor="#F3FAF2" />
           </linearGradient>
-
-          <filter id={`${prefix}-mapShadow`} x="-10%" y="-10%" width="125%" height="125%">
-            <feDropShadow
-              dx="4"
-              dy="7"
-              stdDeviation="6"
-              floodColor="#16140F"
-              floodOpacity="0.08"
-            />
-          </filter>
-
-          <filter id={`${prefix}-elevateSaffron`} x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow
-              dx="0"
-              dy="5"
-              stdDeviation="5"
-              floodColor="#F26522"
-              floodOpacity="0.34"
-            />
-          </filter>
-
-          <filter id={`${prefix}-elevateGreen`} x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow
-              dx="0"
-              dy="5"
-              stdDeviation="5"
-              floodColor="#138808"
-              floodOpacity="0.30"
-            />
-          </filter>
-
-          <filter id={`${prefix}-hubGlow`} x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="2.4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
-        {/* Extruded 3D depth silhouette */}
-        <g transform="translate(3.5, 5.5)" opacity="0.42" aria-hidden="true">
-          {stateLocations.map((loc) => (
-            <path key={`${prefix}-depth-${loc.id}`} d={loc.path} fill="#E4E1D7" />
-          ))}
-        </g>
+        {/* Memoized static base states (never re-renders on hover!) */}
+        <StaticIndiaBaseLayer
+          countsByState={countsByState}
+          onStateEnter={handleStateEnter}
+          onStateLeave={handleStateLeave}
+          onStateClick={handleStateClick}
+        />
 
-        {/* Subtle architectural Chakra watermark */}
-        {isHero && (
-          <g opacity="0.035" pointerEvents="none" aria-hidden="true">
-            <circle
-              cx={chakraCenter.x}
-              cy={chakraCenter.y}
-              r={chakraCenter.r}
-              fill="none"
-              stroke="#16140F"
-              strokeWidth="1.2"
-            />
-            <circle cx={chakraCenter.x} cy={chakraCenter.y} r="5.5" fill="#16140F" />
-            {chakraSpokes.map((s, i) => (
-              <line
-                key={`spoke-${i}`}
-                x1={s.x1}
-                y1={s.y1}
-                x2={s.x2}
-                y2={s.y2}
-                stroke="#16140F"
-                strokeWidth="0.9"
-              />
-            ))}
-          </g>
-        )}
-
-        {/* Base interactive state paths in STABLE DOM order (zero hover flicker!) */}
-        <g filter={`url(#${prefix}-mapShadow)`}>
-          {stateLocations.map((loc) => {
-            const count = startupsByState[loc.id]?.length || 0;
-            const hasData = count > 0;
-            const isHovered = hoveredState === loc.id;
-            const isSelected = selectedState === loc.id;
-
-            return (
-              <path
-                key={loc.id}
-                id={`${prefix}-state-${loc.id}`}
-                data-state-id={loc.id}
-                data-state-name={loc.name}
-                d={loc.path}
-                role="button"
-                tabIndex={0}
-                aria-label={`${loc.name}${hasData ? ` — ${count} startups` : ''}`}
-                onMouseEnter={() => handleStateMouseEnter(loc.id)}
-                onMouseLeave={() => handleStateMouseLeave(loc.id)}
-                onClick={() => handleStateClick(loc.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleStateClick(loc.id);
-                  }
-                }}
-                fill={
-                  isHovered || isSelected
-                    ? '#FFF7F0'
-                    : hasData
-                      ? '#FFFFFF'
-                      : `url(#${prefix}-surfaceGrad)`
-                }
-                stroke={hasData ? '#CCC7BA' : '#E0DDD3'}
-                strokeWidth={0.8}
-                strokeLinejoin="round"
-                className="cursor-pointer transition-colors duration-150 focus:outline-none"
-              />
-            );
-          })}
-        </g>
-
-        {/* Non-interactive elevated highlight overlay + glowing location indicator */}
+        {/* Lightweight GPU-friendly elevated highlight overlay (no SVG blur filter lag!) */}
         {activeHighlightLoc && (
           <g pointerEvents="none">
             <path
               d={activeHighlightLoc.path}
+              transform="translate(1.5, 2)"
+              fill={activeHighlightAccent}
+              fillOpacity="0.14"
+            />
+            <path
+              d={activeHighlightLoc.path}
               transform="translate(0, -2.5)"
-              filter={
-                activeHighlightAccent === '#138808'
-                  ? `url(#${prefix}-elevateGreen)`
-                  : `url(#${prefix}-elevateSaffron)`
-              }
               fill={activeHighlightAccent === '#138808' ? '#ECF7EB' : '#FFF1E8'}
               stroke={activeHighlightAccent}
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               strokeLinejoin="round"
             />
             {!STATE_HUB_METADATA[activeHighlightLoc.id] && (
@@ -554,237 +617,138 @@ export function InteractiveIndiaMap({
                 <circle
                   cx={activeHighlightLoc.bbox.cx}
                   cy={activeHighlightLoc.bbox.cy}
-                  r="8"
+                  r="7.5"
                   fill={activeHighlightAccent}
-                  fillOpacity="0.24"
+                  fillOpacity="0.2"
                 />
                 <circle
                   cx={activeHighlightLoc.bbox.cx}
                   cy={activeHighlightLoc.bbox.cy}
-                  r="3.8"
+                  r="3.5"
                   fill="#FFFFFF"
                   stroke={activeHighlightAccent}
-                  strokeWidth="1.8"
-                  filter={`url(#${prefix}-hubGlow)`}
+                  strokeWidth="1.7"
                 />
               </g>
             )}
           </g>
         )}
 
-        {/* Connecting ecosystem corridor arcs */}
-        <g fill="none" pointerEvents="none" aria-hidden="true">
-          {corridorPaths.map((arc) => {
-            const isActiveArc =
-              activeHighlightId === arc.fromId || activeHighlightId === arc.toId;
-            return (
-              <line
-                key={`${prefix}-base-arc-${arc.id}`}
-                x1={hubCoords[arc.fromId].x}
-                y1={hubCoords[arc.fromId].y}
-                x2={hubCoords[arc.toId].x}
-                y2={hubCoords[arc.toId].y}
-                stroke={isActiveArc ? activeHighlightAccent : '#16140F'}
-                strokeOpacity={isActiveArc ? 0.42 : 0.09}
-                strokeWidth={isActiveArc ? 1.35 : 0.85}
-                strokeDasharray="3 3"
-              />
-            );
-          })}
-
-          {!shouldReduceMotion &&
-            corridorPaths.map((arc) => (
-              <motion.path
-                key={`${prefix}-pulse-${arc.id}`}
-                d={arc.d}
-                stroke={arc.accent}
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeDasharray="24 180"
-                filter={`url(#${prefix}-hubGlow)`}
-                initial={{ strokeDashoffset: 204, opacity: 0 }}
-                animate={{
-                  strokeDashoffset: [204, 0],
-                  opacity: [0, 0.8, 0.8, 0],
-                }}
-                transition={{
-                  duration: arc.duration,
-                  delay: arc.delay,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              />
-            ))}
-        </g>
-
-        {/* Geographic hub dots & state names ONLY for states with verified startup records */}
-        <g pointerEvents="none">
-          {Object.values(STATE_HUB_METADATA).map((meta) => {
-            const count = startupsByState[meta.id]?.length || 0;
-            if (count === 0) return null;
-            const pt = hubCoords[meta.id];
-            const isHighlighted = hoveredState === meta.id || selectedState === meta.id;
-
-            return (
-              <g key={`${prefix}-hub-${meta.id}`}>
-                {!shouldReduceMotion && (
-                  <motion.circle
-                    cx={pt.x}
-                    cy={pt.y}
-                    r="9.5"
-                    fill={meta.accent}
-                    initial={{ scale: 0.6, opacity: 0.35 }}
-                    animate={{ scale: [0.65, 1.45, 0.65], opacity: [0.35, 0.04, 0.35] }}
-                    transition={{ duration: 3.3, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{ transformOrigin: `${pt.x}px ${pt.y}px` }}
-                  />
-                )}
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r={isHighlighted ? 5.8 : 4.5}
-                  fill="#FFFFFF"
-                  stroke={meta.accent}
-                  strokeWidth={isHighlighted ? 2.2 : 1.7}
-                  filter={`url(#${prefix}-hubGlow)`}
-                />
-                <circle cx={pt.x} cy={pt.y} r={isHighlighted ? 2.7 : 2} fill={meta.accent} />
-
-                <text
-                  x={pt.x + meta.labelOffset.dx}
-                  y={pt.y + meta.labelOffset.dy}
-                  textAnchor={meta.labelOffset.anchor}
-                  className={`font-sans text-[10.5px] ${
-                    isHighlighted ? 'fill-[#000000] font-bold' : 'fill-[#16140F]/85 font-semibold'
-                  }`}
-                  style={{
-                    paintOrder: 'stroke',
-                    stroke: '#FFFFFF',
-                    strokeWidth: '3.4px',
-                    strokeLinejoin: 'round',
-                  }}
-                >
-                  {meta.name}
-                </text>
-              </g>
-            );
-          })}
-        </g>
+        {/* Memoized static corridor lines & hub markers */}
+        <StaticHubsAndCorridors
+          countsByState={countsByState}
+          shouldReduceMotion={shouldReduceMotion}
+        />
       </svg>
 
-      {/* Real-Time Viewport-Safe Floating Startup Card beside the hovered state */}
-      <AnimatePresence>
-        {hoveredState && activeHoverLoc && cardCoords.visible && !selectedState && (
-          <motion.div
-            ref={floatingCardRef}
-            key={`floating-${hoveredState}`}
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={() => {
-              isPointerOverCard.current = true;
-              cancelCloseTimer();
-            }}
-            onMouseLeave={() => {
-              isPointerOverCard.current = false;
-              scheduleCloseIfOutside();
-            }}
-            style={{
-              position: 'fixed',
-              left: `${cardCoords.left}px`,
-              top: `${cardCoords.top}px`,
-              zIndex: 45,
-            }}
-            className="hidden sm:block"
-          >
-            {topHoverStartups.length > 0 ? (
-              <div className="w-[336px] rounded-[12px] border border-[#EAEAEA] bg-white p-4 shadow-[0_18px_44px_-12px_rgba(22,20,15,0.22)]">
-                <div className="flex items-start justify-between gap-2 border-b border-[#EAEAEA] pb-2.5">
-                  <div>
-                    <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#F26522] uppercase">
-                      Headquarters State
-                    </span>
-                    <h3 className="font-serif text-[21px] leading-tight text-[#000000]">
-                      {activeHoverLoc.name}
-                    </h3>
-                  </div>
-                  <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#16140F] tabular-nums">
-                    {activeHoverStartups.length}{' '}
-                    {activeHoverStartups.length === 1 ? 'Startup' : 'Startups'}
+      {/* Lightweight GPU-composited floating hover card (no AnimatePresence mount lag) */}
+      {hoveredState && activeHoverLoc && cardTransform.visible && !selectedState && (
+        <div
+          ref={floatingCardRef}
+          onMouseEnter={() => {
+            isPointerOverCard.current = true;
+            cancelCloseTimer();
+          }}
+          onMouseLeave={() => {
+            isPointerOverCard.current = false;
+            scheduleCloseIfOutside();
+          }}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            transform: `translate3d(${cardTransform.x}px, ${cardTransform.y}px, 0)`,
+            zIndex: 45,
+            willChange: 'transform',
+          }}
+          className="hidden transition-transform duration-150 ease-out sm:block"
+        >
+          {topHoverStartups.length > 0 ? (
+            <div className="w-[336px] rounded-[12px] border border-[#EAEAEA] bg-white p-4 shadow-[0_18px_40px_-12px_rgba(22,20,15,0.2)]">
+              <div className="flex items-start justify-between gap-2 border-b border-[#EAEAEA] pb-2.5">
+                <div>
+                  <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#F26522] uppercase">
+                    Headquarters State
                   </span>
-                </div>
-
-                <div className="mt-3 space-y-2.5">
-                  {topHoverStartups.map((st) => (
-                    <div
-                      key={st.id}
-                      className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-2.5 transition-colors hover:border-[#16140F]/25"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <StartupLogo startup={st} size="sm" />
-                          <div className="min-w-0">
-                            <p className="truncate text-[13.5px] font-bold text-[#16140F]">
-                              {st.name}
-                            </p>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#737373]">
-                              <span>{st.industry}</span>
-                              <span aria-hidden="true">·</span>
-                              <span>{st.headquarters}</span>
-                              {st.stage && (
-                                <span className="rounded bg-white px-1.5 py-0.25 text-[10px] font-semibold text-[#16140F] border border-[#EAEAEA]">
-                                  {st.stage}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                        {st.website && (
-                          <a
-                            href={st.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            aria-label={`Visit ${st.name} official website`}
-                            className="shrink-0 rounded p-1 text-[#737373] transition-colors hover:text-[#F26522]"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                      <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#737373]">
-                        {st.shortDescription}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleStateClick(hoveredState)}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#F26522]"
-                >
-                  <span>View All Startups</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ) : (
-              <div className="w-[248px] rounded-[12px] border border-[#EAEAEA] bg-white p-3.5 shadow-[0_14px_34px_-12px_rgba(22,20,15,0.2)]">
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#737373]" />
-                  <h3 className="font-serif text-[18px] leading-tight text-[#16140F]">
+                  <h3 className="font-serif text-[21px] leading-tight text-[#000000]">
                     {activeHoverLoc.name}
                   </h3>
                 </div>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-[#737373]">
-                  No startup listings available yet.
-                </p>
+                <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#16140F] tabular-nums">
+                  {activeHoverStartups.length}{' '}
+                  {activeHoverStartups.length === 1 ? 'Startup' : 'Startups'}
+                </span>
               </div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              <div className="mt-3 space-y-2.5">
+                {topHoverStartups.map((st) => (
+                  <div
+                    key={st.id}
+                    className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-2.5 transition-colors hover:border-[#16140F]/25"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <StartupLogo startup={st} size="sm" />
+                        <div className="min-w-0">
+                          <p className="truncate text-[13.5px] font-bold text-[#16140F]">
+                            {st.name}
+                          </p>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#737373]">
+                            <span>{st.industry}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{st.headquarters}</span>
+                            {st.stage && (
+                              <span className="rounded border border-[#EAEAEA] bg-white px-1.5 py-0.25 text-[10px] font-semibold text-[#16140F]">
+                                {st.stage}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      {st.website && (
+                        <a
+                          href={st.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`Visit ${st.name} official website`}
+                          className="shrink-0 rounded p-1 text-[#737373] transition-colors hover:text-[#F26522]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#737373]">
+                      {st.shortDescription}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleStateClick(hoveredState)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#F26522]"
+              >
+                <span>View All Startups</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : (
+            <div className="w-[248px] rounded-[12px] border border-[#EAEAEA] bg-white p-3.5 shadow-[0_14px_34px_-12px_rgba(22,20,15,0.18)]">
+              <div className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#737373]" />
+                <h3 className="font-serif text-[18px] leading-tight text-[#16140F]">
+                  {activeHoverLoc.name}
+                </h3>
+              </div>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#737373]">
+                No startup listings available yet.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Click / Tap Expanded Drawer: Desktop Side Panel & Mobile Bottom Sheet */}
       <AnimatePresence>
@@ -799,16 +763,16 @@ export function InteractiveIndiaMap({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={closeSelectedPanel}
+              transition={{ duration: 0.18 }}
+              onClick={() => setSelectedState(null)}
               className="fixed inset-0 bg-[#16140F]/40 backdrop-blur-[2px]"
             />
 
             <motion.aside
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 40, y: 24 }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 40, y: 20 }}
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 40, y: 24 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 40, y: 20 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-x-0 bottom-0 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-t-2xl border border-[#EAEAEA] bg-[#FAFAF8] shadow-2xl lg:top-0 lg:right-0 lg:bottom-0 lg:left-auto lg:max-h-none lg:w-full lg:max-w-[560px] lg:rounded-t-none lg:rounded-l-2xl"
             >
               <div className="flex justify-center pt-2.5 lg:hidden" aria-hidden="true">
@@ -819,7 +783,7 @@ export function InteractiveIndiaMap({
                 <div>
                   <button
                     type="button"
-                    onClick={closeSelectedPanel}
+                    onClick={() => setSelectedState(null)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F26522] hover:underline"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
@@ -843,7 +807,7 @@ export function InteractiveIndiaMap({
 
                 <button
                   type="button"
-                  onClick={closeSelectedPanel}
+                  onClick={() => setSelectedState(null)}
                   aria-label="Close state panel"
                   className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#737373] transition-colors hover:border-[#16140F] hover:text-[#16140F]"
                 >
@@ -856,17 +820,17 @@ export function InteractiveIndiaMap({
                   <div className="rounded-xl border border-[#EAEAEA] bg-white p-8 text-center">
                     <MapPin className="mx-auto h-7 w-7 text-[#737373]" />
                     <h4 className="mt-3 font-serif text-2xl text-[#16140F]">
-                      No Startup Listings Available
+                      No Startup Listings Available Yet
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[#737373]">
-                      No verified startup listings are currently available for{' '}
+                      No startup listings are currently available for{' '}
                       <strong>{selectedLoc.name}</strong>.
                     </p>
                     <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
                       <button
                         type="button"
                         onClick={() => {
-                          closeSelectedPanel();
+                          setSelectedState(null);
                           onOpenFounderJoin?.();
                         }}
                         className="rounded-lg bg-[#F26522] px-4.5 py-2.5 text-sm font-semibold text-white hover:bg-[#dc5617]"
@@ -875,7 +839,7 @@ export function InteractiveIndiaMap({
                       </button>
                       <button
                         type="button"
-                        onClick={closeSelectedPanel}
+                        onClick={() => setSelectedState(null)}
                         className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-4.5 py-2.5 text-sm font-semibold text-[#16140F] hover:border-[#16140F]"
                       >
                         Return to India Map

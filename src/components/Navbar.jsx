@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Bookmark, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
@@ -15,9 +15,8 @@ export function Navbar({
   activeSection,
   onNavigateSection,
   onOpenAuth,
-  savedCount,
-  onOpenSavedDrawer,
   userSession,
+  onOpenWorkspace,
   onSignOut,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -43,8 +42,8 @@ export function Navbar({
           initial={shouldReduceMotion ? { opacity: 0 } : { y: -76, opacity: 0 }}
           animate={shouldReduceMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { y: -76, opacity: 0 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed top-0 right-0 left-0 z-40 border-b border-[#EAEAEA] bg-[#FAFAF8]/95 shadow-[0_6px_24px_-16px_rgba(22,20,15,0.16)] backdrop-blur-md"
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed top-0 right-0 left-0 z-40 border-b border-[#EAEAEA] bg-[#FAFAF8]/95 shadow-[0_6px_24px_-16px_rgba(22,20,15,0.14)] backdrop-blur-md"
         >
           <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             {/* Left: STUDYLF Logo */}
@@ -57,8 +56,8 @@ export function Navbar({
               <BrandLogo />
             </a>
 
-            {/* Center: Section Links with Active Section Highlight */}
-            <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
+            {/* Center: Section Links */}
+            <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -68,16 +67,14 @@ export function Navbar({
                     onClick={(e) => handleNavClick(e, link.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative py-2 text-[14.5px] font-medium transition-colors focus:outline-none focus-visible:text-[#F26522] ${
-                      isActive
-                        ? 'text-[#F26522] font-semibold'
-                        : 'text-[#16140F]/80 hover:text-[#F26522]'
+                      isActive ? 'font-semibold text-[#F26522]' : 'text-[#16140F]/80 hover:text-[#F26522]'
                     }`}
                   >
                     {link.label}
                     {isActive && (
                       <motion.span
                         layoutId="activeNavIndicator"
-                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                         className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#F26522]"
                       />
                     )}
@@ -86,29 +83,24 @@ export function Navbar({
               })}
             </nav>
 
-            {/* Right: Saved, Sign In & Join STUDYLF */}
+            {/* Right: Sign In / Join STUDYLF (or Workspace access when authenticated; Saved button removed) */}
             <div className="hidden items-center gap-2.5 lg:flex">
-              <button
-                type="button"
-                onClick={onOpenSavedDrawer}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-[13.5px] font-medium text-[#16140F] transition-colors hover:border-[#16140F]/30 hover:bg-[#F5F5F0]"
-                aria-label={`Saved startups (${savedCount})`}
-              >
-                <Bookmark
-                  className={`h-3.5 w-3.5 ${
-                    savedCount > 0 ? 'fill-[#F26522] text-[#F26522]' : 'text-[#737373]'
-                  }`}
-                />
-                <span>Saved</span>
-                <span className="rounded-full bg-[#F5F5F0] px-1.5 py-0.5 text-[11px] font-semibold text-[#16140F] tabular-nums">
-                  {savedCount}
-                </span>
-              </button>
-
               {userSession ? (
-                <div className="flex items-center gap-3 pl-1">
-                  <span className="rounded-full border border-[#EAEAEA] bg-[#F5F5F0] px-3 py-1.5 text-[13px] font-medium text-[#16140F]">
-                    {userSession.name} · {userSession.role}
+                <div className="flex items-center gap-3">
+                  {(userSession.role === 'investor' || userSession.role === 'founder') && (
+                    <button
+                      type="button"
+                      onClick={onOpenWorkspace}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#16140F] px-3.5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#F26522]"
+                    >
+                      <LayoutDashboard className="h-3.5 w-3.5" />
+                      <span>
+                        {userSession.role === 'investor' ? 'Investor Workspace' : 'Founder Workspace'}
+                      </span>
+                    </button>
+                  )}
+                  <span className="rounded-full border border-[#EAEAEA] bg-[#F5F5F0] px-3 py-1.5 text-[13px] font-medium text-[#16140F] capitalize">
+                    {userSession.full_name} · {userSession.role}
                   </span>
                   <button
                     type="button"
@@ -129,7 +121,7 @@ export function Navbar({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onOpenAuth('join')}
+                    onClick={() => onOpenAuth('founder')}
                     className="rounded-lg bg-[#F26522] px-4.5 py-2.5 text-[14.5px] font-semibold text-white transition-all hover:bg-[#dc5617] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAF8]"
                   >
                     Join STUDYLF
@@ -138,22 +130,8 @@ export function Navbar({
               )}
             </div>
 
-            {/* Mobile Controls */}
+            {/* Mobile Toggle */}
             <div className="flex items-center gap-2 lg:hidden">
-              <button
-                type="button"
-                onClick={onOpenSavedDrawer}
-                aria-label={`Saved startups (${savedCount})`}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#EAEAEA] bg-white px-2.5 py-1.5 text-xs font-medium text-[#16140F]"
-              >
-                <Bookmark
-                  className={`h-3.5 w-3.5 ${
-                    savedCount > 0 ? 'fill-[#F26522] text-[#F26522]' : 'text-[#737373]'
-                  }`}
-                />
-                <span>Saved ({savedCount})</span>
-              </button>
-
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
@@ -192,20 +170,34 @@ export function Navbar({
 
               <div className="mt-4 flex flex-col gap-2.5 border-t border-[#EAEAEA] pt-4">
                 {userSession ? (
-                  <div className="flex items-center justify-between px-1">
-                    <span className="text-sm font-medium text-[#16140F]">
-                      {userSession.name} ({userSession.role})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSignOut();
-                        setMobileOpen(false);
-                      }}
-                      className="text-sm font-medium text-[#F26522]"
-                    >
-                      Sign Out
-                    </button>
+                  <div className="space-y-2.5">
+                    {(userSession.role === 'investor' || userSession.role === 'founder') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileOpen(false);
+                          onOpenWorkspace();
+                        }}
+                        className="w-full rounded-lg bg-[#16140F] px-4 py-2.5 text-[14.5px] font-semibold text-white"
+                      >
+                        Open {userSession.role === 'investor' ? 'Investor' : 'Founder'} Workspace
+                      </button>
+                    )}
+                    <div className="flex items-center justify-between px-1">
+                      <span className="text-sm font-medium text-[#16140F] capitalize">
+                        {userSession.full_name} ({userSession.role})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSignOut();
+                          setMobileOpen(false);
+                        }}
+                        className="text-sm font-medium text-[#F26522]"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
@@ -223,7 +215,7 @@ export function Navbar({
                       type="button"
                       onClick={() => {
                         setMobileOpen(false);
-                        onOpenAuth('join');
+                        onOpenAuth('founder');
                       }}
                       className="w-full rounded-lg bg-[#F26522] px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#dc5617]"
                     >
