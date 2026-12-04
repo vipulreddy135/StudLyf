@@ -53,7 +53,7 @@ export function FoundersSection({ onBringStartup }) {
   return (
     <section
       data-nav-section="founders"
-      className="border-b border-[#EAEAEA] bg-[#FAFAF8] py-18 sm:py-24"
+      className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
@@ -64,9 +64,9 @@ export function FoundersSection({ onBringStartup }) {
               return (
                 <div
                   key={feature.title}
-                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#D83290]/40"
+                  className="rounded-xl border border-[#EAEAEA] bg-white p-6 transition-colors hover:border-[#F16B45]/45"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FDF2F8] text-[#D83290]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#F16B45]/20 bg-[#FFF5F0] text-[#F16B45]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 font-sans text-[16px] font-bold text-[#16140F]">
@@ -84,7 +84,7 @@ export function FoundersSection({ onBringStartup }) {
           <div className="order-1 lg:order-2 lg:col-span-5">
             <span
               id="founders"
-              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#D83290] uppercase"
+              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#F16B45] uppercase"
             >
               For Founders
             </span>

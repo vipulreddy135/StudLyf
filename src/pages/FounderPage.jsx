@@ -352,7 +352,7 @@ export function FounderPage({
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28 }}
-      className="bg-[#FAFAF8] pt-18 text-[#16140F]"
+      className="bg-[#F7F7F3] text-[#171717]"
     >
       {/* 2. Hero Section */}
       <section className="relative overflow-hidden border-b border-[#EAEAEA] bg-gradient-to-b from-[#FFFFFF] via-[#FAFAF8] to-[#F5F5F0] py-16 sm:py-22">

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -14,10 +15,10 @@ import {
 } from 'lucide-react';
 
 const TABS = [
-  { id: 'grants', label: 'Grants', icon: Award, accent: '#281058' },
-  { id: 'investors', label: 'Investors', icon: Briefcase, accent: '#D83290' },
-  { id: 'mentors', label: 'Mentors', icon: Users, accent: '#16140F' },
-  { id: 'experts', label: 'Experts', icon: ShieldCheck, accent: '#E87048' },
+  { id: 'grants', label: 'Grants', icon: Award },
+  { id: 'investors', label: 'Investors', icon: Briefcase },
+  { id: 'mentors', label: 'Mentors', icon: Users },
+  { id: 'experts', label: 'Experts', icon: ShieldCheck },
 ];
 
 const EXPERT_CATEGORIES = [
@@ -43,36 +44,52 @@ export function OpportunitiesNetwork({
   const [query, setQuery] = useState('');
   const [grantTypeFilter, setGrantTypeFilter] = useState('All');
   const [expertCategory, setExpertCategory] = useState('All');
+  const [locationFilter, setLocationFilter] = useState('All');
+  const shouldReduceMotion = useReducedMotion();
 
   const grants = opportunities?.grants || [];
   const investors = opportunities?.investors || [];
   const mentors = opportunities?.mentors || [];
   const experts = opportunities?.experts || [];
 
+  const locationOptions = useMemo(() => {
+    const locs = new Set();
+    investors.forEach((i) => i.location && locs.add(i.location));
+    grants.forEach((g) => g.location_restriction && locs.add(g.location_restriction));
+    return ['All', ...Array.from(locs).slice(0, 8)];
+  }, [investors, grants]);
+
   const filteredGrants = useMemo(() => {
     const q = query.trim().toLowerCase();
     return grants.filter((g) => {
       const matchType = grantTypeFilter === 'All' || g.grant_type === grantTypeFilter;
+      const matchLoc =
+        locationFilter === 'All' ||
+        (g.location_restriction || 'India').toLowerCase().includes(locationFilter.toLowerCase());
       const matchQ =
         !q ||
         g.title.toLowerCase().includes(q) ||
         g.provider.toLowerCase().includes(q) ||
         g.description.toLowerCase().includes(q);
-      return matchType && matchQ;
+      return matchType && matchLoc && matchQ;
     });
-  }, [grants, grantTypeFilter, query]);
+  }, [grants, grantTypeFilter, locationFilter, query]);
 
   const filteredInvestors = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return investors.filter(
-      (i) =>
+    return investors.filter((i) => {
+      const matchLoc =
+        locationFilter === 'All' ||
+        (i.location || '').toLowerCase().includes(locationFilter.toLowerCase());
+      const matchQ =
         !q ||
         i.name.toLowerCase().includes(q) ||
         (i.organization || '').toLowerCase().includes(q) ||
         (i.location || '').toLowerCase().includes(q) ||
-        (i.preferredIndustries || []).join(' ').toLowerCase().includes(q)
-    );
-  }, [investors, query]);
+        (i.preferredIndustries || []).join(' ').toLowerCase().includes(q);
+      return matchLoc && matchQ;
+    });
+  }, [investors, locationFilter, query]);
 
   const filteredMentors = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -101,7 +118,7 @@ export function OpportunitiesNetwork({
   return (
     <section
       data-nav-section="opportunities"
-      className="border-b border-[#EAEAEA] bg-[#F5F5F0] py-18 sm:py-24"
+      className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -145,8 +162,12 @@ export function OpportunitiesNetwork({
           </div>
         </div>
 
-        {/* 4 Visually Distinct Tabs */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" role="tablist" aria-label="Opportunities and Network categories">
+        {/* 4 Category Boxes strictly in ONE HORIZONTAL ROW on desktop (scrollable strip on mobile) */}
+        <div
+          className="studylf-no-scrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 md:grid md:grid-cols-4 md:overflow-visible md:pb-0"
+          role="tablist"
+          aria-label="Opportunities and Network categories"
+        >
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -168,26 +189,29 @@ export function OpportunitiesNetwork({
                 onClick={() => {
                   setActiveTab(tab.id);
                   setQuery('');
+                  setLocationFilter('All');
                 }}
-                className={`flex items-center justify-between rounded-xl border p-4 text-left transition-all ${
+                className={`relative flex h-[78px] min-w-[180px] shrink-0 snap-start items-center justify-between overflow-hidden rounded-2xl border px-4 text-left transition-all duration-200 md:min-w-0 md:shrink ${
                   active
-                    ? 'border-[#16140F] bg-[#16140F] text-white shadow-sm'
-                    : 'border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#16140F]/35'
+                    ? 'border-[#171717] bg-[#171717] text-white shadow-md'
+                    : 'border-[#EAEAEA] bg-white text-[#171717] hover:border-[#F16B45]/45 hover:shadow-xs'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${
-                      active ? 'bg-white/15 text-white' : 'bg-[#F5F1FA] text-[#281058]'
+                <div className="flex items-center gap-3">
+                  <motion.span
+                    animate={shouldReduceMotion ? undefined : { scale: active ? 1.08 : 1 }}
+                    transition={{ duration: 0.2 }}
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                      active ? 'bg-white/15 text-[#F16B45]' : 'bg-[#FFF5F0] text-[#F16B45]'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
-                  </span>
+                    <Icon className="h-4.5 w-4.5" />
+                  </motion.span>
                   <span className="font-sans text-[15px] font-bold">{tab.label}</span>
                 </div>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
-                    active ? 'bg-white/20 text-white' : 'bg-[#F5F5F0] text-[#737373]'
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ${
+                    active ? 'bg-white/15 text-white' : 'bg-[#F5F5F0] text-[#737373]'
                   }`}
                 >
                   {count}
@@ -197,9 +221,9 @@ export function OpportunitiesNetwork({
           })}
         </div>
 
-        {/* Search & Sub-Filters */}
-        <div className="mt-5 flex flex-col gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex-1">
+        {/* Consistent Search, Industry/Category, Location & Clear Filter Bar */}
+        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#EAEAEA] bg-white p-4 shadow-2xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="relative min-w-[220px] flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
             <input
               type="text"
@@ -207,9 +231,22 @@ export function OpportunitiesNetwork({
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${activeTab}...`}
               aria-label={`Search ${activeTab}`}
-              className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-4 pl-10 text-sm text-[#16140F] placeholder:text-[#737373] focus:border-[#16140F] focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-4 pl-10 text-sm text-[#16140F] placeholder:text-[#737373] focus:border-[#E87048] focus:bg-white focus:outline-none"
             />
           </div>
+
+          <select
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+            aria-label="Filter by location"
+            className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium text-[#16140F]"
+          >
+            {locationOptions.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc === 'All' ? 'All Locations' : loc}
+              </option>
+            ))}
+          </select>
 
           {activeTab === 'grants' && (
             <div className="flex flex-wrap gap-1.5">
@@ -220,7 +257,7 @@ export function OpportunitiesNetwork({
                   onClick={() => setGrantTypeFilter(type)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                     grantTypeFilter === type
-                      ? 'studylf-gradient-bg text-white'
+                      ? 'bg-[#E87048] text-white'
                       : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
                   }`}
                 >
@@ -239,7 +276,7 @@ export function OpportunitiesNetwork({
                   onClick={() => setExpertCategory(cat)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                     expertCategory === cat
-                      ? 'bg-[#16140F] text-white'
+                      ? 'bg-[#0B0F1A] text-white'
                       : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
                   }`}
                 >
@@ -248,10 +285,33 @@ export function OpportunitiesNetwork({
               ))}
             </div>
           )}
+
+          {(query || grantTypeFilter !== 'All' || expertCategory !== 'All' || locationFilter !== 'All') && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setGrantTypeFilter('All');
+                setExpertCategory('All');
+                setLocationFilter('All');
+              }}
+              className="text-xs font-semibold text-[#E87048] hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
         </div>
 
-        {/* Active Tab Content */}
-        <div className="mt-6">
+        {/* Active Tab Content with smooth fade-and-slide transition */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6"
+          >
           {activeTab === 'grants' && (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {filteredGrants.map((grant) => (
@@ -469,7 +529,8 @@ export function OpportunitiesNetwork({
               ))}
             </div>
           )}
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
