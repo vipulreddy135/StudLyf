@@ -12,7 +12,7 @@ export function setStoredToken(token) {
   try {
     if (token) localStorage.setItem(TOKEN_KEY, token);
     else localStorage.removeItem(TOKEN_KEY);
-  } catch {}
+  } catch { }
 }
 
 export class ApiRequestError extends Error {
@@ -105,6 +105,7 @@ export const api = {
     const qs = new URLSearchParams(clean).toString();
     return apiFetch(`/api/startups${qs ? `?${qs}` : ''}`);
   },
+  getStartupById: (id) => apiFetch(`/api/startups/${encodeURIComponent(id)}`),
   getOpportunities: () => apiFetch('/api/opportunities'),
   reportStartup: (id, reason) =>
     apiFetch(`/api/startups/${id}/report`, { method: 'POST', body: JSON.stringify({ reason }) }),
@@ -178,6 +179,8 @@ export const api = {
 
   // Investor Workspace
   getInvestorWorkspace: () => apiFetch('/api/investor/workspace'),
+  updateInvestorProfile: (payload) =>
+    apiFetch('/api/investor/profile', { method: 'PUT', body: JSON.stringify(payload) }),
   updateApplicationStatus: (id, payload) =>
     apiFetch(`/api/investor/applications/${id}`, {
       method: 'PATCH',
@@ -215,9 +218,8 @@ export const api = {
     }),
   getOfferPdfUrl: (offerId, inline = false) => {
     const token = getStoredToken();
-    return `/api/offers/${offerId}/pdf?token=${encodeURIComponent(token)}${
-      inline ? '&disposition=inline' : ''
-    }`;
+    return `/api/offers/${offerId}/pdf?token=${encodeURIComponent(token)}${inline ? '&disposition=inline' : ''
+      }`;
   },
   createAssignment: (payload) =>
     apiFetch('/api/investor/assignments', { method: 'POST', body: JSON.stringify(payload) }),

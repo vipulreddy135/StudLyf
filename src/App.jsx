@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SAMPLE_STARTUPS } from './data/ecosystemData';
 import { api, getStoredToken, setStoredToken } from './services/api';
 import { Navbar } from './components/Navbar';
@@ -12,6 +13,23 @@ import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ScrollDownHint } from './components/ScrollDownHint';
 import { ReelsSection } from './components/ReelsSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+const InvestorPage = lazy(() =>
+  import('./pages/InvestorPage').then((m) => ({
+    default: m.InvestorPage,
+  }))
+);
+const FounderPage = lazy(() =>
+  import('./pages/FounderPage').then((m) => ({
+    default: m.FounderPage,
+  }))
+);
+const StartupProfilePage = lazy(() =>
+  import('./pages/StartupProfilePage').then((m) => ({
+    default: m.StartupProfilePage,
+  }))
+);
 
 const InvestorWorkspace = lazy(() =>
   import('./components/workspaces/InvestorWorkspace').then((m) => ({
@@ -37,7 +55,14 @@ const AdminWorkspace = lazy(() =>
 const NAV_SECTION_IDS = ['discover', 'investors', 'founders', 'about'];
 
 export default function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomeRoute = location.pathname === '/';
+  const isInvestorsRoute = location.pathname === '/investors';
+  const isFoundersRoute = location.pathname === '/founders';
+
   const [startups, setStartups] = useState(SAMPLE_STARTUPS);
+  const [loadingStartups, setLoadingStartups] = useState(true);
   const [opportunities, setOpportunities] = useState({
     grants: [],
     investors: [],
@@ -84,6 +109,8 @@ export default function App() {
       if (oppRes) setOpportunities(oppRes);
     } catch {
       // Static build fallback when backend isn't running
+    } finally {
+      setLoadingStartups(false);
     }
   }, []);
 
@@ -108,9 +135,16 @@ export default function App() {
     }
   }, [refreshPublicData]);
 
+  // Scroll to top when entering /investors or /founders directly
+  useEffect(() => {
+    if (!isHomeRoute) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [isHomeRoute, location.pathname]);
+
   // Reveal sticky navigation when visitor scrolls past the 100svh Hero
   useEffect(() => {
-    if (workspaceOpen) return;
+    if (workspaceOpen || !isHomeRoute) return;
     const heroEl = heroRef.current;
     if (!heroEl) return;
 
@@ -127,7 +161,7 @@ export default function App() {
 
   // Active section highlight
   useEffect(() => {
-    if (workspaceOpen) return;
+    if (workspaceOpen || !isHomeRoute) return;
     const observedIds = ['discover', 'investors', 'founders', 'opportunities', 'about'];
     const sectionEls = observedIds
       .map((id) => document.querySelector(`[data-nav-section="${id}"]`))
@@ -275,14 +309,27 @@ export default function App() {
 
   const handleNavigateSection = useCallback(
     (sectionId) => {
-      scrollToSection(sectionId, { behavior: 'smooth', updateHistory: true });
+      const cleanId = (sectionId || 'top').replace(/^#/, '');
+      if (cleanId === 'investors') {
+        navigate('/investors');
+        return;
+      }
+      if (cleanId === 'founders') {
+        navigate('/founders');
+        return;
+      }
+      if (!isHomeRoute) {
+        navigate(cleanId === 'top' ? '/' : `/#${cleanId}`);
+        return;
+      }
+      scrollToSection(cleanId, { behavior: 'smooth', updateHistory: true });
     },
-    [scrollToSection]
+    [isHomeRoute, navigate, scrollToSection]
   );
 
   // Sync direct #hash URL on load/refresh, workspace exit, and browser Back/Forward
   useEffect(() => {
-    if (workspaceOpen) return;
+    if (workspaceOpen || !isHomeRoute) return;
 
     const syncFromHash = (behavior = 'auto') => {
       const hashId = window.location.hash.replace(/^#/, '');
@@ -296,6 +343,7 @@ export default function App() {
     syncFromHash('auto');
 
     const onHistoryChange = () => {
+      if (window.location.pathname !== '/') return;
       const hashId = window.location.hash.replace(/^#/, '') || 'top';
       scrollToSection(hashId, { behavior: 'smooth', updateHistory: false });
     };
@@ -307,7 +355,7 @@ export default function App() {
       window.removeEventListener('popstate', onHistoryChange);
       cleanupScrollCorrectionRef.current?.();
     };
-  }, [workspaceOpen, scrollToSection]);
+  }, [workspaceOpen, isHomeRoute, location.hash, scrollToSection]);
 
   const handleViewDetails = useCallback((startup) => {
     setSelectedStartup(startup);
@@ -415,12 +463,19 @@ export default function App() {
     );
   }
 
+  const resolvedActiveNav = isInvestorsRoute
+    ? 'investors'
+    : isFoundersRoute
+      ? 'founders'
+      : activeSection;
+
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#16140F]">
-      {/* Scroll-triggered sticky navigation bar (Saved removed from header) */}
+      {/* Scroll-triggered sticky navigation bar on home; always visible on /investors & /founders */}
       <Navbar
-        visible={navVisible}
-        activeSection={activeSection}
+        visible={isHomeRoute ? navVisible : true}
+        activeSection={resolvedActiveNav}
+        showBackHome={!isHomeRoute}
         onNavigateSection={handleNavigateSection}
         onOpenAuth={(mode) => setAuthModalMode(mode)}
         userSession={userSession}
@@ -429,81 +484,164 @@ export default function App() {
       />
 
       <main>
-        {/* 1. Initial Viewport (100svh): Interactive Animated Map of India ONLY */}
-        <Hero
-          ref={heroRef}
-          startups={startups}
-          savedIds={savedIds}
-          viewCounts={viewCounts}
-          onToggleSave={handleToggleSave}
-          onViewDetails={handleViewDetails}
-          onOpenFounderJoin={() => setAuthModalMode('founder')}
-        />
+        <ErrorBoundary>
+          <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                {/* 1. Initial Viewport (100svh): Interactive Animated Map of India ONLY */}
+                <Hero
+                  ref={heroRef}
+                  startups={startups}
+                  savedIds={savedIds}
+                  viewCounts={viewCounts}
+                  onToggleSave={handleToggleSave}
+                  onViewDetails={handleViewDetails}
+                  onOpenFounderJoin={() => setAuthModalMode('founder')}
+                />
 
-        {/* 2. Discover Startups (Paginated) */}
-        <StartupDiscovery
-          startups={startups}
-          savedIds={savedIds}
-          viewCounts={viewCounts}
-          onToggleSave={handleToggleSave}
-          onViewDetails={handleViewDetails}
-          onOpenFounderJoin={() =>
-            userSession?.role === 'founder'
-              ? setWorkspaceOpen(true)
-              : setAuthModalMode('founder')
-          }
-          externalCityFilter={cityFilter}
-          onClearExternalCityFilter={() => setCityFilter('')}
-        />
+                {/* 2. Discover Startups (Paginated) */}
+                <StartupDiscovery
+                  startups={startups}
+                  savedIds={savedIds}
+                  viewCounts={viewCounts}
+                  onToggleSave={handleToggleSave}
+                  onViewDetails={handleViewDetails}
+                  onOpenFounderJoin={() =>
+                    userSession?.role === 'founder'
+                      ? setWorkspaceOpen(true)
+                      : setAuthModalMode('founder')
+                  }
+                  externalCityFilter={cityFilter}
+                  onClearExternalCityFilter={() => setCityFilter('')}
+                />
 
-        {/* 3. For Investors */}
-        <InvestorsSection
-          savedStartups={savedStartups}
-          onViewDetails={handleViewDetails}
-          onJoinInvestor={() =>
-            userSession?.role === 'investor'
-              ? setWorkspaceOpen(true)
-              : setAuthModalMode('investor')
-          }
-        />
+                {/* 3. For Investors */}
+                <InvestorsSection
+                  savedStartups={savedStartups}
+                  onViewDetails={handleViewDetails}
+                  onJoinInvestor={() =>
+                    userSession?.role === 'investor'
+                      ? setWorkspaceOpen(true)
+                      : setAuthModalMode('investor')
+                  }
+                />
 
-        {/* 4. For Founders */}
-        <FoundersSection
-          onBringStartup={() =>
-            userSession?.role === 'founder'
-              ? setWorkspaceOpen(true)
-              : setAuthModalMode('founder')
-          }
-        />
+                {/* 4. For Founders */}
+                <FoundersSection
+                  onBringStartup={() =>
+                    userSession?.role === 'founder'
+                      ? setWorkspaceOpen(true)
+                      : setAuthModalMode('founder')
+                  }
+                />
 
-        {/* 5. Unified Opportunities & Network (Grants, Investors, Mentors, Experts) */}
-        <OpportunitiesNetwork
-          opportunities={opportunities}
-          userSession={userSession}
-          onOpenAuth={(mode) => setAuthModalMode(mode)}
-          onOpenWorkspace={() => setWorkspaceOpen(true)}
-          onApplyGrant={() => {
-            if (userSession?.role === 'founder') setWorkspaceOpen(true);
-            else setAuthModalMode('founder');
-          }}
-          onApplyInvestor={() => {
-            if (userSession?.role === 'founder') setWorkspaceOpen(true);
-            else setAuthModalMode('founder');
-          }}
-          onRequestNetwork={() => {
-            if (userSession) setWorkspaceOpen(true);
-            else setAuthModalMode('founder');
-          }}
-        />
+                {/* 5. Unified Opportunities & Network (Grants, Investors, Mentors, Experts) */}
+                <OpportunitiesNetwork
+                  opportunities={opportunities}
+                  userSession={userSession}
+                  onOpenAuth={(mode) => setAuthModalMode(mode)}
+                  onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  onApplyGrant={() => {
+                    if (userSession?.role === 'founder') setWorkspaceOpen(true);
+                    else setAuthModalMode('founder');
+                  }}
+                  onApplyInvestor={() => {
+                    if (userSession?.role === 'founder') setWorkspaceOpen(true);
+                    else setAuthModalMode('founder');
+                  }}
+                  onRequestNetwork={() => {
+                    if (userSession) setWorkspaceOpen(true);
+                    else setAuthModalMode('founder');
+                  }}
+                />
 
-        {/* 6. Curated 9:16 Reels */}
-        <ReelsSection />
+                {/* 6. Curated 9:16 Reels */}
+                <ReelsSection />
 
-        {/* 7. About STUDYLF */}
-        <AboutSection
-          onJoinFounder={() => setAuthModalMode('founder')}
-          onJoinInvestor={() => setAuthModalMode('investor')}
-        />
+                {/* 7. About STUDYLF */}
+                <AboutSection
+                  onJoinFounder={() => setAuthModalMode('founder')}
+                  onJoinInvestor={() => setAuthModalMode('investor')}
+                />
+              </>
+            }
+          />
+
+          <Route
+            path="/investors"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    Loading Investor Platform...
+                  </div>
+                }
+              >
+                <InvestorPage
+                  startups={startups}
+                  opportunities={opportunities}
+                  loadingStartups={loadingStartups}
+                  savedIds={savedIds}
+                  viewCounts={viewCounts}
+                  onToggleSave={handleToggleSave}
+                  userSession={userSession}
+                  onAuthSuccess={handleAuthSuccess}
+                  onOpenAuth={(mode) => setAuthModalMode(mode)}
+                  onOpenWorkspace={() => setWorkspaceOpen(true)}
+                />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/startups/:startupId"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    Loading Startup Profile...
+                  </div>
+                }
+              >
+                <StartupProfilePage
+                  startups={startups}
+                  savedIds={savedIds}
+                  onToggleSave={handleToggleSave}
+                  userSession={userSession}
+                  onOpenAuth={(mode) => setAuthModalMode(mode)}
+                  onOpenWorkspace={() => setWorkspaceOpen(true)}
+                />
+              </Suspense>
+            }
+          />
+
+          <Route
+            path="/founders"
+            element={
+              <Suspense
+                fallback={
+                  <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    Loading Founder Platform...
+                  </div>
+                }
+              >
+                <FounderPage
+                  opportunities={opportunities}
+                  userSession={userSession}
+                  onAuthSuccess={handleAuthSuccess}
+                  onOpenAuth={(mode) => setAuthModalMode(mode)}
+                  onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  onStartupCreated={refreshPublicData}
+                />
+              </Suspense>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
 
       <Footer
@@ -511,7 +649,7 @@ export default function App() {
         onNavigateSection={handleNavigateSection}
       />
 
-      <ScrollDownHint />
+      {isHomeRoute && <ScrollDownHint />}
 
       {/* Modals */}
       <StartupDetailModal

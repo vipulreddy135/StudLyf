@@ -218,15 +218,25 @@ app.post('/api/auth/register', async (req, res) => {
       fundingStage,
       fundingRequirements,
       startupDescription,
+      problemStatement,
+      solutionUvp,
+      businessModel,
+      traction,
+      revenueRange,
+      teamSize,
+      logoDocId,
       pitchDeckDocId,
       organization,
       investorType,
       location,
       preferredIndustries,
       investmentStages,
+      preferredLocations,
       investmentRange,
       portfolioInfo,
       investmentPreferences,
+      investmentExperience,
+      bio,
       experienceYears,
       expertise,
       expertCategory,
@@ -288,17 +298,22 @@ app.post('/api/auth/register', async (req, res) => {
             : `https://${website.trim()}`
           : '';
 
+        const cleanLogoUrl = logoDocId ? `/api/public/logos/${startupId}` : '';
+
         db.prepare(`
           INSERT INTO startup_profiles (
-            id, owner_user_id, name, short_description, description, website, industry,
+            id, owner_user_id, name, logo_url, logo_doc_id, short_description, description, website, industry,
             state_id, state_name, headquarters, founding_year, founder_details,
+            problem_statement, solution_uvp, business_model, traction, revenue_range, customer_metrics,
             funding_stage, funding_requirements, pitch_deck_doc_id, is_verified,
             verification_status, source_name, provenance, popularity_score, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'User submitted', 'User submitted', 'Submitted directly by founder during registration', 55, ?, ?)
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'User submitted', 'User submitted', 'Submitted directly by founder during registration', 55, ?, ?)
         `).run(
           startupId,
           userId,
           startupName.trim(),
+          cleanLogoUrl,
+          logoDocId || null,
           startupDescription.trim().slice(0, 180),
           startupDescription.trim(),
           cleanWebsite,
@@ -308,6 +323,12 @@ app.post('/api/auth/register', async (req, res) => {
           headquarters.trim(),
           foundingYear ? Number(foundingYear) : null,
           fullName.trim(),
+          problemStatement?.trim() || '',
+          solutionUvp?.trim() || '',
+          businessModel?.trim() || '',
+          traction?.trim() || '',
+          revenueRange?.trim() || '',
+          teamSize ? `Team size: ${String(teamSize).trim()}` : '',
           fundingStage || 'Pre-Seed',
           fundingRequirements?.trim() || '',
           pitchDeckDocId || null,
@@ -318,13 +339,17 @@ app.post('/api/auth/register', async (req, res) => {
         if (pitchDeckDocId) {
           db.prepare('UPDATE uploaded_documents SET owner_user_id = ? WHERE id = ?').run(userId, pitchDeckDocId);
         }
+        if (logoDocId) {
+          db.prepare('UPDATE uploaded_documents SET owner_user_id = ? WHERE id = ?').run(userId, logoDocId);
+        }
       } else if (role === 'investor') {
         db.prepare(`
           INSERT INTO investor_profiles (
             user_id, organization, investor_type, website, location,
-            preferred_industries_json, investment_stages_json, investment_range,
-            portfolio_info, investment_preferences, is_verified
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
+            preferred_industries_json, investment_stages_json, preferred_locations_json,
+            investment_range, portfolio_info, investment_preferences,
+            linkedin, investment_experience, bio, is_verified
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)
         `).run(
           userId,
           organization?.trim() || '',
@@ -333,9 +358,13 @@ app.post('/api/auth/register', async (req, res) => {
           location?.trim() || '',
           JSON.stringify(Array.isArray(preferredIndustries) ? preferredIndustries : []),
           JSON.stringify(Array.isArray(investmentStages) ? investmentStages : []),
+          JSON.stringify(Array.isArray(preferredLocations) ? preferredLocations : []),
           investmentRange?.trim() || '',
           portfolioInfo?.trim() || '',
-          investmentPreferences?.trim() || ''
+          investmentPreferences?.trim() || '',
+          linkedin?.trim() || '',
+          investmentExperience?.trim() || '',
+          bio?.trim() || ''
         );
 
         db.prepare('INSERT INTO shortlists (id, investor_user_id, name, created_at) VALUES (?, ?, ?, ?)').run(
@@ -631,6 +660,25 @@ app.get('/api/startups', (req, res) => {
   res.json({ total, page: pageNum, limit: limitNum, startups: paginated });
 });
 
+app.get('/api/startups/:id', (req, res) => {
+  const row = db.prepare('SELECT * FROM startup_profiles WHERE id = ?').get(req.params.id);
+  if (!row) {
+    return res.status(404).json({ error: 'Startup profile not found.' });
+  }
+  // Never expose restricted documents without founder authorization or ownership
+  const formatted = formatStartupRow(row, false);
+  res.json({
+    startup: {
+      ...formatted,
+      restrictedDocuments: [
+        { key: 'pitchDeck', label: 'Pitch Deck', available: Boolean(row.pitch_deck_doc_id), authorized: false },
+        { key: 'financials', label: 'Detailed Financial Reports', available: Boolean(row.financial_doc_id), authorized: false },
+        { key: 'businessPlan', label: 'Business Plan & Legal Documents', available: false, authorized: false },
+      ],
+    },
+  });
+});
+
 app.get('/api/opportunities', (req, res) => {
   const grants = db.prepare('SELECT * FROM grants').all();
   const mentors = db.prepare('SELECT * FROM mentors').all();
@@ -641,7 +689,8 @@ app.get('/api/opportunities', (req, res) => {
     .prepare(`
       SELECT u.id, u.full_name, ip.organization, ip.investor_type, ip.website,
              ip.location, ip.preferred_industries_json, ip.investment_stages_json,
-             ip.investment_range, ip.portfolio_info, ip.investment_preferences, ip.is_verified
+             ip.investment_range, ip.portfolio_info, ip.investment_preferences,
+             ip.linkedin, ip.investment_experience, ip.is_verified
       FROM users u
       JOIN investor_profiles ip ON ip.user_id = u.id
       WHERE u.role = 'investor'
@@ -659,6 +708,8 @@ app.get('/api/opportunities', (req, res) => {
       investmentRange: inv.investment_range,
       portfolioInfo: inv.portfolio_info,
       investmentPreferences: inv.investment_preferences,
+      linkedin: inv.linkedin || '',
+      investmentExperience: inv.investment_experience || '',
       isVerified: Boolean(inv.is_verified),
     }));
 
@@ -830,14 +881,14 @@ app.get('/api/network/workspace', requireAuth, requireRole('mentor', 'expert'), 
   const profile = db.prepare(`SELECT * FROM ${table} WHERE user_id = ?`).get(req.user.id);
   const requests = profile
     ? db
-        .prepare(`
+      .prepare(`
           SELECT mr.*, u.full_name AS requester_name, u.email AS requester_email
           FROM mentorship_requests mr
           JOIN users u ON u.id = mr.requester_user_id
           WHERE mr.target_type = ? AND mr.target_id = ?
           ORDER BY mr.created_at DESC
         `)
-        .all(req.user.role, profile.id)
+      .all(req.user.role, profile.id)
     : [];
 
   res.json({ profile, requests });
@@ -890,9 +941,8 @@ app.patch('/api/network/requests/:id', requireAuth, requireRole('mentor', 'exper
       recipientEmail: requester.email,
       type: 'network_request_update',
       title: `${req.user.role === 'mentor' ? 'Mentor' : 'Expert'} Request ${status}: ${profile.name}`,
-      body: `${profile.name} updated your session request ("${requestRow.topic}") to ${status}.${
-        meetingLink ? `\nMeeting link: ${meetingLink}` : ''
-      }${responseNote ? `\nNote: ${responseNote}` : ''}`,
+      body: `${profile.name} updated your session request ("${requestRow.topic}") to ${status}.${meetingLink ? `\nMeeting link: ${meetingLink}` : ''
+        }${responseNote ? `\nNote: ${responseNote}` : ''}`,
     });
   }
   res.json({ ok: true, status });
@@ -1278,9 +1328,8 @@ app.post('/api/founder/applications', requireAuth, requireRole('founder'), async
     recipientEmail: investor.email,
     type: 'application_received',
     title: `New Startup Application: ${startup.name}`,
-    body: `${startup.name} (${startup.industry}, ${startup.headquarters}) submitted an application.\n\nMessage: ${
-      pitchNote || 'See full profile in Investor Workspace.'
-    }`,
+    body: `${startup.name} (${startup.industry}, ${startup.headquarters}) submitted an application.\n\nMessage: ${pitchNote || 'See full profile in Investor Workspace.'
+      }`,
   });
 
   res.status(201).json({ applicationId: id, status: 'Received' });
@@ -1466,9 +1515,8 @@ app.patch('/api/founder/meetings/:id', requireAuth, requireRole('founder'), asyn
         recipientEmail: investor.email,
         type: 'meeting_response',
         title: `Meeting ${status}: ${mtg.title}`,
-        body: `${req.user.full_name} marked "${mtg.title}" as ${status}.${
-          rescheduleNote ? `\nNote: ${rescheduleNote}` : ''
-        }`,
+        body: `${req.user.full_name} marked "${mtg.title}" as ${status}.${rescheduleNote ? `\nNote: ${rescheduleNote}` : ''
+          }`,
       });
     }
   }
@@ -1533,9 +1581,8 @@ app.patch('/api/founder/offers/:id', requireAuth, requireRole('founder'), async 
       recipientEmail: investor.email,
       type: 'offer_response',
       title: `Offer Update (${action.toUpperCase()}): ${offer.currency} ${offer.proposed_amount}`,
-      body: `Founder ${req.user.full_name} responded (${action}) to your offer proposal.\nNote: ${
-        responseNote || 'None'
-      }`,
+      body: `Founder ${req.user.full_name} responded (${action}) to your offer proposal.\nNote: ${responseNote || 'None'
+        }`,
     });
   }
 
@@ -1676,10 +1723,10 @@ app.get('/api/investor/workspace', requireAuth, requireRole('investor'), (req, r
     overview,
     profile: profile
       ? {
-          ...profile,
-          preferredIndustries: JSON.parse(profile.preferred_industries_json || '[]'),
-          investmentStages: JSON.parse(profile.investment_stages_json || '[]'),
-        }
+        ...profile,
+        preferredIndustries: JSON.parse(profile.preferred_industries_json || '[]'),
+        investmentStages: JSON.parse(profile.investment_stages_json || '[]'),
+      }
       : null,
     applications,
     shortlists,
@@ -1692,6 +1739,62 @@ app.get('/api/investor/workspace', requireAuth, requireRole('investor'), (req, r
     emailConfig: getEmailProviderConfig(),
     aiConfig: getAiProviderStatus(),
     calendarConfig: getCalendarConfigStatus(),
+  });
+});
+
+app.put('/api/investor/profile', requireAuth, requireRole('investor'), (req, res) => {
+  const {
+    organization,
+    investorType,
+    website,
+    location,
+    preferredIndustries,
+    investmentStages,
+    investmentRange,
+    portfolioInfo,
+    investmentPreferences,
+    linkedin,
+    investmentExperience,
+  } = req.body || {};
+
+  db.prepare(`
+    UPDATE investor_profiles
+    SET organization = COALESCE(?, organization),
+        investor_type = COALESCE(?, investor_type),
+        website = COALESCE(?, website),
+        location = COALESCE(?, location),
+        preferred_industries_json = COALESCE(?, preferred_industries_json),
+        investment_stages_json = COALESCE(?, investment_stages_json),
+        investment_range = COALESCE(?, investment_range),
+        portfolio_info = COALESCE(?, portfolio_info),
+        investment_preferences = COALESCE(?, investment_preferences),
+        linkedin = COALESCE(?, linkedin),
+        investment_experience = COALESCE(?, investment_experience)
+    WHERE user_id = ?
+  `).run(
+    organization !== undefined ? String(organization).trim() : null,
+    investorType !== undefined ? String(investorType).trim() : null,
+    website !== undefined ? String(website).trim() : null,
+    location !== undefined ? String(location).trim() : null,
+    Array.isArray(preferredIndustries) ? JSON.stringify(preferredIndustries) : null,
+    Array.isArray(investmentStages) ? JSON.stringify(investmentStages) : null,
+    investmentRange !== undefined ? String(investmentRange).trim() : null,
+    portfolioInfo !== undefined ? String(portfolioInfo).trim() : null,
+    investmentPreferences !== undefined ? String(investmentPreferences).trim() : null,
+    linkedin !== undefined ? String(linkedin).trim() : null,
+    investmentExperience !== undefined ? String(investmentExperience).trim() : null,
+    req.user.id
+  );
+
+  const updated = db.prepare('SELECT * FROM investor_profiles WHERE user_id = ?').get(req.user.id);
+  res.json({
+    profile: updated
+      ? {
+          ...updated,
+          preferredIndustries: JSON.parse(updated.preferred_industries_json || '[]'),
+          investmentStages: JSON.parse(updated.investment_stages_json || '[]'),
+        }
+      : null,
   });
 });
 
@@ -1755,9 +1858,8 @@ app.patch('/api/investor/applications/:id', requireAuth, requireRole('investor')
         recipientEmail: founder.email,
         type: 'application_status',
         title: `Application Status Updated: ${startup?.name || 'Startup'} -> ${nextStatus}`,
-        body: `Your application status was updated to "${nextStatus}" by ${req.user.full_name}.${
-          decisionReason ? `\n\nNotes: ${decisionReason}` : ''
-        }`,
+        body: `Your application status was updated to "${nextStatus}" by ${req.user.full_name}.${decisionReason ? `\n\nNotes: ${decisionReason}` : ''
+          }`,
       });
     }
   }
@@ -1974,9 +2076,8 @@ app.post('/api/investor/offers', requireAuth, requireRole('investor'), async (re
       eventType: 'offer_sent',
       to: targetEmail,
       subject: `[STUDYLF] Proposed Investment Offer for ${appRow.startup_name}`,
-      text: `Dear ${appRow.founder_name},\n\n${req.user.full_name}${
-        investorProfile?.organization ? ` (${investorProfile.organization})` : ''
-      } has issued a non-binding Investment Offer Proposal for ${appRow.startup_name}.\n\nProposed Amount: ${offerRecord.currency} ${offerRecord.proposed_amount}\nInstrument: ${offerRecord.instrument_type}\nOffer Expiry: ${expiryDate}\n\nPlease review the attached PDF and respond inside your STUDYLF Founder Workspace.`,
+      text: `Dear ${appRow.founder_name},\n\n${req.user.full_name}${investorProfile?.organization ? ` (${investorProfile.organization})` : ''
+        } has issued a non-binding Investment Offer Proposal for ${appRow.startup_name}.\n\nProposed Amount: ${offerRecord.currency} ${offerRecord.proposed_amount}\nInstrument: ${offerRecord.instrument_type}\nOffer Expiry: ${expiryDate}\n\nPlease review the attached PDF and respond inside your STUDYLF Founder Workspace.`,
       attachments: [{ filename: `STUDYLF-Offer-${appRow.startup_name.replace(/\s+/g, '-')}.pdf`, content: pdfBuffer }],
     });
 
@@ -2185,9 +2286,8 @@ app.patch('/api/investor/assignments/:id', requireAuth, requireRole('investor'),
         recipientEmail: founder.email,
         type: 'assignment_review',
         title: `Assignment ${status}: ${asg.title}`,
-        body: `Investor ${req.user.full_name} updated assignment "${asg.title}" to ${status}.${
-          reviewComments ? `\nComments: ${reviewComments}` : ''
-        }`,
+        body: `Investor ${req.user.full_name} updated assignment "${asg.title}" to ${status}.${reviewComments ? `\nComments: ${reviewComments}` : ''
+          }`,
       });
     }
   }
@@ -2274,9 +2374,8 @@ app.post('/api/investor/meetings', requireAuth, requireRole('investor'), async (
       recipientEmail: founder.email,
       type: 'meeting_scheduled',
       title: `Meeting Invitation: ${title.trim()}`,
-      body: `${req.user.full_name} scheduled a meeting for ${scheduledAt} (${timezone}, ${durationMinutes} mins).\nAgenda: ${
-        agenda || description || 'Startup review'
-      }\nMeeting Link: ${effectiveLink || 'Not yet provided'}`,
+      body: `${req.user.full_name} scheduled a meeting for ${scheduledAt} (${timezone}, ${durationMinutes} mins).\nAgenda: ${agenda || description || 'Startup review'
+        }\nMeeting Link: ${effectiveLink || 'Not yet provided'}`,
     });
   }
 

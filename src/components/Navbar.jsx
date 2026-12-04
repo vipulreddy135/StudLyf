@@ -1,18 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { LayoutDashboard, Menu, X } from 'lucide-react';
+import { ArrowLeft, LayoutDashboard, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
-  { id: 'discover', label: 'Discover Startups', href: '#discover' },
-  { id: 'investors', label: 'For Investors', href: '#investors' },
-  { id: 'founders', label: 'For Founders', href: '#founders' },
-  { id: 'about', label: 'About Us', href: '#about' },
+  { id: 'investors', label: 'For Investors', href: '/investors' },
+  { id: 'founders', label: 'For Founders', href: '/founders' },
+  { id: 'about', label: 'About Us', href: '/#about' },
 ];
 
 export function Navbar({
   visible,
   activeSection,
+  showBackHome = false,
   onNavigateSection,
   onOpenAuth,
   userSession,
@@ -65,15 +65,28 @@ export function Navbar({
             ref={topBarRef}
             className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
           >
-            {/* Left: STUDYLF Logo */}
-            <a
-              href="#top"
-              onClick={(e) => handleNavClick(e, 'top')}
-              className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#281058]"
-              aria-label="STUDYLF Top"
-            >
-              <BrandLogo />
-            </a>
+            {/* Left: STUDYLF Logo + Optional Back to Home */}
+            <div className="flex items-center gap-3">
+              <a
+                href="/"
+                onClick={(e) => handleNavClick(e, 'top')}
+                className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#281058]"
+                aria-label="STUDYLF Home"
+              >
+                <BrandLogo />
+              </a>
+              {showBackHome && (
+                <a
+                  href="/"
+                  onClick={(e) => handleNavClick(e, 'top')}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#EAEAEA] bg-white px-2.5 py-1 text-xs font-semibold text-[#16140F] transition-colors hover:border-[#E87048] hover:text-[#E87048]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Back to Home</span>
+                  <span className="sm:hidden">Home</span>
+                </a>
+              )}
+            </div>
 
             {/* Center: Section Links */}
             <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary Navigation">

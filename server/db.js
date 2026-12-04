@@ -461,6 +461,10 @@ function runSafeMigrations() {
   ensureColumn('users', 'reset_expires_at', 'TEXT');
 
   ensureColumn('investor_profiles', 'is_verified', 'INTEGER NOT NULL DEFAULT 0');
+  ensureColumn('investor_profiles', 'linkedin', "TEXT DEFAULT ''");
+  ensureColumn('investor_profiles', 'investment_experience', "TEXT DEFAULT ''");
+  ensureColumn('investor_profiles', 'preferred_locations_json', "TEXT DEFAULT '[]'");
+  ensureColumn('investor_profiles', 'bio', "TEXT DEFAULT ''");
 
   ensureColumn('startup_profiles', 'logo_doc_id', 'TEXT');
   ensureColumn('startup_profiles', 'short_description', "TEXT DEFAULT ''");

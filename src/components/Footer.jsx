@@ -83,7 +83,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               </li>
               <li>
                 <a
-                  href="#investors"
+                  href="/investors"
                   onClick={(e) => handleAnchor(e, 'investors')}
                   className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
                 >
@@ -92,7 +92,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               </li>
               <li>
                 <a
-                  href="#founders"
+                  href="/founders"
                   onClick={(e) => handleAnchor(e, 'founders')}
                   className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
                 >
