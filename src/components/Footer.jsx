@@ -74,15 +74,6 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
             <ul className="mt-4 space-y-2.5 text-[14.5px]">
               <li>
                 <a
-                  href="#discover"
-                  onClick={(e) => handleAnchor(e, 'discover')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
-                >
-                  Discover Startups
-                </a>
-              </li>
-              <li>
-                <a
                   href="/investors"
                   onClick={(e) => handleAnchor(e, 'investors')}
                   className="text-[#16140F]/80 transition-colors hover:text-[#281058]"

@@ -4,7 +4,6 @@ import { SAMPLE_STARTUPS } from './data/ecosystemData';
 import { api, getStoredToken, setStoredToken } from './services/api';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { StartupDiscovery } from './components/StartupDiscovery';
 import { InvestorsSection } from './components/InvestorsSection';
 import { FoundersSection } from './components/FoundersSection';
 import { OpportunitiesNetwork } from './components/OpportunitiesNetwork';
@@ -52,7 +51,7 @@ const AdminWorkspace = lazy(() =>
   }))
 );
 
-const NAV_SECTION_IDS = ['discover', 'investors', 'founders', 'about'];
+const NAV_SECTION_IDS = ['investors', 'founders', 'about'];
 
 export default function App() {
   const location = useLocation();
@@ -76,7 +75,6 @@ export default function App() {
   const [legalModalType, setLegalModalType] = useState(null);
   const [userSession, setUserSession] = useState(null);
   const [workspaceOpen, setWorkspaceOpenState] = useState(false);
-  const [cityFilter, setCityFilter] = useState('');
 
   const setWorkspaceOpen = useCallback((open) => {
     try {
@@ -91,7 +89,7 @@ export default function App() {
   const heroRef = useRef(null);
   const cleanupScrollCorrectionRef = useRef(null);
   const [navVisible, setNavVisible] = useState(false);
-  const [activeSection, setActiveSection] = useState('discover');
+  const [activeSection, setActiveSection] = useState('about');
 
   const savedStartups = useMemo(
     () => startups.filter((s) => savedIds.includes(s.id)),
@@ -162,7 +160,7 @@ export default function App() {
   // Active section highlight
   useEffect(() => {
     if (workspaceOpen || !isHomeRoute) return;
-    const observedIds = ['discover', 'investors', 'founders', 'opportunities', 'about'];
+    const observedIds = ['investors', 'founders', 'opportunities', 'about'];
     const sectionEls = observedIds
       .map((id) => document.querySelector(`[data-nav-section="${id}"]`))
       .filter(Boolean);
@@ -501,23 +499,7 @@ export default function App() {
                   onOpenFounderJoin={() => setAuthModalMode('founder')}
                 />
 
-                {/* 2. Discover Startups (Paginated) */}
-                <StartupDiscovery
-                  startups={startups}
-                  savedIds={savedIds}
-                  viewCounts={viewCounts}
-                  onToggleSave={handleToggleSave}
-                  onViewDetails={handleViewDetails}
-                  onOpenFounderJoin={() =>
-                    userSession?.role === 'founder'
-                      ? setWorkspaceOpen(true)
-                      : setAuthModalMode('founder')
-                  }
-                  externalCityFilter={cityFilter}
-                  onClearExternalCityFilter={() => setCityFilter('')}
-                />
-
-                {/* 3. For Investors */}
+                {/* 2. For Investors */}
                 <InvestorsSection
                   savedStartups={savedStartups}
                   onViewDetails={handleViewDetails}

@@ -30,6 +30,43 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '4mb' }));
 
+// Security headers for API responses
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// Lightweight in-memory rate limiter for auth & AI routes
+function createRateLimiter({ windowMs, max }) {
+  const buckets = new Map();
+  return (req, res, next) => {
+    const key = req.ip || req.socket?.remoteAddress || 'unknown';
+    const now = Date.now();
+    const entry = buckets.get(key);
+    if (!entry || now - entry.windowStart >= windowMs) {
+      buckets.set(key, { windowStart: now, count: 1 });
+      return next();
+    }
+    if (entry.count >= max) {
+      return res.status(429).json({
+        error: 'Too many requests. Please wait a moment and try again.',
+        code: 'RATE_LIMITED',
+      });
+    }
+    entry.count += 1;
+    return next();
+  };
+}
+
+const authLimiter = createRateLimiter({ windowMs: 60 * 1000, max: 30 });
+const aiLimiter = createRateLimiter({ windowMs: 60 * 1000, max: 20 });
+app.use('/api/auth/login', authLimiter);
+app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/forgot-password', authLimiter);
+app.use('/api/ai/assist', aiLimiter);
+
 // File upload rules
 const ALLOWED_MIME = new Set([
   'application/pdf',
@@ -665,15 +702,53 @@ app.get('/api/startups/:id', (req, res) => {
   if (!row) {
     return res.status(404).json({ error: 'Startup profile not found.' });
   }
-  // Never expose restricted documents without founder authorization or ownership
-  const formatted = formatStartupRow(row, false);
+
+  let authorized = false;
+  const authHeader = req.headers.authorization || '';
+  if (authHeader.startsWith('Bearer ')) {
+    try {
+      const payload = verifyToken(authHeader.slice(7).trim());
+      if (payload?.id === row.owner_user_id || payload?.role === 'admin') {
+        authorized = true;
+      } else if (payload?.role === 'investor') {
+        const approved = db
+          .prepare(
+            "SELECT id FROM startup_applications WHERE startup_id = ? AND investor_user_id = ? AND status IN ('Accepted', 'Shortlisted', 'Meeting Scheduled', 'Offer Extended')"
+          )
+          .get(row.id, payload.id);
+        if (approved) authorized = true;
+      }
+    } catch {
+      authorized = false;
+    }
+  }
+
+  const formatted = formatStartupRow(row, authorized);
   res.json({
     startup: {
       ...formatted,
       restrictedDocuments: [
-        { key: 'pitchDeck', label: 'Pitch Deck', available: Boolean(row.pitch_deck_doc_id), authorized: false },
-        { key: 'financials', label: 'Detailed Financial Reports', available: Boolean(row.financial_doc_id), authorized: false },
-        { key: 'businessPlan', label: 'Business Plan & Legal Documents', available: false, authorized: false },
+        {
+          key: 'pitchDeck',
+          label: 'Pitch Deck',
+          available: Boolean(row.pitch_deck_doc_id),
+          authorized,
+          docId: authorized ? row.pitch_deck_doc_id : null,
+        },
+        {
+          key: 'financials',
+          label: 'Detailed Financial Reports',
+          available: Boolean(row.financial_doc_id),
+          authorized,
+          docId: authorized ? row.financial_doc_id : null,
+        },
+        {
+          key: 'businessPlan',
+          label: 'Business Plan & Legal Documents',
+          available: false,
+          authorized: false,
+          docId: null,
+        },
       ],
     },
   });

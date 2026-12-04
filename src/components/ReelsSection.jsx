@@ -397,9 +397,8 @@ export function ReelsSection() {
                                       [reel.id]: true,
                                     }))
                                   }
-                                  className={`pointer-events-none absolute inset-0 h-full w-full rounded-full object-cover transition-opacity duration-200 ${
-                                    previewVideoLoaded ? 'opacity-100' : 'opacity-0'
-                                  }`}
+                                  className={`pointer-events-none absolute inset-0 h-full w-full rounded-full object-cover transition-opacity duration-200 ${previewVideoLoaded ? 'opacity-100' : 'opacity-0'
+                                    }`}
                                 />
                               )}
                             </span>
@@ -415,27 +414,8 @@ export function ReelsSection() {
             {/* Stationary Center Circle: STUDYLF Logo + "Reels" Heading */}
             <div className="pointer-events-none absolute top-1/2 left-1/2 z-10 h-[33%] w-[33%] -translate-x-1/2 -translate-y-1/2 rounded-full p-[3px] shadow-[0_14px_34px_-12px_rgba(40,16,88,0.24)] studylf-gradient-bg">
               <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#FFFFFF] px-3 text-center">
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-[5px] bg-[#281058] sm:h-6 sm:w-6"
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none">
-                      <path
-                        d="M7 16.5L12 6.5L17 16.5"
-                        stroke="#FFFFFF"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <circle cx="12" cy="6.2" r="2.2" fill="#D83290" />
-                      <circle cx="7" cy="16.8" r="1.7" fill="#D83290" />
-                      <circle cx="17" cy="16.8" r="1.7" fill="#E87048" />
-                    </svg>
-                  </span>
-                  <span className="font-sans text-[10px] font-bold tracking-[0.14em] text-[#16140F] sm:text-xs">
-                    STUDYLF
-                  </span>
+                <span className="font-sans text-[10px] font-bold tracking-[0.14em] text-[#16140F] sm:text-xs">
+                  STUDYLF
                 </span>
                 <h2
                   id="reels-heading"
