@@ -55,31 +55,49 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
   return (
     <section
       data-nav-section="investors"
+<<<<<<< Updated upstream
       className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
+=======
+      className="studylf-section bg-[var(--bg)]"
+>>>>>>> Stashed changes
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
-        >
-          <span
-            id="investors"
-            className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase"
+      <div className="studylf-container">
+        {/* Alternating Split Row 2 (Reversed): Text LEFT, Image RIGHT */}
+        <div className="studylf-split">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="order-2 lg:order-1 lg:col-span-6"
           >
-            For Investors
-          </span>
-          <h2 className="mt-2 font-serif text-[32px] leading-[1.14] text-[#171717] sm:text-[40px] lg:text-[42px]">
-            High-Signal Deal Flow Across India.
-          </h2>
-          <p className="mt-3.5 text-[16px] leading-[1.68] text-[#737373]">
-            Built for angel investors, syndicates, family offices, and venture capital funds backing
-            India&apos;s next generation of category-defining builders.
-          </p>
-        </motion.div>
+            <span
+              id="investors"
+              className="studylf-section-anchor studylf-eyebrow"
+            >
+              For Investors
+            </span>
+            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.12] text-[var(--text)]">
+              High-Signal Deal Flow Across India.
+            </h2>
+            <p className="mt-3.5 font-sans text-[16px] leading-[1.68] text-[var(--text-muted)]">
+              Built for angel investors, syndicates, family offices, and venture capital funds backing
+              India&apos;s next generation of category-defining builders.
+            </p>
+          </motion.div>
+
+          <div className="studylf-image-frame order-1 lg:order-2 lg:col-span-6">
+            {/* PLACEHOLDER IMAGE: Replace with investor pitch review / venture partner briefing photography */}
+            <img
+              src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80"
+              srcSet="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80 1200w"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              alt="Angel investors and venture partners reviewing early-stage startup deal flow"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+            />
+          </div>
+        </div>
 
         {/* Exact 6 Information Boxes: 3 columns × 2 rows on desktop, 2 cols tablet, 1 col mobile */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

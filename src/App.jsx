@@ -12,9 +12,13 @@ import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ScrollDownHint } from './components/ScrollDownHint';
 import { ReelsSection } from './components/ReelsSection';
+<<<<<<< Updated upstream
 import { FounderJourneySection } from './components/FounderJourneySection';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
+=======
+>>>>>>> Stashed changes
 import { EcosystemSection } from './components/EcosystemSection';
+import { EditorialBanner } from './components/EditorialBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 const InvestorPage = lazy(() =>
@@ -53,6 +57,11 @@ const AdminWorkspace = lazy(() =>
     default: m.AdminWorkspace,
   }))
 );
+const InstitutionWorkspace = lazy(() =>
+  import('./components/workspaces/InstitutionWorkspace').then((m) => ({
+    default: m.InstitutionWorkspace,
+  }))
+);
 
 const NAV_SECTION_IDS = ['ecosystem', 'investors', 'founders', 'opportunities', 'reels', 'about'];
 
@@ -77,6 +86,7 @@ export default function App() {
   const [authModalMode, setAuthModalMode] = useState(null);
   const [legalModalType, setLegalModalType] = useState(null);
   const [userSession, setUserSession] = useState(null);
+  const [authChecking, setAuthChecking] = useState(() => Boolean(getStoredToken()));
   const [workspaceOpen, setWorkspaceOpenState] = useState(false);
 
   const setWorkspaceOpen = useCallback((open) => {
@@ -132,7 +142,12 @@ export default function App() {
         .catch(() => {
           setStoredToken('');
           localStorage.removeItem('studylf_workspace_open');
+        })
+        .finally(() => {
+          setAuthChecking(false);
         });
+    } else {
+      setAuthChecking(false);
     }
   }, [refreshPublicData]);
 
@@ -468,6 +483,23 @@ export default function App() {
     );
   }
 
+  if (workspaceOpen && userSession?.role === 'institution') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#F7F6F3] text-sm text-[#545B62]">
+            Loading Institutional Workspace...
+          </div>
+        }
+      >
+        <InstitutionWorkspace
+          userSession={userSession}
+          onClose={() => setWorkspaceOpen(false)}
+        />
+      </Suspense>
+    );
+  }
+
   if (workspaceOpen && userSession?.role === 'admin') {
     return (
       <Suspense
@@ -507,7 +539,11 @@ export default function App() {
   );
 
   return (
+<<<<<<< Updated upstream
     <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
+=======
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+>>>>>>> Stashed changes
       {!isHomeRoute && navbarEl}
 
       <main>
@@ -526,12 +562,19 @@ export default function App() {
                     onToggleSave={handleToggleSave}
                     onViewDetails={handleViewDetails}
                     onOpenFounderJoin={() => setAuthModalMode('founder')}
+<<<<<<< Updated upstream
                     isDetailOpen={Boolean(selectedStartup)}
+=======
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+>>>>>>> Stashed changes
                   />
 
                   {/* White-glass pill Navbar placed in normal document flow immediately AFTER Hero */}
                   {navbarEl}
 
+<<<<<<< Updated upstream
                   {/* 2. Interactive Scroll-Driven Founder Journey */}
                   <FounderJourneySection
                     startups={startups}
@@ -547,6 +590,12 @@ export default function App() {
                   <EcosystemVideoSection />
 
                   {/* 4. Everything Around Your Startup – Ecosystem Section */}
+=======
+                  {/* 1b. Full-width editorial image banner */}
+                  <EditorialBanner />
+
+                  {/* 2. Everything Around Your Startup – Ecosystem Section */}
+>>>>>>> Stashed changes
                   <EcosystemSection onNavigateSection={handleNavigateSection} />
 
                   {/* 4. For Investors */}
@@ -668,6 +717,74 @@ export default function App() {
                     onStartupCreated={refreshPublicData}
                   />
                 </Suspense>
+              }
+            />
+
+            <Route
+              path="/workspace/founder"
+              element={
+                authChecking ? (
+                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                ) : userSession?.role === 'founder' ? (
+                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Founder Workspace...</div>}>
+                    <FounderWorkspace
+                      user={userSession}
+                      opportunities={opportunities}
+                      onCloseWorkspace={() => navigate('/')}
+                      onSignOut={handleSignOut}
+                      onStartupUpdated={refreshPublicData}
+                    />
+                  </Suspense>
+                ) : (
+                  <Navigate to="/founders" replace />
+                )
+              }
+            />
+            <Route
+              path="/workspace/investor"
+              element={
+                authChecking ? (
+                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                ) : userSession?.role === 'investor' ? (
+                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Investor Workspace...</div>}>
+                    <InvestorWorkspace
+                      user={userSession}
+                      onCloseWorkspace={() => navigate('/')}
+                      onSignOut={handleSignOut}
+                      onViewStartup={handleViewDetails}
+                    />
+                  </Suspense>
+                ) : (
+                  <Navigate to="/investors" replace />
+                )
+              }
+            />
+            <Route
+              path="/workspace/institution"
+              element={
+                authChecking ? (
+                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                ) : userSession?.role === 'institution' ? (
+                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Institutional Workspace...</div>}>
+                    <InstitutionWorkspace userSession={userSession} onClose={() => navigate('/')} />
+                  </Suspense>
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+            <Route
+              path="/workspace/admin"
+              element={
+                authChecking ? (
+                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                ) : userSession?.role === 'admin' ? (
+                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Admin Workspace...</div>}>
+                    <AdminWorkspace user={userSession} onCloseWorkspace={() => navigate('/')} onSignOut={handleSignOut} />
+                  </Suspense>
+                ) : (
+                  <Navigate to="/" replace />
+                )
               }
             />
 

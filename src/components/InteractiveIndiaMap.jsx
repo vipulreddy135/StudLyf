@@ -216,8 +216,8 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
                 }
               }}
               fill={hasData ? '#FFFFFF' : 'url(#india-surfaceGrad)'}
-              stroke={hasData ? '#CBC6B9' : '#DFDCD2'}
-              strokeWidth={0.8}
+              stroke={hasData ? '#A59BB8' : '#C8C0D8'}
+              strokeWidth={hasData ? 1.1 : 0.9}
               strokeLinejoin="round"
               className="cursor-pointer focus:outline-none"
             />
@@ -234,6 +234,10 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
 const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
   countsByState,
   shouldReduceMotion,
+  hoveredState,
+  onStateEnter,
+  onStateLeave,
+  onStateClick,
 }) {
   const hubCoords = HUB_COORDS;
 
@@ -260,19 +264,33 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
     <>
       {/* Connecting ecosystem corridor arcs */}
       <g fill="none" pointerEvents="none" aria-hidden="true">
-        {corridorPaths.map((arc) => (
-          <line
-            key={`base-arc-${arc.id}`}
-            x1={hubCoords[arc.fromId].x}
-            y1={hubCoords[arc.fromId].y}
-            x2={hubCoords[arc.toId].x}
-            y2={hubCoords[arc.toId].y}
-            stroke="#16140F"
-            strokeOpacity="0.09"
-            strokeWidth="0.85"
-            strokeDasharray="3 3"
-          />
-        ))}
+        {corridorPaths.map((arc, idx) =>
+          shouldReduceMotion ? (
+            <path
+              key={`base-arc-${arc.id}`}
+              d={arc.d}
+              stroke="#281058"
+              strokeOpacity="0.16"
+              strokeWidth="1.05"
+              strokeDasharray="3 3"
+            />
+          ) : (
+            <motion.path
+              key={`base-arc-${arc.id}`}
+              d={arc.d}
+              stroke="#281058"
+              strokeWidth="1.05"
+              strokeDasharray="3 3"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.18 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.45 + idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            />
+          )
+        )}
 
         {!shouldReduceMotion &&
           corridorPaths.map((arc) => (
@@ -280,17 +298,17 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
               key={`pulse-${arc.id}`}
               d={arc.d}
               stroke={arc.accent}
-              strokeWidth="1.4"
+              strokeWidth="1.6"
               strokeLinecap="round"
               strokeDasharray="24 180"
               initial={{ strokeDashoffset: 204, opacity: 0 }}
               animate={{
                 strokeDashoffset: [204, 0],
-                opacity: [0, 0.75, 0.75, 0],
+                opacity: [0, 0.8, 0.8, 0],
               }}
               transition={{
                 duration: arc.duration,
-                delay: arc.delay,
+                delay: 1.0 + arc.delay,
                 repeat: Infinity,
                 ease: 'linear',
               }}
@@ -298,51 +316,82 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
           ))}
       </g>
 
-      {/* Geographic hub markers & state names for states with startups */}
-      <g pointerEvents="none">
-        {Object.values(STATE_HUB_METADATA).map((meta) => {
-          const count = countsByState[meta.id] || 0;
-          if (count === 0) return null;
-          const pt = hubCoords[meta.id];
-          return (
-            <g key={`hub-${meta.id}`}>
-              {!shouldReduceMotion && (
+      {/* Geographic hub markers & readable state labels with leader lines */}
+      <g>
+        {Object.values(STATE_HUB_METADATA)
+          .filter((meta) => (countsByState[meta.id] || 0) > 0)
+          .map((meta, pinIdx) => {
+            const pt = hubCoords[meta.id];
+            const isHovered = hoveredState === meta.id;
+            const hasLeader = Math.hypot(meta.labelOffset.dx, meta.labelOffset.dy) > 16;
+            const lx = pt.x + meta.labelOffset.dx * 0.72;
+            const ly = pt.y + meta.labelOffset.dy * 0.72;
+            return (
+              <motion.g
+                key={`hub-${meta.id}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, scale: 0 }}
+                animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.38,
+                  delay: shouldReduceMotion ? 0 : 0.25 + pinIdx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{ transformOrigin: `${pt.x}px ${pt.y}px` }}
+                onMouseEnter={() => onStateEnter(meta.id)}
+                onMouseLeave={() => onStateLeave(meta.id)}
+                onClick={() => onStateClick(meta.id)}
+                className="cursor-pointer"
+              >
+                {!shouldReduceMotion && (
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="10"
+                    fill={meta.accent}
+                    opacity="0.18"
+                    className="animate-ping pointer-events-none"
+                    style={{ transformOrigin: `${pt.x}px ${pt.y}px`, animationDuration: '3.2s' }}
+                  />
+                )}
+                {hasLeader && (
+                  <line
+                    x1={pt.x}
+                    y1={pt.y}
+                    x2={lx}
+                    y2={ly}
+                    stroke={meta.accent}
+                    strokeOpacity="0.48"
+                    strokeWidth="1.1"
+                    className="pointer-events-none"
+                  />
+                )}
                 <circle
                   cx={pt.x}
                   cy={pt.y}
-                  r="8"
-                  fill={meta.accent}
-                  opacity="0.18"
-                  className="animate-ping"
-                  style={{ transformOrigin: `${pt.x}px ${pt.y}px`, animationDuration: '3.2s' }}
+                  r={isHovered ? 7.5 : 5.5}
+                  fill="#FFFFFF"
+                  stroke={meta.accent}
+                  strokeWidth={isHovered ? 2.2 : 1.9}
+                  className="transition-all duration-200"
                 />
-              )}
-              <circle
-                cx={pt.x}
-                cy={pt.y}
-                r="4.5"
-                fill="#FFFFFF"
-                stroke={meta.accent}
-                strokeWidth="1.7"
-              />
-              <circle cx={pt.x} cy={pt.y} r="2" fill={meta.accent} />
-              <text
-                x={pt.x + meta.labelOffset.dx}
-                y={pt.y + meta.labelOffset.dy}
-                textAnchor={meta.labelOffset.anchor}
-                className="fill-[#16140F]/85 font-sans text-[10.5px] font-semibold"
-                style={{
-                  paintOrder: 'stroke',
-                  stroke: '#FFFFFF',
-                  strokeWidth: '3.2px',
-                  strokeLinejoin: 'round',
-                }}
-              >
-                {meta.name}
-              </text>
-            </g>
-          );
-        })}
+                <circle cx={pt.x} cy={pt.y} r={isHovered ? 3 : 2.3} fill={meta.accent} />
+                <text
+                  x={pt.x + meta.labelOffset.dx}
+                  y={pt.y + meta.labelOffset.dy}
+                  textAnchor={meta.labelOffset.anchor}
+                  className="pointer-events-none fill-[#16140F]/90 font-sans text-[13.5px] font-semibold"
+                  style={{
+                    paintOrder: 'stroke',
+                    stroke: '#FFFFFF',
+                    strokeWidth: '3.8px',
+                    strokeLinejoin: 'round',
+                  }}
+                >
+                  {meta.name}
+                </text>
+              </motion.g>
+            );
+          })}
       </g>
     </>
   );
@@ -651,6 +700,7 @@ export function InteractiveIndiaMap({
   const autoFading = autoPhase === 'fade';
 
   return (
+<<<<<<< Updated upstream
     <div
       ref={containerRef}
       className="relative flex h-full w-full flex-col items-center justify-center"
@@ -659,9 +709,21 @@ export function InteractiveIndiaMap({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-[920px] opacity-45 blur-3xl"
+=======
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+      animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
+      transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex h-full w-full items-center justify-center"
+    >
+      {/* Subtle ambient lavender & warm glow behind India map */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[740px] opacity-65 blur-3xl"
+>>>>>>> Stashed changes
         style={{
           background:
-            'radial-gradient(circle at 44% 24%, rgba(40, 16, 88, 0.11), transparent 48%), radial-gradient(circle at 56% 78%, rgba(216, 50, 144, 0.09), transparent 50%)',
+            'radial-gradient(circle at 46% 32%, rgba(121, 32, 165, 0.12), transparent 52%), radial-gradient(circle at 56% 74%, rgba(232, 112, 72, 0.10), transparent 52%)',
         }}
       />
 
@@ -670,13 +732,17 @@ export function InteractiveIndiaMap({
         viewBox={`${VIEWBOX_X} ${VIEWBOX_Y} ${VIEWBOX_W} ${VIEWBOX_H}`}
         role="img"
         aria-label="Interactive geographical map of India startup ecosystem"
+<<<<<<< Updated upstream
         className="relative h-full max-h-[70svh] w-auto max-w-full overflow-visible select-none sm:max-h-[84svh] lg:max-h-[90svh]"
+=======
+        className="relative h-auto max-h-[62svh] w-full max-w-full overflow-visible drop-shadow-[0_18px_38px_rgba(40,16,88,0.12)] select-none lg:h-[85svh] lg:max-h-[88svh] lg:w-auto"
+>>>>>>> Stashed changes
       >
         <defs>
-          <linearGradient id="india-surfaceGrad" x1="25%" y1="0%" x2="75%" y2="100%">
-            <stop offset="0%" stopColor="#F7F3FC" />
-            <stop offset="48%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#FDF4F8" />
+          <linearGradient id="india-surfaceGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor="#F2ECFA" />
+            <stop offset="50%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#F4EEFC" />
           </linearGradient>
         </defs>
 
@@ -790,6 +856,10 @@ export function InteractiveIndiaMap({
         <StaticHubsAndCorridors
           countsByState={countsByState}
           shouldReduceMotion={shouldReduceMotion}
+          hoveredState={hoveredState}
+          onStateEnter={handleStateEnter}
+          onStateLeave={handleStateLeave}
+          onStateClick={handleStateClick}
         />
       </svg>
 
@@ -1186,11 +1256,10 @@ export function InteractiveIndiaMap({
                         <button
                           type="button"
                           onClick={() => setPanelCategory('All')}
-                          className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                            panelCategory === 'All'
-                              ? 'bg-[#281058] text-white'
-                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#281058]/30'
-                          }`}
+                          className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${panelCategory === 'All'
+                            ? 'bg-[#281058] text-white'
+                            : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#281058]/30'
+                            }`}
                         >
                           All
                         </button>
@@ -1199,11 +1268,10 @@ export function InteractiveIndiaMap({
                             key={cat}
                             type="button"
                             onClick={() => setPanelCategory(cat)}
-                            className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                              panelCategory === cat
-                                ? 'studylf-gradient-bg text-white'
-                                : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#281058]/30'
-                            }`}
+                            className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${panelCategory === cat
+                              ? 'studylf-gradient-bg text-white'
+                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#281058]/30'
+                              }`}
                           >
                             {cat}
                           </button>
@@ -1245,6 +1313,6 @@ export function InteractiveIndiaMap({
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }

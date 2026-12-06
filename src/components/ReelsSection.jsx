@@ -25,6 +25,7 @@ function wrapAngleDeg(deg) {
 }
 
 export function ReelsSection() {
+  const scrollTrackRef = useRef(null);
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const panelRefs = useRef([]);
@@ -76,10 +77,10 @@ export function ReelsSection() {
     }
   }, [stepDeg, total]);
 
-  // GSAP ScrollTrigger pinned scrub driving continuous 3D cylinder rotation
+  // GSAP ScrollTrigger scrubbed 3D cylinder rotation driven by native sticky track (no DOM reparenting)
   useEffect(() => {
-    const sectionEl = sectionRef.current;
-    if (!sectionEl || total <= 1) return undefined;
+    const trackEl = scrollTrackRef.current;
+    if (!trackEl || total <= 1) return undefined;
 
     renderCylinder();
 
@@ -92,11 +93,10 @@ export function ReelsSection() {
         angle: maxScrollDeg,
         ease: 'none',
         scrollTrigger: {
-          trigger: sectionEl,
-          pin: true,
-          pinSpacing: true,
+          trigger: trackEl,
+          pin: false,
           start: 'top top',
-          end: () => `+=${Math.max(1200, (total - 1) * 380)}`,
+          end: 'bottom bottom',
           scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -105,7 +105,7 @@ export function ReelsSection() {
           },
         },
       });
-    }, sectionRef);
+    }, scrollTrackRef);
 
     const onResize = () => renderCylinder();
     window.addEventListener('resize', onResize, { passive: true });
@@ -214,12 +214,22 @@ export function ReelsSection() {
   const modalEmbedUrl = modalReel ? getInstagramEmbedUrl(modalReel.instagramUrl) : '';
 
   return (
+<<<<<<< Updated upstream
     <section
       ref={sectionRef}
       data-nav-section="reels"
       aria-labelledby="reels-heading"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[#EAEAEA] bg-[#FFFFFF] py-14 text-[#171717] sm:py-20"
     >
+=======
+    <div ref={scrollTrackRef} className="relative min-h-[230svh] bg-[#F7F7F3]">
+      <section
+        ref={sectionRef}
+        data-nav-section="reels"
+        aria-labelledby="reels-heading"
+        className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[#EAEAEA] bg-[#F7F7F3] py-14 text-[#171717] sm:py-20"
+      >
+>>>>>>> Stashed changes
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
@@ -335,6 +345,56 @@ export function ReelsSection() {
             );
           })}
         </div>
+
+        {/* Responsive Editorial Gallery Grid (3 cols desktop, 2 tablet, 1 mobile) */}
+        <div
+          aria-label="Startup Stories Gallery Grid"
+          className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {reels.map((reel, idx) => {
+            const galleryImages = [
+              'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80',
+              'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+              'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
+              'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+              'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+              'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80',
+            ];
+            const imgSrc = reel.poster || galleryImages[idx % galleryImages.length];
+            return (
+              <button
+                key={`gallery-${reel.id}`}
+                type="button"
+                onClick={(e) => {
+                  lastTriggerRef.current = e.currentTarget;
+                  setVideoFailed(false);
+                  setModalReel(reel);
+                }}
+                className="studylf-image-card group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  {/* PLACEHOLDER IMAGE: Replace with founder portrait or behind-the-scenes startup photography */}
+                  <img
+                    src={imgSrc}
+                    srcSet={`${imgSrc}&w=500 500w, ${imgSrc} 900w`}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    alt={`${reel.startupName} — ${reel.founderName}: ${reel.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4">
+                  <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-[var(--text-muted)] uppercase">
+                    {reel.startupName} · {reel.founderName}
+                  </span>
+                  <p className="mt-1 font-serif text-[20px] leading-snug text-[var(--text)]">
+                    {reel.title}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Lazy-Loaded 9:16 Reel / Official Instagram Embed Modal */}
@@ -411,6 +471,7 @@ export function ReelsSection() {
           </div>
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 }

@@ -555,7 +555,7 @@ export const STATE_HUB_METADATA = {
     accent: '#281058',
     lat: 12.9716,
     lon: 77.5946,
-    labelOffset: { dx: 11, dy: 4, anchor: 'start' },
+    labelOffset: { dx: -26, dy: 2, anchor: 'end' },
     overview:
       'India’s largest FinTech, SaaS, e-commerce, and deep-engineering hub anchored in Bengaluru.',
   },
@@ -585,7 +585,7 @@ export const STATE_HUB_METADATA = {
     accent: '#D83290',
     lat: 28.4595,
     lon: 77.0266,
-    labelOffset: { dx: -11, dy: 4, anchor: 'end' },
+    labelOffset: { dx: -26, dy: -6, anchor: 'end' },
     overview:
       'Major NCR enterprise hub in Gurugram for consumer delivery, logistics tech, and InsurTech.',
   },
@@ -595,7 +595,7 @@ export const STATE_HUB_METADATA = {
     accent: '#281058',
     lat: 28.6139,
     lon: 77.209,
-    labelOffset: { dx: 11, dy: -6, anchor: 'start' },
+    labelOffset: { dx: 24, dy: -22, anchor: 'start' },
     overview:
       'Merchant FinTech and D2C commerce-enablement hub headquartered in New Delhi.',
   },
@@ -605,7 +605,7 @@ export const STATE_HUB_METADATA = {
     accent: '#138808',
     lat: 28.5355,
     lon: 77.391,
-    labelOffset: { dx: 12, dy: 10, anchor: 'start' },
+    labelOffset: { dx: 28, dy: 16, anchor: 'start' },
     overview:
       'Noida technology corridor powering digital payments, mass-scale EdTech, and B2B marketplaces.',
   },
@@ -615,7 +615,7 @@ export const STATE_HUB_METADATA = {
     accent: '#138808',
     lat: 13.0827,
     lon: 80.2707,
-    labelOffset: { dx: 11, dy: 4, anchor: 'start' },
+    labelOffset: { dx: 24, dy: 8, anchor: 'start' },
     overview:
       'Global B2B SaaS stronghold and IIT Madras-anchored space-tech hub in Chennai.',
   },

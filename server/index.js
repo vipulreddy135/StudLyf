@@ -283,7 +283,7 @@ app.post('/api/auth/register', async (req, res) => {
     } = req.body || {};
 
     // Public registration never permits 'admin' role escalation
-    if (!['founder', 'investor', 'mentor', 'expert'].includes(role)) {
+    if (!['founder', 'investor', 'mentor', 'expert', 'institution'].includes(role)) {
       return res.status(400).json({ error: 'Invalid registration role.' });
     }
     if (
@@ -755,7 +755,10 @@ app.get('/api/startups/:id', (req, res) => {
 });
 
 app.get('/api/opportunities', (req, res) => {
-  const grants = db.prepare('SELECT * FROM grants').all();
+  const includeClosed = req.query.includeClosed === 'true';
+  const grants = includeClosed
+    ? db.prepare('SELECT * FROM grants').all()
+    : db.prepare("SELECT * FROM grants WHERE COALESCE(status, 'Open') != 'Closed'").all();
   const mentors = db.prepare('SELECT * FROM mentors').all();
   const experts = db.prepare('SELECT * FROM experts').all();
   const dataSources = db.prepare('SELECT * FROM data_sources').all();
@@ -813,44 +816,55 @@ app.get('/api/public/logos/:id', (req, res) => {
     .prepare("SELECT * FROM uploaded_documents WHERE id = ? AND category = 'startup_logo'")
     .get(req.params.id);
   if (!doc) return res.status(404).end();
-  const filePath = path.join(UPLOAD_DIR, doc.stored_name);
-  if (!fs.existsSync(filePath)) return res.status(404).end();
+  const filePath = path.resolve(UPLOAD_DIR, path.basename(doc.stored_name));
+  if (!filePath.startsWith(UPLOAD_DIR + path.sep) || !fs.existsSync(filePath)) return res.status(404).end();
   res.setHeader('Content-Type', doc.mime_type);
+  if (doc.mime_type === 'image/svg+xml') {
+    res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
+  }
   fs.createReadStream(filePath).pipe(res);
 });
+
+function validateFileMagicBytes(filePath, mimeType) {
+  try {
+    const fd = fs.openSync(filePath, 'r');
+    const buf = Buffer.alloc(8);
+    const bytesRead = fs.readSync(fd, buf, 0, 8, 0);
+    fs.closeSync(fd);
+    if (bytesRead < 4) return false;
+    if (mimeType === 'application/pdf') {
+      return buf.subarray(0, 5).toString('ascii') === '%PDF-';
+    }
+    if (mimeType === 'image/png') {
+      return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+    }
+    if (mimeType === 'image/jpeg') {
+      return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // ------------------------------------------------------------------
 // SECURE DOCUMENT UPLOAD & RBAC DOWNLOAD
 // ------------------------------------------------------------------
-app.post('/api/documents/upload', upload.single('file'), (req, res) => {
+app.post('/api/documents/upload', requireAuth, upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No valid file provided.' });
 
-  const category = req.body?.category || 'general';
-  let ownerId = null;
-
-  const header = req.headers.authorization || '';
-  if (header.startsWith('Bearer ')) {
+  const uploadedPath = path.resolve(UPLOAD_DIR, path.basename(req.file.filename));
+  if (!validateFileMagicBytes(uploadedPath, req.file.mimetype)) {
     try {
-      const payload = verifyToken(header.slice(7));
-      if (payload?.sub) ownerId = payload.sub;
+      fs.unlinkSync(uploadedPath);
     } catch {
-      fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
-      return res.status(401).json({ error: 'Invalid session token for upload.' });
+      // ignore cleanup error
     }
-  } else if (category !== 'pitch_deck') {
-    fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
-    return res.status(401).json({ error: 'Authentication required to upload private documents.' });
+    return res.status(400).json({ error: 'File signature does not match declared MIME type.' });
   }
 
-  // For pre-registration pitch deck upload, bind temporarily to a valid owner if logged in or first admin/system user
-  if (!ownerId) {
-    const fallbackUser = db.prepare('SELECT id FROM users ORDER BY created_at ASC LIMIT 1').get();
-    if (!fallbackUser) {
-      fs.unlinkSync(path.join(UPLOAD_DIR, req.file.filename));
-      return res.status(401).json({ error: 'Authentication required.' });
-    }
-    ownerId = fallbackUser.id;
-  }
+  const category = req.body?.category || 'general';
+  const ownerId = req.user.id;
 
   const docId = `doc-${crypto.randomUUID()}`;
   const now = new Date().toISOString();
@@ -887,9 +901,10 @@ app.get('/api/documents/:id', requireAuth, (req, res) => {
   const hasAppAccess = db
     .prepare(`
       SELECT id FROM startup_applications
-      WHERE (pitch_deck_doc_id = ? OR supporting_doc_id = ? OR startup_id IN (
-        SELECT id FROM startup_profiles WHERE pitch_deck_doc_id = ? OR financial_doc_id = ? OR dpiit_certificate_doc_id = ?
-      )) AND (founder_user_id = ? OR investor_user_id = ?)
+      WHERE status != 'Withdrawn'
+        AND (pitch_deck_doc_id = ? OR supporting_doc_id = ? OR startup_id IN (
+          SELECT id FROM startup_profiles WHERE pitch_deck_doc_id = ? OR financial_doc_id = ? OR dpiit_certificate_doc_id = ?
+        )) AND (founder_user_id = ? OR investor_user_id = ?)
     `)
     .get(doc.id, doc.id, doc.id, doc.id, doc.id, req.user.id, req.user.id);
   const hasAssignmentAccess = db
@@ -910,10 +925,24 @@ app.get('/api/documents/:id', requireAuth, (req, res) => {
     return res.status(403).json({ error: 'You are not authorized to access this private document.' });
   }
 
-  const filePath = path.join(UPLOAD_DIR, doc.stored_name);
-  if (!fs.existsSync(filePath)) return res.status(404).json({ error: 'File missing on storage.' });
+  const filePath = path.resolve(UPLOAD_DIR, path.basename(doc.stored_name));
+  if (!filePath.startsWith(UPLOAD_DIR + path.sep) || !fs.existsSync(filePath)) {
+    return res.status(404).json({ error: 'File missing on storage.' });
+  }
+
+  recordAudit({
+    actorUserId: req.user.id,
+    actorRole: req.user.role,
+    action: 'DOCUMENT_ACCESSED',
+    targetType: 'uploaded_document',
+    targetId: doc.id,
+    metadata: { category: doc.category },
+  });
 
   res.setHeader('Content-Type', doc.mime_type);
+  if (doc.mime_type === 'image/svg+xml') {
+    res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
+  }
   res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(doc.original_name)}"`);
   fs.createReadStream(filePath).pipe(res);
 });
@@ -2743,6 +2772,181 @@ app.post('/api/admin/email-logs/:id/retry', requireAuth, requireRole('admin'), a
   res.json({ retryResult: retryRes });
 });
 
+// ------------------------------------------------------------------
+// FIELD PROVENANCE (PROOF LADDER) & DPDPA PRIVACY CONTROLS
+// ------------------------------------------------------------------
+app.get('/api/provenance/:entityType/:entityId', (req, res) => {
+  const { entityType, entityId } = req.params;
+  let isAdminOrOwner = false;
+  const authHeader = req.headers.authorization || '';
+  if (authHeader.startsWith('Bearer ')) {
+    try {
+      const payload = verifyToken(authHeader.slice(7).trim());
+      if (payload?.role === 'admin') isAdminOrOwner = true;
+      if (!isAdminOrOwner && entityType === 'Startup') {
+        const owned = db
+          .prepare('SELECT id FROM startup_profiles WHERE id = ? AND owner_user_id = ?')
+          .get(entityId, payload.sub);
+        if (owned) isAdminOrOwner = true;
+      }
+    } catch {
+      // Public fallback
+    }
+  }
+
+  const rows = isAdminOrOwner
+    ? db
+        .prepare('SELECT * FROM field_provenance WHERE entity_type = ? AND entity_id = ?')
+        .all(entityType, entityId)
+    : db
+        .prepare(
+          "SELECT * FROM field_provenance WHERE entity_type = ? AND entity_id = ? AND visibility_scope = 'PUBLIC'"
+        )
+        .all(entityType, entityId);
+
+  res.json({ provenance: rows });
+});
+
+app.post('/api/provenance', requireAuth, (req, res) => {
+  const {
+    entityType,
+    entityId,
+    fieldName,
+    proofTier = 'Self-declared',
+    verificationStatus = 'Founder-reported',
+    sourceName = 'User submitted',
+    sourceUrl = '',
+    reportingPeriod = '',
+    visibilityScope = 'PUBLIC',
+  } = req.body || {};
+
+  const ALLOWED_ENTITY_TYPES = new Set(['Startup', 'InvestorProfile', 'Grant', 'InstitutionProfile']);
+  const ALLOWED_TIERS = new Set(['Self-declared', 'Document checked', 'Source connected', 'Auditor certified']);
+  const ALLOWED_VISIBILITY = new Set(['PUBLIC', 'VERIFIED_INVESTORS', 'PERMISSIONED_ONLY', 'PRIVATE']);
+
+  if (!entityType || !entityId || !fieldName || !ALLOWED_ENTITY_TYPES.has(entityType)) {
+    return res.status(400).json({ error: 'Valid entityType, entityId, and fieldName are required.' });
+  }
+  if (!ALLOWED_TIERS.has(proofTier) || !ALLOWED_VISIBILITY.has(visibilityScope)) {
+    return res.status(400).json({ error: 'Invalid proofTier or visibilityScope.' });
+  }
+  if (sourceUrl) {
+    try {
+      const parsed = new URL(String(sourceUrl));
+      if (!['http:', 'https:'].includes(parsed.protocol)) {
+        return res.status(400).json({ error: 'sourceUrl must use http or https.' });
+      }
+    } catch {
+      return res.status(400).json({ error: 'Invalid sourceUrl format.' });
+    }
+  }
+
+  // Ownership / RBAC check: non-admins may only update provenance for their own entity
+  if (req.user.role !== 'admin') {
+    if (entityType === 'Startup') {
+      const owned = db
+        .prepare('SELECT id FROM startup_profiles WHERE id = ? AND owner_user_id = ?')
+        .get(entityId, req.user.id);
+      if (!owned) {
+        return res.status(403).json({ error: 'You are not authorized to modify provenance for this startup.' });
+      }
+    } else if (entityType === 'InvestorProfile' || entityType === 'InstitutionProfile') {
+      if (entityId !== req.user.id) {
+        return res.status(403).json({ error: 'You are not authorized to modify provenance for another profile.' });
+      }
+    } else {
+      return res.status(403).json({ error: 'Only platform admins may modify provenance for this entity type.' });
+    }
+  }
+
+  // Only admins can assign Source connected / Auditor certified tiers
+  const privilegedTiers = ['Source connected', 'Auditor certified'];
+  if (privilegedTiers.includes(proofTier) && req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Only platform admins can assign verified provenance tiers.' });
+  }
+
+  const now = new Date().toISOString();
+  const id = `prov-${crypto.randomUUID()}`;
+
+  db.prepare(`
+    INSERT INTO field_provenance (
+      id, entity_type, entity_id, field_name, proof_tier, verification_status,
+      source_name, source_url, reporting_period, collected_at, last_checked_at,
+      founder_authorized, visibility_scope
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+    ON CONFLICT(entity_type, entity_id, field_name) DO UPDATE SET
+      proof_tier = excluded.proof_tier,
+      verification_status = excluded.verification_status,
+      source_name = excluded.source_name,
+      source_url = excluded.source_url,
+      reporting_period = excluded.reporting_period,
+      last_checked_at = excluded.last_checked_at,
+      visibility_scope = excluded.visibility_scope
+  `).run(
+    id,
+    entityType,
+    entityId,
+    fieldName,
+    proofTier,
+    verificationStatus,
+    sourceName,
+    sourceUrl,
+    reportingPeriod,
+    now,
+    now,
+    visibilityScope
+  );
+
+  recordAudit({
+    actorUserId: req.user.id,
+    actorRole: req.user.role,
+    action: 'PROVENANCE_UPSERTED',
+    targetType: entityType,
+    targetId: entityId,
+    metadata: { fieldName, proofTier, verificationStatus },
+  });
+
+  res.status(201).json({ ok: true, entityType, entityId, fieldName, proofTier });
+});
+
+app.get('/api/privacy/consents', requireAuth, (req, res) => {
+  const consents = db
+    .prepare('SELECT * FROM consent_records WHERE user_id = ? ORDER BY granted_at DESC')
+    .all(req.user.id);
+  res.json({ consents });
+});
+
+app.post('/api/privacy/consents', requireAuth, (req, res) => {
+  const { purpose, granted = true } = req.body || {};
+  if (!purpose) return res.status(400).json({ error: 'Consent purpose is required.' });
+  const now = new Date().toISOString();
+  const id = `cons-${crypto.randomUUID()}`;
+  db.prepare(`
+    INSERT INTO consent_records (id, user_id, purpose, granted, policy_version, granted_at, withdrawn_at)
+    VALUES (?, ?, ?, ?, '2026.1', ?, ?)
+  `).run(id, req.user.id, purpose, granted ? 1 : 0, now, granted ? null : now);
+
+  recordAudit({
+    actorUserId: req.user.id,
+    actorRole: req.user.role,
+    action: granted ? 'CONSENT_GRANTED' : 'CONSENT_WITHDRAWN',
+    targetType: 'consent_record',
+    targetId: id,
+    metadata: { purpose },
+  });
+
+  res.status(201).json({ id, purpose, granted: Boolean(granted), timestamp: now });
+});
+
+app.get('/api/privacy/export', requireAuth, (req, res) => {
+  const user = db
+    .prepare('SELECT id, full_name, email, phone, role, created_at FROM users WHERE id = ?')
+    .get(req.user.id);
+  const consents = db.prepare('SELECT * FROM consent_records WHERE user_id = ?').all(req.user.id);
+  const startups = db.prepare('SELECT * FROM startup_profiles WHERE owner_user_id = ?').all(req.user.id);
+  res.json({ exportedAt: new Date().toISOString(), user, consents, startups });
+});
+
 // Error handler
 app.use((err, req, res, next) => {
   if (err) {
@@ -2752,6 +2956,10 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = Number(process.env.PORT || 3001);
-app.listen(PORT, () => {
-  console.log(`STUDYLF API running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`STUDYLF API running on http://localhost:${PORT}`);
+  });
+}
+
+export { app };

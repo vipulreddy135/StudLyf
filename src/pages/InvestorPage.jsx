@@ -419,7 +419,11 @@ export function InvestorPage({
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28 }}
+<<<<<<< Updated upstream
       className="bg-[#FFFFFF] text-[#171717]"
+=======
+      className="bg-[var(--bg)] text-[var(--text)]"
+>>>>>>> Stashed changes
     >
       {/* 2. Hero Section */}
       <section className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-22">

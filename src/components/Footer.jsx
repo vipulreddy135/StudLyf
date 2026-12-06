@@ -1,6 +1,5 @@
 import React from 'react';
 import { Linkedin, Mail, Globe, ArrowUpRight } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
 
 export function Footer({ onOpenInfo, onNavigateSection }) {
   const handleAnchor = (e, sectionId) => {
@@ -9,22 +8,23 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
   };
 
   return (
-    <footer className="bg-[#FFFFFF] pt-14 pb-10 text-[#16140F]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-[#EAEAEA] pb-12 md:grid-cols-12">
+    <footer className="border-t border-[var(--border-strong)] bg-[var(--bg-dark)] pt-14 pb-24 text-[var(--text-on-dark)]">
+      <div className="studylf-container">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <a
               href="#top"
               onClick={(e) => handleAnchor(e, 'top')}
-              className="inline-block"
+              className="inline-flex items-center gap-2 font-mono text-[15px] font-semibold tracking-[0.2em] text-[var(--text-on-dark)] uppercase"
               aria-label="Back to top"
             >
-              <BrandLogo size="lg" />
+              <span>STUDLYF</span>
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
             </a>
-            <p className="mt-4 max-w-sm text-[15px] font-medium text-[#16140F]">
+            <p className="mt-4 max-w-sm font-sans text-[15px] font-medium text-[var(--text-on-dark)]">
               Empowering India&apos;s Startup Ecosystem.
             </p>
-            <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-[#737373]">
+            <p className="mt-2 max-w-sm font-sans text-[14px] leading-relaxed text-[var(--text-muted-on-dark)]">
               Connecting Indian startup founders, entrepreneurs, angel investors, and venture
               capitalists across India&apos;s innovation hubs.
             </p>
@@ -35,7 +35,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="STUDYLF on LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] transition-colors hover:border-[#281058] hover:text-[#281058]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-[var(--text-on-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -44,7 +44,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="STUDYLF on X"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-xs font-bold text-[#16140F] transition-colors hover:border-[#D83290] hover:text-[#D83290]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-xs font-bold text-[var(--text-on-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 𝕏
               </a>
@@ -52,7 +52,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 type="button"
                 onClick={() => onOpenInfo('contact')}
                 aria-label="Contact STUDYLF"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] transition-colors hover:border-[#138808] hover:text-[#138808]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-[var(--text-on-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <Mail className="h-4 w-4" />
               </button>
@@ -60,7 +60,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 href="#top"
                 onClick={(e) => handleAnchor(e, 'top')}
                 aria-label="Explore India Startup Map"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] transition-colors hover:border-[#16140F]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/5 text-[var(--text-on-dark)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <Globe className="h-4 w-4" />
               </a>
@@ -68,15 +68,15 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#737373] uppercase">
+            <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-muted-on-dark)] uppercase">
               Ecosystem
             </h3>
-            <ul className="mt-4 space-y-2.5 text-[14.5px]">
+            <ul className="mt-4 space-y-2.5 font-sans text-[14.5px]">
               <li>
                 <a
                   href="/investors"
                   onClick={(e) => handleAnchor(e, 'investors')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   For Investors
                 </a>
@@ -85,7 +85,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <a
                   href="/founders"
                   onClick={(e) => handleAnchor(e, 'founders')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   For Founders
                 </a>
@@ -94,7 +94,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <a
                   href="#opportunities"
                   onClick={(e) => handleAnchor(e, 'opportunities')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   Opportunities &amp; Network
                 </a>
@@ -103,7 +103,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <a
                   href="#about"
                   onClick={(e) => handleAnchor(e, 'about')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   About Us
                 </a>
@@ -112,15 +112,15 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#737373] uppercase">
+            <h3 className="font-mono text-xs font-semibold tracking-[0.16em] text-[var(--text-muted-on-dark)] uppercase">
               Connect &amp; Legal
             </h3>
-            <ul className="mt-4 space-y-2.5 text-[14.5px]">
+            <ul className="mt-4 space-y-2.5 font-sans text-[14.5px]">
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenInfo('contact')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   Contact
                 </button>
@@ -129,7 +129,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <button
                   type="button"
                   onClick={() => onOpenInfo('privacy')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   Privacy Policy
                 </button>
@@ -138,7 +138,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                 <button
                   type="button"
                   onClick={() => onOpenInfo('terms')}
-                  className="text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   Terms &amp; Conditions
                 </button>
@@ -148,7 +148,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
                   href="https://www.linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#16140F]/80 transition-colors hover:text-[#281058]"
+                  className="inline-flex items-center gap-1 text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   <span>LinkedIn</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -158,12 +158,11 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 text-[13px] text-[#737373] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 font-mono text-[12px] text-[var(--text-muted-on-dark)] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} STUDYLF. Empowering India&apos;s Startup Ecosystem.</p>
           <p className="flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#281058]" />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             <span>India&apos;s Startup &amp; Investor Ecosystem</span>
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#D83290]" />
           </p>
         </div>
       </div>

@@ -1,10 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "DM Serif Display", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Official STUDYLF Logo Brand Palette */
+  /* Classic Editorial Tokens (Warm Linen, Espresso Ink, Terracotta Accent) */
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-slate: var(--text-muted);
+  --color-forest: #14463A;
+  --color-brass: #7A5C24;
+  --color-oxblood: #842F2F;
+  --color-line: var(--border);
+
+  /* Legacy / Existing Component Tokens Preserved */
   --color-brand-purple: #281058;
   --color-brand-deep-purple: #281050;
   --color-brand-violet: #7920A5;
@@ -14,28 +24,77 @@
   --color-brand-tint: #F5F1FA;
   --color-brand-tint-magenta: #FDF2F8;
 
+<<<<<<< Updated upstream
   --color-canvas: #FFFFFF;
   --color-subtle: #F5F5F5;
   --color-ink: #16140F;
+=======
+  --color-canvas: #F7F6F3;
+  --color-subtle: #F1EFEA;
+  --color-ink: #15181B;
+>>>>>>> Stashed changes
   --color-ink-black: #000000;
-  --color-muted: #737373;
-  --color-hairline: #EAEAEA;
-  --color-india-green: #138808;
+  --color-muted: #545B62;
+  --color-hairline: #E3E0D9;
+  --color-india-green: #14463A;
 }
 
 :root {
-  --studylf-orange: #E87048;
-  --studylf-orange-deep: #D85C34;
-  --studylf-navy: #0B0F1A;
-  --studylf-gradient: linear-gradient(100deg, #F26522 0%, #E87048 55%, #D85C34 100%);
+  /* Wix Reference Palette + StudLyf Orange Highlight */
+  --bg: #FAF8F1;
+  --surface: #FFFFFF;
+  --bg-dark: #380D16;
+  --text: #380D16;
+  --text-ink: #20080D;
+  --text-muted: #5C464B;
+  --text-on-dark: #FAF8F1;
+  --text-muted-on-dark: #E8DDE0;
+  --accent: #E87048;
+  --accent-deep: #C85A32;
+  --border: #E3DED2;
+  --border-strong: #20080D;
+  --font-heading: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Alias tokens for existing components */
+  --bg-paper: var(--bg);
+  --bg-surface: var(--surface);
+  --ink-primary: var(--text);
+  --ink-secondary: var(--text-muted);
+  --accent-forest: var(--bg-dark);
+  --accent-brass: var(--accent-deep);
+  --accent-oxblood: var(--bg-dark);
+  --border-line: var(--border);
+  --studylf-orange: var(--accent);
+  --studylf-orange-deep: var(--accent-deep);
+  --studylf-navy: var(--bg-dark);
+  --studylf-gradient: linear-gradient(100deg, var(--accent) 0%, var(--accent-deep) 100%);
   --navbar-height: 73px;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #111311;
+  --bg-surface: #181B18;
+  --ink-primary: #ECEAE4;
+  --ink-secondary: #A9ADA5;
+  --accent-forest: #2D7A66;
+  --accent-brass: #B89D6D;
+  --accent-oxblood: #D96B6B;
+  --border-line: #2B2F2B;
 }
 
 @layer base {
   html {
+<<<<<<< Updated upstream
     font-family: var(--font-sans);
     background-color: #FFFFFF;
     color: #16140F;
+=======
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+>>>>>>> Stashed changes
     scroll-behavior: smooth;
   }
 
@@ -48,12 +107,104 @@
   h1,
   h2,
   .font-display {
-    font-family: var(--font-serif);
-    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
   }
 }
 
 @layer components {
+  .studylf-section {
+    border-bottom: 1px solid var(--border);
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .studylf-section {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  .studylf-container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .studylf-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .studylf-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .studylf-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-ink);
+  }
+
+  .studylf-eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 0.85rem;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 9999px;
+  }
+
+  .studylf-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .studylf-split {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+
+  .studylf-image-frame {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    box-shadow: 0 10px 30px -18px rgba(32, 8, 13, 0.18);
+  }
+
+  .studylf-image-card {
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .studylf-image-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(32, 8, 13, 0.35);
+    box-shadow: 0 14px 28px -16px rgba(32, 8, 13, 0.22);
+  }
+
   .studylf-gradient-bg {
     background-image: var(--studylf-gradient);
   }
@@ -74,18 +225,38 @@
   }
 
   .studylf-btn-primary {
-    background-image: var(--studylf-gradient);
-    color: #FFFFFF;
-    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-strong);
+    color: var(--text-on-dark);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
 
   .studylf-btn-primary:hover:not(:disabled) {
-    filter: brightness(1.06);
-    box-shadow: 0 10px 24px -10px rgba(232, 112, 72, 0.45);
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    box-shadow: 0 10px 24px -10px rgba(56, 13, 22, 0.35);
   }
 
   .studylf-btn-primary:focus-visible {
-    outline: 2px solid #E87048;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .studylf-btn-secondary {
+    background-color: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text-ink);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .studylf-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-dark);
+    border-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  .studylf-btn-secondary:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 

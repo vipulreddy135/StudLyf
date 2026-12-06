@@ -43,7 +43,7 @@ export function initSchema() {
       email TEXT NOT NULL UNIQUE,
       phone TEXT,
       password_hash TEXT NOT NULL,
-      role TEXT NOT NULL CHECK(role IN ('founder', 'investor', 'mentor', 'expert', 'admin')),
+      role TEXT NOT NULL CHECK(role IN ('founder', 'investor', 'mentor', 'expert', 'institution', 'admin')),
       email_verified INTEGER NOT NULL DEFAULT 0,
       reset_token TEXT,
       reset_expires_at TEXT,
@@ -449,6 +449,46 @@ export function initSchema() {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS institution_profiles (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      institution_name TEXT NOT NULL,
+      institution_type TEXT NOT NULL DEFAULT 'Incubator',
+      city TEXT DEFAULT '',
+      state TEXT DEFAULT '',
+      website TEXT DEFAULT '',
+      focus_sectors_json TEXT DEFAULT '[]',
+      is_verified INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS field_provenance (
+      id TEXT PRIMARY KEY,
+      entity_type TEXT NOT NULL,
+      entity_id TEXT NOT NULL,
+      field_name TEXT NOT NULL,
+      proof_tier TEXT NOT NULL CHECK(proof_tier IN ('Self-declared', 'Document checked', 'Source connected', 'Auditor certified')),
+      verification_status TEXT NOT NULL DEFAULT 'Founder-reported',
+      source_name TEXT NOT NULL DEFAULT 'User submitted',
+      source_url TEXT DEFAULT '',
+      reporting_period TEXT DEFAULT '',
+      collected_at TEXT NOT NULL,
+      last_checked_at TEXT NOT NULL,
+      founder_authorized INTEGER NOT NULL DEFAULT 1,
+      visibility_scope TEXT NOT NULL DEFAULT 'PUBLIC' CHECK(visibility_scope IN ('PUBLIC', 'VERIFIED_INVESTORS', 'PERMISSIONED_ONLY', 'PRIVATE')),
+      correction_history_json TEXT DEFAULT '[]',
+      UNIQUE(entity_type, entity_id, field_name)
+    );
+
+    CREATE TABLE IF NOT EXISTS consent_records (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      purpose TEXT NOT NULL,
+      granted INTEGER NOT NULL DEFAULT 1,
+      policy_version TEXT NOT NULL DEFAULT '2026.1',
+      granted_at TEXT NOT NULL,
+      withdrawn_at TEXT
+    );
   `);
 
   runSafeMigrations();
@@ -537,9 +577,9 @@ function runSafeMigrations() {
   ensureColumn('meetings', 'notes', "TEXT DEFAULT ''");
   ensureColumn('meetings', 'attendance_status', "TEXT DEFAULT 'Pending'");
 
-  // 2. Rebuild CHECK constraints cleanly if older tables lack 'admin' or 'Withdrawn'
+  // 2. Rebuild CHECK constraints cleanly if older tables lack 'admin', 'institution', or 'Withdrawn'
   const usersSql = getTableSql('users') || '';
-  if (!usersSql.includes("'admin'")) {
+  if (!usersSql.includes("'admin'") || !usersSql.includes("'institution'")) {
     db.exec('PRAGMA foreign_keys = OFF;');
     db.exec('BEGIN TRANSACTION;');
     try {
@@ -550,7 +590,7 @@ function runSafeMigrations() {
           email TEXT NOT NULL UNIQUE,
           phone TEXT,
           password_hash TEXT NOT NULL,
-          role TEXT NOT NULL CHECK(role IN ('founder', 'investor', 'mentor', 'expert', 'admin')),
+          role TEXT NOT NULL CHECK(role IN ('founder', 'investor', 'mentor', 'expert', 'institution', 'admin')),
           email_verified INTEGER NOT NULL DEFAULT 0,
           reset_token TEXT,
           reset_expires_at TEXT,
@@ -944,8 +984,8 @@ export function seedPublicReferenceData() {
         'All Sectors',
         'Pre-Seed / Seed',
         'India (Pan-India via Empaneled Incubators)',
-        'Rolling',
-        'Varies by empaneled incubator cycle (see official portal)',
+        'Closed (31 May 2026)',
+        '2026-05-31 (Closed for new startup applications; incubator selections closed 2026-06-30)',
         'DPIIT Recognition Certificate, Incorporation Certificate, Pitch Deck',
         'https://seedfund.startupindia.gov.in',
         'Startup India Seed Fund Portal',
@@ -1020,6 +1060,7 @@ export function seedPublicReferenceData() {
     ];
 
     for (const g of officialGrants) insertGrant.run(...g);
+    db.prepare(`UPDATE grants SET status = 'Closed' WHERE id = 'grant-sisfs'`).run();
   } else {
     db.prepare(`
       UPDATE grants
@@ -1028,6 +1069,14 @@ export function seedPublicReferenceData() {
           last_verified_at = COALESCE(NULLIF(last_verified_at, ''), ?),
           verification_status = 'Verified Public Scheme'
       WHERE source_name = '' OR source_name IS NULL
+    `).run(today);
+    db.prepare(`
+      UPDATE grants
+      SET status = 'Closed',
+          opening_date = 'Closed (31 May 2026)',
+          deadline = '2026-05-31 (Closed for new startup applications; incubator selections closed 2026-06-30)',
+          last_verified_at = ?
+      WHERE id = 'grant-sisfs'
     `).run(today);
   }
 }

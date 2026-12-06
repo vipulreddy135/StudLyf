@@ -15,10 +15,38 @@ import {
 } from 'lucide-react';
 
 const TABS = [
-  { id: 'grants', label: 'Grants', icon: Award },
-  { id: 'investors', label: 'Investors', icon: Briefcase },
-  { id: 'mentors', label: 'Mentors', icon: Users },
-  { id: 'experts', label: 'Experts', icon: ShieldCheck },
+  {
+    id: 'grants',
+    label: 'Grants',
+    icon: Award,
+    // PLACEHOLDER IMAGE: Replace with government/startup grant award or founder desk photography
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=640&q=80',
+    alt: 'Startup grant application documents and funding strategy review',
+  },
+  {
+    id: 'investors',
+    label: 'Investors',
+    icon: Briefcase,
+    // PLACEHOLDER IMAGE: Replace with venture capital / angel investor meeting photography
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=640&q=80',
+    alt: 'Early-stage investors discussing startup portfolio opportunities',
+  },
+  {
+    id: 'mentors',
+    label: 'Mentors',
+    icon: Users,
+    // PLACEHOLDER IMAGE: Replace with founder mentorship / coaching session photography
+    image: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=640&q=80',
+    alt: 'Experienced operator mentoring startup founders in a workshop',
+  },
+  {
+    id: 'experts',
+    label: 'Experts',
+    icon: ShieldCheck,
+    // PLACEHOLDER IMAGE: Replace with legal, finance & tech specialist consultation photography
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=80',
+    alt: 'Startup legal, financial, and technology specialists reviewing plans',
+  },
 ];
 
 const EXPERT_CATEGORIES = [
@@ -118,22 +146,22 @@ export function OpportunitiesNetwork({
   return (
     <section
       data-nav-section="opportunities"
-      className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
+      className="studylf-section bg-[var(--surface)]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="studylf-container">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <span
               id="opportunities"
-              className="studylf-section-anchor inline-block text-xs font-semibold tracking-[0.14em] text-[#138808] uppercase"
+              className="studylf-section-anchor studylf-eyebrow"
             >
               Ecosystem Hub
             </span>
-            <h2 className="mt-2 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px] lg:text-[46px]">
+            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.12] text-[var(--text)]">
               Opportunities &amp; Network
             </h2>
-            <p className="mt-3 text-[15.5px] leading-[1.66] text-[#737373]">
+            <p className="mt-3 font-sans text-[15.5px] leading-[1.66] text-[var(--text-muted)]">
               Explore government &amp; private grants, connect with aligned investors, schedule
               mentorship, and engage legal, financial, and technology experts—all in one place.
             </p>
@@ -191,31 +219,41 @@ export function OpportunitiesNetwork({
                   setQuery('');
                   setLocationFilter('All');
                 }}
-                className={`relative flex h-[78px] min-w-[180px] shrink-0 snap-start items-center justify-between overflow-hidden rounded-2xl border px-4 text-left transition-all duration-200 md:min-w-0 md:shrink ${
+                className={`group relative flex min-w-[200px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border text-left transition-all duration-200 md:min-w-0 md:shrink ${
                   active
-                    ? 'border-[#171717] bg-[#171717] text-white shadow-md'
-                    : 'border-[#EAEAEA] bg-white text-[#171717] hover:border-[#F16B45]/45 hover:shadow-xs'
+                    ? 'border-[var(--text)] bg-[var(--text)] text-white shadow-md'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]/50 hover:shadow-xs'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <motion.span
-                    animate={shouldReduceMotion ? undefined : { scale: active ? 1.08 : 1 }}
-                    transition={{ duration: 0.2 }}
-                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                      active ? 'bg-white/15 text-[#F16B45]' : 'bg-[#FFF5F0] text-[#F16B45]'
+                <div className="h-24 w-full overflow-hidden">
+                  <img
+                    src={tab.image}
+                    alt={tab.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex w-full items-center justify-between px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <motion.span
+                      animate={shouldReduceMotion ? undefined : { scale: active ? 1.08 : 1 }}
+                      transition={{ duration: 0.2 }}
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                        active ? 'bg-white/15 text-[var(--accent)]' : 'bg-[#FFF5F0] text-[var(--accent)]'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </motion.span>
+                    <span className="font-sans text-[14.5px] font-bold">{tab.label}</span>
+                  </div>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                      active ? 'bg-white/15 text-white' : 'bg-[var(--bg)] text-[var(--text-muted)]'
                     }`}
                   >
-                    <Icon className="h-4.5 w-4.5" />
-                  </motion.span>
-                  <span className="font-sans text-[15px] font-bold">{tab.label}</span>
+                    {count}
+                  </span>
                 </div>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ${
-                    active ? 'bg-white/15 text-white' : 'bg-[#F5F5F0] text-[#737373]'
-                  }`}
-                >
-                  {count}
-                </span>
               </button>
             );
           })}
