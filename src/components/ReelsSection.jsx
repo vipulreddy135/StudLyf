@@ -214,22 +214,13 @@ export function ReelsSection() {
   const modalEmbedUrl = modalReel ? getInstagramEmbedUrl(modalReel.instagramUrl) : '';
 
   return (
-<<<<<<< Updated upstream
-    <section
-      ref={sectionRef}
-      data-nav-section="reels"
-      aria-labelledby="reels-heading"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[#EAEAEA] bg-[#FFFFFF] py-14 text-[#171717] sm:py-20"
-    >
-=======
-    <div ref={scrollTrackRef} className="relative min-h-[230svh] bg-[#F7F7F3]">
+    <div ref={scrollTrackRef} className="relative min-h-[230svh] bg-[var(--bg)]">
       <section
         ref={sectionRef}
         data-nav-section="reels"
         aria-labelledby="reels-heading"
-        className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[#EAEAEA] bg-[#F7F7F3] py-14 text-[#171717] sm:py-20"
+        className="sticky top-0 flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-[var(--border)] bg-[var(--bg)] py-14 text-[var(--text)] sm:py-20"
       >
->>>>>>> Stashed changes
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">

@@ -700,17 +700,8 @@ export function InteractiveIndiaMap({
   const autoFading = autoPhase === 'fade';
 
   return (
-<<<<<<< Updated upstream
-    <div
-      ref={containerRef}
-      className="relative flex h-full w-full flex-col items-center justify-center"
-    >
-      {/* Subtle ambient purple & magenta backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mx-auto max-w-[920px] opacity-45 blur-3xl"
-=======
     <motion.div
+      ref={containerRef}
       initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
       animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1 }}
       transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
@@ -720,7 +711,6 @@ export function InteractiveIndiaMap({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 mx-auto max-w-[740px] opacity-65 blur-3xl"
->>>>>>> Stashed changes
         style={{
           background:
             'radial-gradient(circle at 46% 32%, rgba(121, 32, 165, 0.12), transparent 52%), radial-gradient(circle at 56% 74%, rgba(232, 112, 72, 0.10), transparent 52%)',
@@ -732,11 +722,7 @@ export function InteractiveIndiaMap({
         viewBox={`${VIEWBOX_X} ${VIEWBOX_Y} ${VIEWBOX_W} ${VIEWBOX_H}`}
         role="img"
         aria-label="Interactive geographical map of India startup ecosystem"
-<<<<<<< Updated upstream
-        className="relative h-full max-h-[70svh] w-auto max-w-full overflow-visible select-none sm:max-h-[84svh] lg:max-h-[90svh]"
-=======
         className="relative h-auto max-h-[62svh] w-full max-w-full overflow-visible drop-shadow-[0_18px_38px_rgba(40,16,88,0.12)] select-none lg:h-[85svh] lg:max-h-[88svh] lg:w-auto"
->>>>>>> Stashed changes
       >
         <defs>
           <linearGradient id="india-surfaceGrad" x1="20%" y1="0%" x2="80%" y2="100%">

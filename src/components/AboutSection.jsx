@@ -7,11 +7,7 @@ export function AboutSection({ onJoinFounder, onJoinInvestor }) {
   return (
     <section
       data-nav-section="about"
-<<<<<<< Updated upstream
-      className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
-=======
       className="studylf-section bg-[var(--bg)]"
->>>>>>> Stashed changes
     >
       <div className="studylf-container">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">

@@ -55,11 +55,7 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
   return (
     <section
       data-nav-section="investors"
-<<<<<<< Updated upstream
-      className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-18 sm:py-24"
-=======
       className="studylf-section bg-[var(--bg)]"
->>>>>>> Stashed changes
     >
       <div className="studylf-container">
         {/* Alternating Split Row 2 (Reversed): Text LEFT, Image RIGHT */}

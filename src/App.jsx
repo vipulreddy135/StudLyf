@@ -12,11 +12,8 @@ import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ScrollDownHint } from './components/ScrollDownHint';
 import { ReelsSection } from './components/ReelsSection';
-<<<<<<< Updated upstream
 import { FounderJourneySection } from './components/FounderJourneySection';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
-=======
->>>>>>> Stashed changes
 import { EcosystemSection } from './components/EcosystemSection';
 import { EditorialBanner } from './components/EditorialBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -539,11 +536,7 @@ export default function App() {
   );
 
   return (
-<<<<<<< Updated upstream
-    <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
-=======
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
->>>>>>> Stashed changes
       {!isHomeRoute && navbarEl}
 
       <main>
@@ -562,19 +555,18 @@ export default function App() {
                     onToggleSave={handleToggleSave}
                     onViewDetails={handleViewDetails}
                     onOpenFounderJoin={() => setAuthModalMode('founder')}
-<<<<<<< Updated upstream
                     isDetailOpen={Boolean(selectedStartup)}
-=======
                     userSession={userSession}
                     onOpenAuth={(mode) => setAuthModalMode(mode)}
                     onOpenWorkspace={() => setWorkspaceOpen(true)}
->>>>>>> Stashed changes
                   />
 
                   {/* White-glass pill Navbar placed in normal document flow immediately AFTER Hero */}
                   {navbarEl}
 
-<<<<<<< Updated upstream
+                  {/* 1b. Full-width editorial image banner */}
+                  <EditorialBanner />
+
                   {/* 2. Interactive Scroll-Driven Founder Journey */}
                   <FounderJourneySection
                     startups={startups}
@@ -590,12 +582,6 @@ export default function App() {
                   <EcosystemVideoSection />
 
                   {/* 4. Everything Around Your Startup – Ecosystem Section */}
-=======
-                  {/* 1b. Full-width editorial image banner */}
-                  <EditorialBanner />
-
-                  {/* 2. Everything Around Your Startup – Ecosystem Section */}
->>>>>>> Stashed changes
                   <EcosystemSection onNavigateSection={handleNavigateSection} />
 
                   {/* 4. For Investors */}

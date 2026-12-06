@@ -135,11 +135,7 @@ export function StartupProfilePage({
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
-<<<<<<< Updated upstream
-      className="bg-[#FFFFFF] pt-6 pb-20 text-[#171717]"
-=======
       className="bg-[var(--bg)] pt-6 pb-20 text-[var(--text)]"
->>>>>>> Stashed changes
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
