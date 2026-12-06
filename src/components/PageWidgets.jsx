@@ -99,8 +99,8 @@ export function CardSkeleton({ count = 3 }) {
             </div>
           </div>
           <div className="mt-4 space-y-2">
-            <div className="h-3 w-full rounded bg-[#F5F5F0]" />
-            <div className="h-3 w-4/5 rounded bg-[#F5F5F0]" />
+            <div className="h-3 w-full rounded bg-[#F4F4F0]" />
+            <div className="h-3 w-4/5 rounded bg-[#F4F4F0]" />
           </div>
         </div>
       ))}

@@ -146,7 +146,7 @@ export function OpportunitiesNetwork({
   return (
     <section
       data-nav-section="opportunities"
-      className="studylf-section bg-[var(--surface)]"
+      className="studylf-section bg-[var(--bg)]"
     >
       <div className="studylf-container">
         {/* Header */}
@@ -262,14 +262,14 @@ export function OpportunitiesNetwork({
         {/* Consistent Search, Industry/Category, Location & Clear Filter Bar */}
         <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#EAEAEA] bg-white p-4 shadow-2xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="relative min-w-[220px] flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search ${activeTab}...`}
               aria-label={`Search ${activeTab}`}
-              className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-4 pl-10 text-sm text-[#16140F] placeholder:text-[#737373] focus:border-[#E87048] focus:bg-white focus:outline-none"
+              className="studylf-input h-10 w-full pr-4 pl-10 font-sans text-sm placeholder:text-[var(--text-muted)]"
             />
           </div>
 
@@ -277,7 +277,7 @@ export function OpportunitiesNetwork({
             value={locationFilter}
             onChange={(e) => setLocationFilter(e.target.value)}
             aria-label="Filter by location"
-            className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium text-[#16140F]"
+            className="studylf-input h-10 px-3 font-sans text-xs font-medium"
           >
             {locationOptions.map((loc) => (
               <option key={loc} value={loc}>
@@ -293,10 +293,10 @@ export function OpportunitiesNetwork({
                   key={type}
                   type="button"
                   onClick={() => setGrantTypeFilter(type)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                     grantTypeFilter === type
-                      ? 'bg-[#E87048] text-white'
-                      : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
+                      ? 'bg-[var(--bg-dark)] text-[var(--text-on-dark)]'
+                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--ink)]'
                   }`}
                 >
                   {type}
@@ -312,10 +312,10 @@ export function OpportunitiesNetwork({
                   key={cat}
                   type="button"
                   onClick={() => setExpertCategory(cat)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-colors ${
                     expertCategory === cat
-                      ? 'bg-[#0B0F1A] text-white'
-                      : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
+                      ? 'bg-[var(--bg-dark)] text-[var(--text-on-dark)]'
+                      : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--ink)]'
                   }`}
                 >
                   {cat}
@@ -333,7 +333,7 @@ export function OpportunitiesNetwork({
                 setExpertCategory('All');
                 setLocationFilter('All');
               }}
-              className="text-xs font-semibold text-[#E87048] hover:underline"
+              className="font-sans text-xs font-semibold text-[var(--accent-text)] hover:underline"
             >
               Clear filters
             </button>
@@ -355,45 +355,45 @@ export function OpportunitiesNetwork({
               {filteredGrants.map((grant) => (
                 <article
                   key={grant.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-6"
+                  className="flex flex-col justify-between rounded-xl border border-[#DCDCD4] bg-white p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-md border border-[#D83290]/25 bg-[#FDF2F8] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#9E1C66]">
+                      <span className="rounded-md border border-[#3B49DF]/25 bg-[#EEF0FC] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2F3CC8]">
                         {grant.grant_type}
                       </span>
-                      <span className="text-[11.5px] font-semibold text-[#138808]">
+                      <span className="text-[11.5px] font-semibold text-[#2F3CC8]">
                         {grant.status}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#16140F]">
+                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#0E1012]">
                       {grant.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#737373]">{grant.provider}</p>
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#16140F]/80">
+                    <p className="mt-1 text-xs font-medium text-[#4E5258]">{grant.provider}</p>
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#0E1012]/80">
                       {grant.description}
                     </p>
 
-                    <div className="mt-4 space-y-1.5 border-t border-[#EAEAEA] pt-3 text-[12.5px] text-[#737373]">
+                    <div className="mt-4 space-y-1.5 border-t border-[#DCDCD4] pt-3 text-[12.5px] text-[#4E5258]">
                       <p>
-                        <strong className="text-[#16140F]">Support:</strong> {grant.support_summary}
+                        <strong className="text-[#0E1012]">Support:</strong> {grant.support_summary}
                       </p>
                       <p>
-                        <strong className="text-[#16140F]">Eligibility:</strong> {grant.eligibility}
+                        <strong className="text-[#0E1012]">Eligibility:</strong> {grant.eligibility}
                       </p>
                       <p>
-                        <strong className="text-[#16140F]">Deadline:</strong> {grant.deadline}
+                        <strong className="text-[#0E1012]">Deadline:</strong> {grant.deadline}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#EAEAEA] pt-4">
+                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#DCDCD4] pt-4">
                     {grant.website && (
                       <a
                         href={grant.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#737373] hover:text-[#16140F]"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#4E5258] hover:text-[#0E1012]"
                       >
                         <span>Official Portal</span>
                         <ExternalLink className="h-3 w-3" />
@@ -402,7 +402,7 @@ export function OpportunitiesNetwork({
                     <button
                       type="button"
                       onClick={() => onApplyGrant(grant)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#281058] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F3CC8] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                     >
                       <span>Apply for Grant</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -418,25 +418,25 @@ export function OpportunitiesNetwork({
               {filteredInvestors.map((inv) => (
                 <article
                   key={inv.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-6"
+                  className="flex flex-col justify-between rounded-xl border border-[#DCDCD4] bg-white p-6"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="rounded-md border border-[#138808]/25 bg-[#138808]/8 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0f6806]">
+                        <span className="rounded-md border border-[#2F3CC8]/25 bg-[#2F3CC8]/8 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2530A8]">
                           {inv.investorType}
                         </span>
-                        <h3 className="mt-2.5 font-sans text-[18px] font-bold text-[#16140F]">
+                        <h3 className="mt-2.5 font-sans text-[18px] font-bold text-[#0E1012]">
                           {inv.organization || inv.name}
                         </h3>
-                        <p className="text-xs font-medium text-[#737373]">
+                        <p className="text-xs font-medium text-[#4E5258]">
                           Partner: {inv.name} · {inv.location || 'India'}
                         </p>
                       </div>
-                      <Building2 className="h-5 w-5 text-[#737373]" />
+                      <Building2 className="h-5 w-5 text-[#4E5258]" />
                     </div>
 
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#16140F]/80">
+                    <p className="mt-3 text-[14px] leading-relaxed text-[#0E1012]/80">
                       {inv.investmentPreferences || inv.portfolioInfo}
                     </p>
 
@@ -444,7 +444,7 @@ export function OpportunitiesNetwork({
                       {(inv.preferredIndustries || []).map((ind) => (
                         <span
                           key={ind}
-                          className="rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-0.5 text-[11.5px] font-medium text-[#16140F]"
+                          className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-0.5 text-[11.5px] font-medium text-[#0E1012]"
                         >
                           {ind}
                         </span>
@@ -452,7 +452,7 @@ export function OpportunitiesNetwork({
                       {(inv.investmentStages || []).map((st) => (
                         <span
                           key={st}
-                          className="rounded-full bg-[#F5F1FA] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#281058]"
+                          className="rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2F3CC8]"
                         >
                           {st}
                         </span>
@@ -460,8 +460,8 @@ export function OpportunitiesNetwork({
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#EAEAEA] pt-4">
-                    <span className="text-xs font-medium text-[#737373]">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#DCDCD4] pt-4">
+                    <span className="text-xs font-medium text-[#4E5258]">
                       Focus: {inv.investmentRange || 'Early Stage'}
                     </span>
                     <button
@@ -483,36 +483,36 @@ export function OpportunitiesNetwork({
               {filteredMentors.map((mtr) => (
                 <article
                   key={mtr.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-6"
+                  className="flex flex-col justify-between rounded-xl border border-[#DCDCD4] bg-white p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded-md bg-[#F5F5F0] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#16140F]">
+                      <span className="rounded-md bg-[#F4F4F0] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0E1012]">
                         {mtr.industry}
                       </span>
-                      <span className="text-xs font-medium text-[#737373]">
+                      <span className="text-xs font-medium text-[#4E5258]">
                         {mtr.experience_years}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#16140F]">
+                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#0E1012]">
                       {mtr.name}
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-[#D83290]">{mtr.organization}</p>
-                    <p className="mt-2 text-[13px] font-semibold text-[#16140F]">{mtr.expertise}</p>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#737373]">
+                    <p className="mt-0.5 text-xs font-medium text-[#3B49DF]">{mtr.organization}</p>
+                    <p className="mt-2 text-[13px] font-semibold text-[#0E1012]">{mtr.expertise}</p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#4E5258]">
                       {mtr.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 border-t border-[#EAEAEA] pt-4">
-                    <p className="mb-3 flex items-center gap-1.5 text-xs text-[#737373]">
-                      <Calendar className="h-3.5 w-3.5 text-[#138808]" />
+                  <div className="mt-5 border-t border-[#DCDCD4] pt-4">
+                    <p className="mb-3 flex items-center gap-1.5 text-xs text-[#4E5258]">
+                      <Calendar className="h-3.5 w-3.5 text-[#2F3CC8]" />
                       <span>{mtr.availability}</span>
                     </p>
                     <button
                       type="button"
                       onClick={() => onRequestNetwork('mentor', mtr)}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                     >
                       <span>Request Mentorship</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -528,36 +528,36 @@ export function OpportunitiesNetwork({
               {filteredExperts.map((exp) => (
                 <article
                   key={exp.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-6"
+                  className="flex flex-col justify-between rounded-xl border border-[#DCDCD4] bg-white p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="rounded-md border border-[#138808]/25 bg-[#138808]/8 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0f6806]">
+                      <span className="rounded-md border border-[#2F3CC8]/25 bg-[#2F3CC8]/8 px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2530A8]">
                         {exp.category}
                       </span>
-                      <span className="text-xs font-medium text-[#737373]">
+                      <span className="text-xs font-medium text-[#4E5258]">
                         {exp.experience_years}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#16140F]">
+                    <h3 className="mt-3 font-sans text-[17px] font-bold text-[#0E1012]">
                       {exp.name}
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-[#737373]">{exp.organization}</p>
-                    <p className="mt-2 text-[13px] font-semibold text-[#16140F]">{exp.expertise}</p>
-                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#737373]">
+                    <p className="mt-0.5 text-xs font-medium text-[#4E5258]">{exp.organization}</p>
+                    <p className="mt-2 text-[13px] font-semibold text-[#0E1012]">{exp.expertise}</p>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-[#4E5258]">
                       {exp.description}
                     </p>
                   </div>
 
-                  <div className="mt-5 border-t border-[#EAEAEA] pt-4">
-                    <p className="mb-3 flex items-center gap-1.5 text-xs text-[#737373]">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#138808]" />
+                  <div className="mt-5 border-t border-[#DCDCD4] pt-4">
+                    <p className="mb-3 flex items-center gap-1.5 text-xs text-[#4E5258]">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#2F3CC8]" />
                       <span>{exp.availability}</span>
                     </p>
                     <button
                       type="button"
                       onClick={() => onRequestNetwork('expert', exp)}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#16140F]/20 bg-[#FAFAF8] px-4 py-2 text-xs font-semibold text-[#16140F] transition-colors hover:bg-[#16140F] hover:text-white"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#0E1012]/20 bg-[#F4F4F0] px-4 py-2 text-xs font-semibold text-[#0E1012] transition-colors hover:bg-[#0E1012] hover:text-white"
                     >
                       <span>Schedule Consultation</span>
                       <ArrowRight className="h-3.5 w-3.5" />

@@ -30,13 +30,12 @@ export function Navbar({ visible = true, activeSection, onNavigateSection }) {
             exit={shouldReduceMotion ? { opacity: 0 } : { y: 12, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              background: 'rgba(250, 248, 241, 0.78)',
+              background: 'rgba(244, 244, 240, 0.92)',
               backdropFilter: 'blur(16px) saturate(140%)',
               WebkitBackdropFilter: 'blur(16px) saturate(140%)',
-              border: '1px solid rgba(32, 8, 13, 0.14)',
-              borderRadius: '16px',
-              boxShadow:
-                '0 10px 30px rgba(32, 8, 13, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+              border: '1px solid var(--border)',
+              borderRadius: '9999px',
+              boxShadow: '0 10px 30px rgba(14, 16, 18, 0.10)',
               fontFamily: 'var(--font-body)',
             }}
             className="pointer-events-auto flex h-[48px] w-[calc(100%-24px)] items-center justify-center px-3 md:w-fit md:px-5"
@@ -57,8 +56,10 @@ export function Navbar({ visible = true, activeSection, onNavigateSection }) {
                     onClick={(e) => handleNavClick(e, link.id)}
                     onMouseEnter={() => setHoveredId(link.id)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`group relative shrink-0 rounded-[10px] px-3 py-1.5 font-sans text-[12px] tracking-[0.05em] text-[var(--text-ink)] uppercase whitespace-nowrap transition-colors duration-[250ms] hover:text-[var(--text-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-ink)]/30 sm:text-[12.5px] ${
-                      isActive ? 'bg-[#20080D]/[0.08] font-semibold' : 'font-medium'
+                    className={`group relative shrink-0 rounded-[10px] px-3 py-1.5 font-sans text-[12px] tracking-[0.05em] uppercase whitespace-nowrap transition-colors duration-[250ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[12.5px] ${
+                      isActive
+                        ? 'bg-[var(--bg-dark)] font-semibold text-[var(--text-on-dark)]'
+                        : 'font-medium text-[var(--text)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {/* Subtle hover pill */}
@@ -66,21 +67,11 @@ export function Navbar({ visible = true, activeSection, onNavigateSection }) {
                       <motion.span
                         layoutId={shouldReduceMotion ? undefined : 'studylf-nav-hover-pill'}
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 -z-10 rounded-[10px] bg-[#20080D]/[0.06]"
+                        className="absolute inset-0 -z-10 rounded-[10px] bg-[var(--bg-dark)]/[0.08]"
                       />
                     )}
 
                     <span className="relative z-10">{link.label}</span>
-
-                    {/* Subtle underline on active item */}
-                    {isActive && (
-                      <motion.span
-                        layoutId={shouldReduceMotion ? undefined : 'studylf-nav-active-bar'}
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-3 bottom-[3px] left-3 h-[1.5px] rounded-full bg-[var(--text-ink)]"
-                      />
-                    )}
                   </a>
                 );
               })}

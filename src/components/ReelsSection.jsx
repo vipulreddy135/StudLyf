@@ -13,7 +13,7 @@ function getInstagramEmbedUrl(rawUrl) {
     if (!u.hostname.includes('instagram.com')) return '';
     const match = u.pathname.match(/\/(reel|p)\/([A-Za-z0-9_-]+)/);
     if (!match) return '';
-    return `https://www.instagram.com/${match[1]}/${match[2]}/embed/captioned/`;
+    return `https://www.instagram.com/${match[1]}/${match[2]}/embed/`;
   } catch {
     return '';
   }
@@ -37,6 +37,9 @@ export function ReelsSection() {
   const lastTriggerRef = useRef(null);
 
   const [modalReel, setModalReel] = useState(null);
+  const [playingReelId, setPlayingReelId] = useState(null);
+  const playingReelIdRef = useRef(null);
+  playingReelIdRef.current = playingReelId;
   const [failedPosters, setFailedPosters] = useState({});
   const [videoFailed, setVideoFailed] = useState(false);
 
@@ -74,8 +77,12 @@ export function ReelsSection() {
       el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
       el.style.zIndex = String(zIdx);
       el.style.pointerEvents = frontFactor > 0.35 ? 'auto' : 'none';
+
+      if (playingReelIdRef.current === reels[i]?.id && frontFactor < 0.78) {
+        setPlayingReelId(null);
+      }
     }
-  }, [stepDeg, total]);
+  }, [reels, stepDeg, total]);
 
   // GSAP ScrollTrigger scrubbed 3D cylinder rotation driven by native sticky track (no DOM reparenting)
   useEffect(() => {
@@ -208,7 +215,7 @@ export function ReelsSection() {
     }
     lastTriggerRef.current = btnEl;
     setVideoFailed(false);
-    setModalReel(reel);
+    setPlayingReelId(reel.id);
   };
 
   const modalEmbedUrl = modalReel ? getInstagramEmbedUrl(modalReel.instagramUrl) : '';
@@ -255,6 +262,8 @@ export function ReelsSection() {
         >
           {reels.map((reel, idx) => {
             const posterMissing = Boolean(failedPosters[reel.id]);
+            const isPlayingInline = playingReelId === reel.id;
+            const inlineEmbedUrl = isPlayingInline ? getInstagramEmbedUrl(reel.instagramUrl) : '';
             return (
               <div
                 key={reel.id}
@@ -271,118 +280,115 @@ export function ReelsSection() {
                 }}
                 className="absolute aspect-[9/14] w-[245px] transition-[filter] duration-150 will-change-transform sm:w-[285px]"
               >
-                <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-5 shadow-[0_22px_50px_-16px_rgba(23,23,23,0.14)]">
-                  {reel.poster && !posterMissing && (
-                    <img
-                      src={reel.poster}
-                      alt=""
-                      loading="lazy"
-                      draggable={false}
-                      onError={() =>
-                        setFailedPosters((prev) => ({ ...prev, [reel.id]: true }))
-                      }
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-                    />
-                  )}
-
-                  {/* Top Labels: Startup Name & Industry Tags */}
-                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="rounded-full border border-[#EAEAEA] bg-[#F7F7F3] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#171717] uppercase">
-                      {reel.startupName}
-                    </span>
-                    <div className="flex gap-1">
-                      {(reel.tags || []).slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-[#FFF5F0] px-2 py-0.5 text-[10px] font-semibold text-[#F16B45]"
+                {isPlayingInline ? (
+                  <div
+                    onPointerDown={(e) => e.stopPropagation()}
+                    className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] shadow-[0_22px_50px_-16px_rgba(23,23,23,0.18)]"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPlayingReelId(null)}
+                      aria-label={`Close ${reel.title} player`}
+                      className="absolute top-2.5 right-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAEAEA] bg-white/95 text-[#171717] shadow-sm transition-colors hover:border-[#F16B45] hover:text-[#F16B45]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                    {inlineEmbedUrl ? (
+                      <iframe
+                        src={inlineEmbedUrl}
+                        title={reel.title}
+                        className="h-full w-full flex-1 border-0 bg-white"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <div className="flex flex-1 flex-col items-center justify-center p-5 text-center">
+                        <p className="font-serif text-lg text-[#171717]">{reel.title}</p>
+                        <p className="mt-2 text-xs text-[#777777]">{reel.description}</p>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between border-t border-[#EAEAEA] bg-[#F7F7F3] px-3 py-2">
+                      <span className="truncate text-[11px] font-semibold text-[#171717]">
+                        {reel.founderName}
+                      </span>
+                      {reel.instagramUrl && (
+                        <a
+                          href={reel.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#F16B45] hover:underline"
                         >
-                          {tag}
-                        </span>
-                      ))}
+                          <span>Instagram</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
                     </div>
                   </div>
+                ) : (
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-5 shadow-[0_22px_50px_-16px_rgba(23,23,23,0.14)]">
+                    {reel.poster && !posterMissing && (
+                      <img
+                        src={reel.poster}
+                        alt=""
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        draggable={false}
+                        onError={() =>
+                          setFailedPosters((prev) => ({ ...prev, [reel.id]: true }))
+                        }
+                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
+                      />
+                    )}
 
-                  {/* Center Orange Play Trigger, Founder & Title */}
-                  <div className="relative z-10 flex flex-col items-center text-center">
-                    <button
-                      type="button"
-                      onClick={(e) => openModal(reel, idx, e.currentTarget)}
-                      aria-label={`View Reel: ${reel.title}`}
-                      className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#F16B45] text-white shadow-md transition-transform hover:scale-105 hover:bg-[#E05832] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F16B45]"
-                    >
-                      <Play className="ml-0.5 h-5 w-5 fill-current" />
-                    </button>
-                    <p className="mt-3 text-xs font-semibold text-[#777777]">{reel.founderName}</p>
-                    <h3 className="mt-1 font-serif text-lg leading-snug text-[#171717]">
-                      {reel.title}
-                    </h3>
-                  </div>
+                    {/* Top Labels: Startup Name & Industry Tags */}
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="rounded-full border border-[#EAEAEA] bg-[#F7F7F3] px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#171717] uppercase">
+                        {reel.startupName}
+                      </span>
+                      <div className="flex gap-1">
+                        {(reel.tags || []).slice(0, 2).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-[#FFF5F0] px-2 py-0.5 text-[10px] font-semibold text-[#F16B45]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
 
-                  {/* Bottom Story Description & View Reel Button */}
-                  <div className="relative z-10">
-                    <p className="line-clamp-2 text-[12px] leading-relaxed text-[#777777]">
-                      {reel.description}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={(e) => openModal(reel, idx, e.currentTarget)}
-                      className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#F7F7F3] py-2 text-xs font-semibold text-[#171717] transition-colors hover:border-[#F16B45] hover:bg-[#F16B45] hover:text-white"
-                    >
-                      View Reel
-                    </button>
+                    {/* Center Orange Play Trigger, Founder & Title */}
+                    <div className="relative z-10 flex flex-col items-center text-center">
+                      <button
+                        type="button"
+                        onClick={(e) => openModal(reel, idx, e.currentTarget)}
+                        aria-label={`Play Reel: ${reel.title}`}
+                        className="inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#F16B45] text-white shadow-md transition-transform hover:scale-105 hover:bg-[#E05832] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F16B45]"
+                      >
+                        <Play className="ml-0.5 h-5 w-5 fill-current" />
+                      </button>
+                      <p className="mt-3 text-xs font-semibold text-[#777777]">{reel.founderName}</p>
+                      <h3 className="mt-1 font-serif text-lg leading-snug text-[#171717]">
+                        {reel.title}
+                      </h3>
+                    </div>
+
+                    {/* Bottom Story Description & View Reel Button */}
+                    <div className="relative z-10">
+                      <p className="line-clamp-2 text-[12px] leading-relaxed text-[#777777]">
+                        {reel.description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={(e) => openModal(reel, idx, e.currentTarget)}
+                        className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#F7F7F3] py-2 text-xs font-semibold text-[#171717] transition-colors hover:border-[#F16B45] hover:bg-[#F16B45] hover:text-white"
+                      >
+                        View Reel
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
-            );
-          })}
-        </div>
-
-        {/* Responsive Editorial Gallery Grid (3 cols desktop, 2 tablet, 1 mobile) */}
-        <div
-          aria-label="Startup Stories Gallery Grid"
-          className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {reels.map((reel, idx) => {
-            const galleryImages = [
-              'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=80',
-              'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
-              'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80',
-              'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
-              'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
-              'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80',
-            ];
-            const imgSrc = reel.poster || galleryImages[idx % galleryImages.length];
-            return (
-              <button
-                key={`gallery-${reel.id}`}
-                type="button"
-                onClick={(e) => {
-                  lastTriggerRef.current = e.currentTarget;
-                  setVideoFailed(false);
-                  setModalReel(reel);
-                }}
-                className="studylf-image-card group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden">
-                  {/* PLACEHOLDER IMAGE: Replace with founder portrait or behind-the-scenes startup photography */}
-                  <img
-                    src={imgSrc}
-                    srcSet={`${imgSrc}&w=500 500w, ${imgSrc} 900w`}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    alt={`${reel.startupName} — ${reel.founderName}: ${reel.title}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4">
-                  <span className="font-mono text-[11px] font-medium tracking-[0.1em] text-[var(--text-muted)] uppercase">
-                    {reel.startupName} · {reel.founderName}
-                  </span>
-                  <p className="mt-1 font-serif text-[20px] leading-snug text-[var(--text)]">
-                    {reel.title}
-                  </p>
-                </div>
-              </button>
             );
           })}
         </div>

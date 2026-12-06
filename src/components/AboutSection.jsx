@@ -26,8 +26,8 @@ export function AboutSection({ onJoinFounder, onJoinInvestor }) {
             </div>
           </div>
 
-          <div className="space-y-5 text-[16px] leading-[1.72] text-[#16140F]/85 lg:col-span-7">
-            <p className="text-[18px] font-medium leading-[1.6] text-[#16140F]">
+          <div className="space-y-5 text-[16px] leading-[1.72] text-[#0E1012]/85 lg:col-span-7">
+            <p className="text-[18px] font-medium leading-[1.6] text-[#0E1012]">
               STUDYLF exists to help ambitious Indian founders discover opportunities and connect
               with aligned angel investors and venture capitalists across every innovation hub in
               India.

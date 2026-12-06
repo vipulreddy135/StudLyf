@@ -40,9 +40,9 @@ const JOURNEY_STEPS = [
       "Shape your startup idea, define the problem you're solving and create the foundation for your journey.",
     primaryCta: { label: 'Build your startup profile →', action: 'founder-join' },
     stageGradient:
-      'linear-gradient(155deg, #FFFDFB 0%, #FFF5EF 52%, #F7F4FC 100%)',
-    orbOneColor: 'rgba(232, 112, 72, 0.16)',
-    orbTwoColor: 'rgba(40, 16, 88, 0.08)',
+      'linear-gradient(155deg, #F4F4F0 0%, #EEF0FC 52%, #EAEAE4 100%)',
+    orbOneColor: 'rgba(59, 73, 223, 0.12)',
+    orbTwoColor: 'rgba(14, 16, 18, 0.05)',
   },
   {
     id: 'legal-schemes',
@@ -54,9 +54,9 @@ const JOURNEY_STEPS = [
     primaryCta: { label: 'Explore schemes →', action: 'opportunities' },
     secondaryCta: { label: 'Find opportunities →', action: 'opportunities' },
     stageGradient:
-      'linear-gradient(155deg, #FFFFFF 0%, #F9F5FC 54%, #FDF2F8 100%)',
-    orbOneColor: 'rgba(216, 50, 144, 0.13)',
-    orbTwoColor: 'rgba(40, 16, 88, 0.09)',
+      'linear-gradient(155deg, #FFFFFF 0%, #EAEAE4 54%, #EEF0FC 100%)',
+    orbOneColor: 'rgba(59, 73, 223, 0.10)',
+    orbTwoColor: 'rgba(14, 16, 18, 0.05)',
   },
   {
     id: 'money',
@@ -67,9 +67,9 @@ const JOURNEY_STEPS = [
     primaryCta: { label: 'Explore funding →', action: 'opportunities' },
     secondaryCta: { label: 'See investors →', action: 'investors' },
     stageGradient:
-      'linear-gradient(155deg, #FFFFFF 0%, #FFF8F3 52%, #F3FBF5 100%)',
-    orbOneColor: 'rgba(232, 112, 72, 0.14)',
-    orbTwoColor: 'rgba(19, 136, 8, 0.10)',
+      'linear-gradient(155deg, #FFFFFF 0%, #EEF0FC 52%, #F4F4F0 100%)',
+    orbOneColor: 'rgba(59, 73, 223, 0.10)',
+    orbTwoColor: 'rgba(47, 60, 200, 0.08)',
   },
   {
     id: 'experts',
@@ -80,9 +80,9 @@ const JOURNEY_STEPS = [
       'Connect with mentors and experts who can help you move through legal, finance, technology, marketing and growth challenges.',
     primaryCta: { label: 'Meet experts →', action: 'opportunities' },
     stageGradient:
-      'linear-gradient(155deg, #FFFFFF 0%, #F4FBF6 54%, #F6F4FB 100%)',
-    orbOneColor: 'rgba(19, 136, 8, 0.11)',
-    orbTwoColor: 'rgba(40, 16, 88, 0.09)',
+      'linear-gradient(155deg, #FFFFFF 0%, #F4F4F0 54%, #EAEAE4 100%)',
+    orbOneColor: 'rgba(47, 60, 200, 0.08)',
+    orbTwoColor: 'rgba(14, 16, 18, 0.05)',
   },
   {
     id: 'launch',
@@ -93,9 +93,9 @@ const JOURNEY_STEPS = [
       'Bring everything together and move your startup forward with the right opportunities, people and resources.',
     primaryCta: { label: 'Start your journey →', action: 'founder-join' },
     stageGradient:
-      'linear-gradient(155deg, #FFFFFF 0%, #FFF5EF 50%, #FDF2F9 100%)',
-    orbOneColor: 'rgba(232, 112, 72, 0.16)',
-    orbTwoColor: 'rgba(216, 50, 144, 0.11)',
+      'linear-gradient(155deg, #FFFFFF 0%, #EEF0FC 50%, #EEF0FC 100%)',
+    orbOneColor: 'rgba(59, 73, 223, 0.12)',
+    orbTwoColor: 'rgba(59, 73, 223, 0.08)',
   },
 ];
 
@@ -128,7 +128,7 @@ function AnimatedFloatCard({
                 delay: delay + 0.3,
               }
         }
-        className="rounded-2xl border border-[#EAEAEA]/95 bg-white/95 px-3.5 py-2.5 shadow-[0_18px_40px_-18px_rgba(22,20,15,0.2)] backdrop-blur-xs"
+        className="rounded-2xl border border-[#DCDCD4]/95 bg-white/95 px-3.5 py-2.5 shadow-[0_18px_40px_-18px_rgba(14,16,18,0.2)] backdrop-blur-xs"
       >
         {children}
       </motion.div>
@@ -166,10 +166,10 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             reduceMotion={reduceMotion}
             className="max-w-[215px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#737373] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#4E5258] uppercase">
               Category
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">{blueprint.industry}</p>
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">{blueprint.industry}</p>
           </AnimatedFloatCard>
 
           <AnimatedFloatCard
@@ -181,12 +181,12 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             className="mt-3 max-w-[205px]"
           >
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#E87048]" />
-              <p className="text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+              <span className="h-2 w-2 rounded-full bg-[#3B49DF]" />
+              <p className="text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
                 Stage · {stageLabel}
               </p>
             </div>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">Concept to MVP</p>
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">Concept to MVP</p>
           </AnimatedFloatCard>
         </div>
       )}
@@ -196,21 +196,21 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[395px] rounded-[24px] border border-[#EAEAEA] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(22,20,15,0.2)] sm:p-6"
+        className="w-full max-w-[395px] rounded-[24px] border border-[#DCDCD4] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(14,16,18,0.2)] sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FFF5F0] text-[#E87048]">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF0FC] text-[#3B49DF]">
               <Lightbulb className="h-5 w-5" />
             </span>
             <div>
-              <span className="text-[10px] font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+              <span className="text-[10px] font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 STUDYLF Blueprint
               </span>
-              <h4 className="font-serif text-[19px] leading-tight text-[#16140F]">{blueprint.name}</h4>
+              <h4 className="font-serif text-[19px] leading-tight text-[#0E1012]">{blueprint.name}</h4>
             </div>
           </div>
-          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#F5F1FA] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#281058]">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
             {stageLabel}
           </span>
         </div>
@@ -220,12 +220,12 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             initial={reduceMotion ? false : { opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.14 }}
-            className="rounded-xl border border-[#EAEAEA] bg-[#FAFAFA] p-3"
+            className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-3"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
               Problem
             </p>
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#16140F]">
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#0E1012]">
               {blueprint.problemStatement}
             </p>
           </motion.div>
@@ -234,27 +234,27 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             initial={reduceMotion ? false : { opacity: 0, x: 8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.22 }}
-            className="rounded-xl border border-[#EAEAEA] bg-[#FAFAFA] p-3"
+            className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-3"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Solution
             </p>
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#16140F]">
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#0E1012]">
               {blueprint.solutionUvp}
             </p>
           </motion.div>
         </div>
 
-        <div className="mt-3.5 flex items-center justify-between border-t border-[#EAEAEA] pt-3">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#737373]">
-            <MapPin className="h-3.5 w-3.5 text-[#E87048]" />
+        <div className="mt-3.5 flex items-center justify-between border-t border-[#DCDCD4] pt-3">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4E5258]">
+            <MapPin className="h-3.5 w-3.5 text-[#3B49DF]" />
             {cityHub}
           </span>
           {onOpenFounderJoin && (
             <button
               type="button"
               onClick={onOpenFounderJoin}
-              className="text-xs font-bold text-[#E87048] hover:underline"
+              className="text-xs font-bold text-[#3B49DF] hover:underline"
             >
               Create profile →
             </button>
@@ -272,11 +272,11 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             reduceMotion={reduceMotion}
             className="mb-2 max-w-[215px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Hub Location
             </p>
-            <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-bold text-[#16140F]">
-              <MapPin className="h-3 w-3 text-[#E87048]" />
+            <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-bold text-[#0E1012]">
+              <MapPin className="h-3 w-3 text-[#3B49DF]" />
               {cityHub}
             </p>
           </AnimatedFloatCard>
@@ -290,10 +290,10 @@ function StepIdeaVisual({ startup, onOpenFounderJoin, compact = false, reduceMot
             className="w-[235px]"
           >
             <div className="flex items-center justify-between text-[10.5px] font-semibold">
-              <span className="text-[#737373]">Profile Readiness</span>
-              <span className="text-[#138808]">Foundation Ready</span>
+              <span className="text-[#4E5258]">Profile Readiness</span>
+              <span className="text-[#2F3CC8]">Foundation Ready</span>
             </div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F2F2F2]">
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAEAE4]">
               <motion.div
                 initial={{ width: '16%' }}
                 animate={{ width: '84%' }}
@@ -333,7 +333,7 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="max-w-[235px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Registrations &amp; Legal
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -343,7 +343,7 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
                   initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: reduceMotion ? 0 : 0.24 + idx * 0.08 }}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#138808]/20 bg-[#E9F8EE] px-2 py-0.5 text-[10.5px] font-semibold text-[#138808]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#2F3CC8]/20 bg-[#EEF0FC] px-2 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]"
                 >
                   <Check className="h-2.5 w-2.5" />
                   {item}
@@ -360,10 +360,10 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="mt-2 max-w-[245px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#737373] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#4E5258] uppercase">
               Eligibility Checklist
             </p>
-            <div className="mt-1 space-y-1 text-[11px] font-medium text-[#16140F]">
+            <div className="mt-1 space-y-1 text-[11px] font-medium text-[#0E1012]">
               {checklistItems.map((line, idx) => (
                 <motion.p
                   key={line}
@@ -372,7 +372,7 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
                   transition={{ duration: 0.25, delay: reduceMotion ? 0 : 0.26 + idx * 0.1 }}
                   className="flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#138808]" />
+                  <CheckCircle2 className="h-3 w-3 shrink-0 text-[#2F3CC8]" />
                   <span>{line}</span>
                 </motion.p>
               ))}
@@ -386,57 +386,57 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[405px] rounded-[24px] border border-[#E6DDF3] bg-white p-4.5 shadow-[0_28px_64px_-28px_rgba(40,16,88,0.18)] sm:p-5"
+        className="w-full max-w-[405px] rounded-[24px] border border-[#DCDCD4] bg-white p-4.5 shadow-[0_28px_64px_-28px_rgba(59,73,223,0.18)] sm:p-5"
       >
-        <div className="rounded-2xl border border-dashed border-[#D8CBEB] bg-gradient-to-br from-[#FAF8FD] via-white to-[#FDF6FA] p-4">
+        <div className="rounded-2xl border border-dashed border-[#DCDCD4] bg-gradient-to-br from-[#F4F4F0] via-white to-[#F4F4F0] p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
               <motion.span
                 initial={reduceMotion ? false : { scale: 0.8, rotate: -6 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ duration: 0.4, delay: 0.12 }}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#281058] text-white shadow-sm"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2F3CC8] text-white shadow-sm"
               >
                 <Award className="h-5 w-5" />
               </motion.span>
               <div>
-                <p className="text-[10px] font-bold tracking-[0.16em] text-[#281058] uppercase">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-[#2F3CC8] uppercase">
                   Scheme Recognition
                 </p>
-                <h4 className="mt-0.5 font-serif text-[18px] leading-snug text-[#16140F]">
+                <h4 className="mt-0.5 font-serif text-[18px] leading-snug text-[#0E1012]">
                   {featuredScheme.title}
                 </h4>
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-[#E9F8EE] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#138808]">
+            <span className="shrink-0 rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
               Eligible
             </span>
           </div>
 
-          <p className="mt-2.5 text-xs font-medium text-[#737373]">{featuredScheme.provider}</p>
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#16140F]/85">
+          <p className="mt-2.5 text-xs font-medium text-[#4E5258]">{featuredScheme.provider}</p>
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#0E1012]/85">
             {featuredScheme.eligibility}
           </p>
 
-          <div className="mt-3.5 flex items-center justify-between border-t border-[#EAEAEA] pt-3">
+          <div className="mt-3.5 flex items-center justify-between border-t border-[#DCDCD4] pt-3">
             {featuredScheme.url ? (
               <a
                 href={featuredScheme.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#281058] hover:text-[#E87048]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF]"
               >
                 <span>Official Portal</span>
                 <ExternalLink className="h-3 w-3" />
               </a>
             ) : (
-              <span className="text-xs font-medium text-[#737373]">Official Portal</span>
+              <span className="text-xs font-medium text-[#4E5258]">Official Portal</span>
             )}
             {onNavigateSection && (
               <button
                 type="button"
                 onClick={() => onNavigateSection('opportunities')}
-                className="text-xs font-bold text-[#E87048] hover:underline"
+                className="text-xs font-bold text-[#3B49DF] hover:underline"
               >
                 Explore schemes →
               </button>
@@ -455,11 +455,11 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="mb-1 max-w-[235px]"
           >
-            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#281058]">
-              <Landmark className="h-3.5 w-3.5 text-[#E87048]" />
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2F3CC8]">
+              <Landmark className="h-3.5 w-3.5 text-[#3B49DF]" />
               <span>Government Programs</span>
             </div>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">
               {grants.length} Verified Schemes Listed
             </p>
           </AnimatedFloatCard>
@@ -472,11 +472,11 @@ function StepLegalSchemesVisual({ grants, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="max-w-[225px]"
           >
-            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#138808]">
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2F3CC8]">
               <FileCheck2 className="h-3.5 w-3.5" />
               <span>Eligibility Indicator</span>
             </div>
-            <p className="mt-0.5 text-xs font-semibold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-semibold text-[#0E1012]">
               Matched by sector &amp; stage
             </p>
           </AnimatedFloatCard>
@@ -505,14 +505,14 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
             reduceMotion={reduceMotion}
             className="max-w-[240px]"
           >
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
-              <Award className="h-3.5 w-3.5 text-[#281058]" />
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
+              <Award className="h-3.5 w-3.5 text-[#2F3CC8]" />
               <span>Grant Card</span>
             </div>
-            <p className="mt-1 line-clamp-1 text-xs font-bold text-[#16140F]">
+            <p className="mt-1 line-clamp-1 text-xs font-bold text-[#0E1012]">
               {featuredGrant?.title || 'NIDHI-PRAYAS'}
             </p>
-            <p className="text-[11px] text-[#737373]">Non-Dilutive Grant</p>
+            <p className="text-[11px] text-[#4E5258]">Non-Dilutive Grant</p>
           </AnimatedFloatCard>
 
           <AnimatedFloatCard
@@ -523,14 +523,14 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
             reduceMotion={reduceMotion}
             className="mt-3 max-w-[245px]"
           >
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#138808] uppercase">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               <Briefcase className="h-3.5 w-3.5" />
               <span>Investor Card</span>
             </div>
-            <p className="mt-1 truncate text-xs font-bold text-[#16140F]">
+            <p className="mt-1 truncate text-xs font-bold text-[#0E1012]">
               {featuredInvestor.organization || featuredInvestor.name}
             </p>
-            <p className="text-[11px] font-semibold text-[#E87048] tabular-nums">
+            <p className="text-[11px] font-semibold text-[#3B49DF] tabular-nums">
               {featuredInvestor.investmentRange || 'Pre-Seed & Seed'}
             </p>
           </AnimatedFloatCard>
@@ -542,19 +542,19 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[395px] rounded-[24px] border border-[#EAEAEA] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(22,20,15,0.2)] sm:p-6"
+        className="w-full max-w-[395px] rounded-[24px] border border-[#DCDCD4] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(14,16,18,0.2)] sm:p-6"
       >
         <div className="flex items-center gap-5">
           {/* Animated SVG Arc Ring */}
           <div className="relative h-24 w-24 shrink-0">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#F3F2EE" strokeWidth="10" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#EAEAE4" strokeWidth="10" />
               <motion.circle
                 cx="50"
                 cy="50"
                 r="38"
                 fill="none"
-                stroke="#E87048"
+                stroke="#3B49DF"
                 strokeWidth="10"
                 strokeDasharray="112 240"
                 strokeLinecap="round"
@@ -567,7 +567,7 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
                 cy="50"
                 r="38"
                 fill="none"
-                stroke="#281058"
+                stroke="#2F3CC8"
                 strokeWidth="10"
                 strokeDasharray="72 240"
                 strokeLinecap="round"
@@ -580,7 +580,7 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
                 cy="50"
                 r="38"
                 fill="none"
-                stroke="#138808"
+                stroke="#2F3CC8"
                 strokeWidth="10"
                 strokeDasharray="34 240"
                 strokeLinecap="round"
@@ -590,51 +590,51 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-serif text-base leading-none text-[#16140F]">Funding</span>
-              <span className="mt-0.5 text-[9.5px] font-semibold text-[#E87048] uppercase">
+              <span className="font-serif text-base leading-none text-[#0E1012]">Funding</span>
+              <span className="mt-0.5 text-[9.5px] font-semibold text-[#3B49DF] uppercase">
                 Mix
               </span>
             </div>
           </div>
 
           <div className="min-w-0 flex-1 space-y-2">
-            <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#737373] uppercase">
+            <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#4E5258] uppercase">
               Capital Pathways
             </p>
             <div className="space-y-1.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#16140F]">
-                  <span className="h-2 w-2 rounded-full bg-[#E87048]" />
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0E1012]">
+                  <span className="h-2 w-2 rounded-full bg-[#3B49DF]" />
                   Investors
                 </span>
-                <span className="font-semibold text-[#737373] tabular-nums">
+                <span className="font-semibold text-[#4E5258] tabular-nums">
                   {investors.length} listed
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#16140F]">
-                  <span className="h-2 w-2 rounded-full bg-[#281058]" />
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0E1012]">
+                  <span className="h-2 w-2 rounded-full bg-[#2F3CC8]" />
                   Public Grants
                 </span>
-                <span className="font-semibold text-[#737373] tabular-nums">
+                <span className="font-semibold text-[#4E5258] tabular-nums">
                   {grants.length} schemes
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#16140F]">
-                  <span className="h-2 w-2 rounded-full bg-[#138808]" />
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0E1012]">
+                  <span className="h-2 w-2 rounded-full bg-[#2F3CC8]" />
                   Stage Match
                 </span>
-                <span className="font-semibold text-[#138808]">Pre-Seed / Seed</span>
+                <span className="font-semibold text-[#2F3CC8]">Pre-Seed / Seed</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#EAEAEA] pt-3">
-          <span className="text-[11.5px] text-[#737373]">
+        <div className="mt-4 flex items-center justify-between border-t border-[#DCDCD4] pt-3">
+          <span className="text-[11.5px] text-[#4E5258]">
             Cheque Range:{' '}
-            <strong className="text-[#16140F] tabular-nums">
+            <strong className="text-[#0E1012] tabular-nums">
               {featuredInvestor.investmentRange || '₹50L – ₹2Cr'}
             </strong>
           </span>
@@ -642,7 +642,7 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
             <button
               type="button"
               onClick={() => onNavigateSection('opportunities')}
-              className="text-xs font-bold text-[#E87048] hover:underline"
+              className="text-xs font-bold text-[#3B49DF] hover:underline"
             >
               Pitch &amp; Apply →
             </button>
@@ -660,11 +660,11 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
             reduceMotion={reduceMotion}
             className="mb-1 max-w-[230px]"
           >
-            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#138808]">
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2F3CC8]">
               <TrendingUp className="h-3.5 w-3.5" />
               <span>Match Indicator</span>
             </div>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">Aligned by sector &amp; stage</p>
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">Aligned by sector &amp; stage</p>
           </AnimatedFloatCard>
 
           <AnimatedFloatCard
@@ -675,10 +675,10 @@ function StepMoneyVisual({ investors, grants, onNavigateSection, compact = false
             reduceMotion={reduceMotion}
             className="max-w-[235px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
               Pitch Action
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">
               Apply directly via STUDYLF
             </p>
           </AnimatedFloatCard>
@@ -715,10 +715,10 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="max-w-[245px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Expertise Areas
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">
               Legal · Finance · Tech · Marketing
             </p>
           </AnimatedFloatCard>
@@ -731,11 +731,11 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="mt-2 max-w-[215px]"
           >
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#138808] uppercase">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               <CheckCircle2 className="h-3.5 w-3.5" />
               <span>Booking Status</span>
             </div>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">Session Confirmed</p>
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">Session Confirmed</p>
           </AnimatedFloatCard>
         </div>
       )}
@@ -745,34 +745,34 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[405px] rounded-[24px] border border-[#EAEAEA] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(22,20,15,0.2)] sm:p-6"
+        className="w-full max-w-[405px] rounded-[24px] border border-[#DCDCD4] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(14,16,18,0.2)] sm:p-6"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F8EE] px-2.5 py-1 text-[10.5px] font-semibold text-[#138808]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF0FC] px-2.5 py-1 text-[10.5px] font-semibold text-[#2F3CC8]">
             <motion.span
               animate={reduceMotion ? undefined : { opacity: [1, 0.35, 1] }}
               transition={{ duration: 1.6, repeat: Infinity }}
-              className="h-1.5 w-1.5 rounded-full bg-[#138808]"
+              className="h-1.5 w-1.5 rounded-full bg-[#2F3CC8]"
             />
             1:1 Expert Advisory Session
           </span>
-          <span className="text-[11px] font-semibold text-[#737373]">
+          <span className="text-[11px] font-semibold text-[#4E5258]">
             {expert.availability || 'Weekdays · 30 min'}
           </span>
         </div>
 
         {/* Expert Call Card + Live Pulsing Audio Waveform */}
-        <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#EAEAEA] bg-[#FAFAFA] p-4">
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-4">
           <div className="flex min-w-0 items-center gap-3.5">
-            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#281058] font-serif text-lg text-white">
+            <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-[#2F3CC8] font-serif text-lg text-white">
               {initials}
             </div>
             <div className="min-w-0">
-              <span className="rounded-md bg-[#F5F1FA] px-2 py-0.5 text-[10px] font-semibold text-[#281058]">
+              <span className="rounded-md bg-[#EEF0FC] px-2 py-0.5 text-[10px] font-semibold text-[#2F3CC8]">
                 {expert.category}
               </span>
-              <h4 className="mt-1 truncate text-[15px] font-bold text-[#16140F]">{expert.name}</h4>
-              <p className="truncate text-xs text-[#737373]">{expert.organization}</p>
+              <h4 className="mt-1 truncate text-[15px] font-bold text-[#0E1012]">{expert.name}</h4>
+              <p className="truncate text-xs text-[#4E5258]">{expert.organization}</p>
             </div>
           </div>
 
@@ -792,26 +792,26 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
                   repeatType: 'mirror',
                   ease: 'easeInOut',
                 }}
-                className="w-[3px] rounded-full bg-[#138808]"
+                className="w-[3px] rounded-full bg-[#2F3CC8]"
                 style={{ height: `${h}px` }}
               />
             ))}
           </div>
         </div>
 
-        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#737373]">
-          <strong className="text-[#16140F]">Focus:</strong> {expert.expertise}
+        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#4E5258]">
+          <strong className="text-[#0E1012]">Focus:</strong> {expert.expertise}
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#EAEAEA] pt-3">
+        <div className="mt-4 flex items-center justify-between border-t border-[#DCDCD4] pt-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAEAEA] bg-[#FAFAFA] text-[#16140F]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCD4] bg-[#F4F4F0] text-[#0E1012]">
               <Mic className="h-3.5 w-3.5" />
             </span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAEAEA] bg-[#FAFAFA] text-[#16140F]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCDCD4] bg-[#F4F4F0] text-[#0E1012]">
               <Video className="h-3.5 w-3.5" />
             </span>
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF5F0] text-[#E87048]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF0FC] text-[#3B49DF]">
               <PhoneCall className="h-3.5 w-3.5" />
             </span>
           </div>
@@ -820,7 +820,7 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
             <button
               type="button"
               onClick={() => onNavigateSection('opportunities')}
-              className="rounded-lg bg-[#16140F] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#E87048]"
+              className="rounded-lg bg-[#0E1012] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
             >
               Book Session →
             </button>
@@ -838,11 +838,11 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="mb-1 max-w-[230px]"
           >
-            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#281058]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#138808]" />
+            <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2F3CC8]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#2F3CC8]" />
               <span>Verified Operator Help</span>
             </div>
-            <p className="mt-0.5 text-xs font-semibold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-semibold text-[#0E1012]">
               {expert.experience || '10+ yrs operator & counsel'}
             </p>
           </AnimatedFloatCard>
@@ -855,10 +855,10 @@ function StepExpertsVisual({ specialists, onNavigateSection, compact = false, re
             reduceMotion={reduceMotion}
             className="max-w-[235px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
               Next Step
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">
               Action checklist shared post-call
             </p>
           </AnimatedFloatCard>
@@ -891,10 +891,10 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
             reduceMotion={reduceMotion}
             className="max-w-[235px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#138808] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Startup Story Ready
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">
               Profile · Schemes · Capital · Advice
             </p>
           </AnimatedFloatCard>
@@ -907,11 +907,11 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
             reduceMotion={reduceMotion}
             className="mt-2 max-w-[245px]"
           >
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
               <Compass className="h-3.5 w-3.5" />
               <span>Opportunity Progress</span>
             </div>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F] tabular-nums">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012] tabular-nums">
               {counts.grants} Schemes · {counts.investors} Investors
             </p>
           </AnimatedFloatCard>
@@ -923,23 +923,23 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
         initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[405px] rounded-[24px] border border-[#EAEAEA] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(22,20,15,0.2)] sm:p-6"
+        className="w-full max-w-[405px] rounded-[24px] border border-[#DCDCD4] bg-white p-5 shadow-[0_28px_64px_-28px_rgba(14,16,18,0.2)] sm:p-6"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FFF5F0] text-[#E87048]">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#EEF0FC] text-[#3B49DF]">
               <Rocket className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+              <p className="text-[10px] font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 Launch Momentum
               </p>
-              <h4 className="font-serif text-[19px] leading-tight text-[#16140F]">
+              <h4 className="font-serif text-[19px] leading-tight text-[#0E1012]">
                 Ready for the Next Step
               </h4>
             </div>
           </div>
-          <span className="rounded-full bg-[#E9F8EE] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#138808]">
+          <span className="rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
             Ready
           </span>
         </div>
@@ -951,20 +951,20 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: reduceMotion ? 0 : 0.14 + idx * 0.08 }}
-              className="flex items-center gap-2 rounded-xl border border-[#EAEAEA] bg-[#FAFAFA] px-3 py-2.5"
+              className="flex items-center gap-2 rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2.5"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#138808]" />
-              <span className="truncate text-xs font-semibold text-[#16140F]">{item.label}</span>
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#2F3CC8]" />
+              <span className="truncate text-xs font-semibold text-[#0E1012]">{item.label}</span>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#EAEAEA] pt-3.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#DCDCD4] pt-3.5">
           {onNavigateSection && (
             <button
               type="button"
               onClick={() => onNavigateSection('opportunities')}
-              className="text-xs font-semibold text-[#16140F] hover:text-[#E87048] hover:underline"
+              className="text-xs font-semibold text-[#0E1012] hover:text-[#3B49DF] hover:underline"
             >
               Browse opportunities
             </button>
@@ -992,10 +992,10 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
             reduceMotion={reduceMotion}
             className="mb-1 max-w-[235px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#281058] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
               Expert Support
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F] tabular-nums">
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012] tabular-nums">
               {counts.experts} Mentors &amp; Experts active
             </p>
           </AnimatedFloatCard>
@@ -1008,10 +1008,10 @@ function StepLaunchVisual({ counts, onOpenFounderJoin, onNavigateSection, compac
             reduceMotion={reduceMotion}
             className="max-w-[225px]"
           >
-            <p className="text-[10px] font-semibold tracking-wider text-[#E87048] uppercase">
+            <p className="text-[10px] font-semibold tracking-wider text-[#3B49DF] uppercase">
               Next Action
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#16140F]">Publish &amp; apply in one place</p>
+            <p className="mt-0.5 text-xs font-bold text-[#0E1012]">Publish &amp; apply in one place</p>
           </AnimatedFloatCard>
         </div>
       )}
@@ -1215,24 +1215,24 @@ export function FounderJourneySection({
       id="founder-journey"
       data-nav-section="founder-journey"
       aria-labelledby="founder-journey-heading"
-      className={`relative overflow-x-clip border-t border-b border-[#EAEAEA] bg-[#FFFFFF] ${
+      className={`relative overflow-x-clip border-t border-b border-[#DCDCD4] bg-[#FFFFFF] ${
         shouldReduceMotion ? 'py-16 md:py-24' : 'py-16 md:min-h-[360vh] md:py-0'
       }`}
     >
       {/* MOBILE (< 768px): Vertical Stack (Heading -> Step -> Visual -> Next Step) */}
       <div className="mx-auto max-w-2xl px-5 md:hidden">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#E87048] uppercase">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] text-[#3B49DF] uppercase">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>FOUNDER JOURNEY</span>
           </span>
           <h2
             id="founder-journey-heading-mobile"
-            className="mt-2.5 font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-[#16140F]"
+            className="mt-2.5 font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-[#0E1012]"
           >
             Don&apos;t build alone.
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.62] text-[#737373]">
+          <p className="mt-3 text-[15px] leading-[1.62] text-[#4E5258]">
             From your first idea to your next opportunity, find the resources, funding and people
             you need to move forward.
           </p>
@@ -1242,24 +1242,24 @@ export function FounderJourneySection({
           {JOURNEY_STEPS.map((step) => (
             <article key={step.id} className="space-y-4">
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E87048] bg-[#E87048] font-sans text-xs font-bold text-white tabular-nums">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#3B49DF] bg-[#3B49DF] font-sans text-xs font-bold text-white tabular-nums">
                   {step.number}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-sans text-xs font-bold tracking-[0.14em] text-[#E87048] uppercase">
+                  <p className="font-sans text-xs font-bold tracking-[0.14em] text-[#3B49DF] uppercase">
                     {step.label}
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl leading-snug text-[#16140F]">
+                  <h3 className="mt-1 font-serif text-2xl leading-snug text-[#0E1012]">
                     {step.headline}
                   </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-[#4E5258]">
                     {step.description}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
                     <button
                       type="button"
                       onClick={() => handleStepAction(step.primaryCta.action)}
-                      className="text-xs font-bold text-[#E87048] hover:underline"
+                      className="text-xs font-bold text-[#3B49DF] hover:underline"
                     >
                       {step.primaryCta.label}
                     </button>
@@ -1267,7 +1267,7 @@ export function FounderJourneySection({
                       <button
                         type="button"
                         onClick={() => handleStepAction(step.secondaryCta.action)}
-                        className="text-xs font-semibold text-[#16140F] hover:text-[#E87048] hover:underline"
+                        className="text-xs font-semibold text-[#0E1012] hover:text-[#3B49DF] hover:underline"
                       >
                         {step.secondaryCta.label}
                       </button>
@@ -1277,7 +1277,7 @@ export function FounderJourneySection({
               </div>
 
               <div
-                className="rounded-[26px] border border-[#EAEAEA] p-4 shadow-[0_20px_50px_-28px_rgba(22,20,15,0.12)]"
+                className="rounded-[26px] border border-[#DCDCD4] p-4 shadow-[0_20px_50px_-28px_rgba(14,16,18,0.12)]"
                 style={{ background: step.stageGradient }}
               >
                 {renderVisual(step.id, true)}
@@ -1298,19 +1298,19 @@ export function FounderJourneySection({
         <div className="grid w-full grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,40fr)_minmax(0,60fr)] lg:gap-12 xl:gap-16">
           {/* LEFT (~40%): Balanced Editorial Heading + Vertical Numbered Journey */}
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold tracking-[0.2em] text-[#E87048] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold tracking-[0.2em] text-[#3B49DF] uppercase">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>FOUNDER JOURNEY</span>
             </span>
 
             <h2
               id="founder-journey-heading"
-              className="mt-2.5 font-serif text-[34px] leading-[1.08] tracking-[-0.022em] text-[#16140F] lg:text-[40px] xl:text-[46px]"
+              className="mt-2.5 font-serif text-[34px] leading-[1.08] tracking-[-0.022em] text-[#0E1012] lg:text-[40px] xl:text-[46px]"
             >
               Don&apos;t build alone.
             </h2>
 
-            <p className="mt-3 max-w-[40ch] text-[14.5px] leading-[1.6] text-[#737373] lg:text-[15.5px]">
+            <p className="mt-3 max-w-[40ch] text-[14.5px] leading-[1.6] text-[#4E5258] lg:text-[15.5px]">
               From your first idea to your next opportunity, find the resources, funding and people
               you need to move forward.
             </p>
@@ -1319,10 +1319,10 @@ export function FounderJourneySection({
             <div className="relative mt-7 lg:mt-8">
               <div
                 aria-hidden="true"
-                className="absolute top-4 bottom-4 left-[15px] w-[2px] overflow-hidden rounded-full bg-[#EAEAEA]"
+                className="absolute top-4 bottom-4 left-[15px] w-[2px] overflow-hidden rounded-full bg-[#DCDCD4]"
               >
                 <motion.div
-                  className="w-full rounded-full bg-[#E87048]"
+                  className="w-full rounded-full bg-[#3B49DF]"
                   animate={{
                     height: `${((activeIndex + 0.5) / JOURNEY_STEPS.length) * 100}%`,
                   }}
@@ -1344,12 +1344,12 @@ export function FounderJourneySection({
                         onClick={() => scrollToStep(idx)}
                         aria-current={isActive ? 'step' : undefined}
                         aria-label={`Step ${step.number}: ${step.label}`}
-                        className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-sans text-xs font-bold tabular-nums transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E87048] ${
+                        className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-sans text-xs font-bold tabular-nums transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B49DF] ${
                           isActive
-                            ? 'border-[#E87048] bg-[#E87048] text-white shadow-[0_6px_18px_-4px_rgba(232,112,72,0.55)] ring-4 ring-[#E87048]/15'
+                            ? 'border-[#3B49DF] bg-[#3B49DF] text-white shadow-[0_6px_18px_-4px_rgba(59,73,223,0.40)] ring-4 ring-[#3B49DF]/15'
                             : isCompleted
-                              ? 'border-[#E87048]/45 bg-[#FFF5F0] text-[#E87048]'
-                              : 'border-[#E2E1DC] bg-white text-[#A3A29C] hover:border-[#C9C7C0] hover:text-[#737373]'
+                              ? 'border-[#3B49DF]/45 bg-[#EEF0FC] text-[#3B49DF]'
+                              : 'border-[#DCDCD4] bg-white text-[#4E5258] hover:border-[#DCDCD4] hover:text-[#4E5258]'
                         }`}
                       >
                         {step.number}
@@ -1365,10 +1365,10 @@ export function FounderJourneySection({
                           <span
                             className={`block font-sans text-[12.5px] font-bold tracking-[0.1em] uppercase transition-colors duration-200 lg:text-[13.5px] ${
                               isActive
-                                ? 'text-[#E87048]'
+                                ? 'text-[#3B49DF]'
                                 : isCompleted
-                                  ? 'text-[#16140F]/75 hover:text-[#16140F]'
-                                  : 'text-[#A3A29C] hover:text-[#737373]'
+                                  ? 'text-[#0E1012]/75 hover:text-[#0E1012]'
+                                  : 'text-[#4E5258] hover:text-[#4E5258]'
                             }`}
                           >
                             {step.label}
@@ -1379,32 +1379,32 @@ export function FounderJourneySection({
                           {isActive && (
                             <motion.div
                               initial={
-                                shouldReduceMotion ? false : { opacity: 0, height: 0, y: 4 }
+                                shouldReduceMotion ? false : { opacity: 0, height: 0 }
                               }
-                              animate={{ opacity: 1, height: 'auto', y: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
                               exit={
                                 shouldReduceMotion
                                   ? undefined
-                                  : { opacity: 0, height: 0, y: -2 }
+                                  : { opacity: 0, height: 0 }
                               }
                               transition={{
-                                duration: shouldReduceMotion ? 0 : 0.28,
+                                duration: shouldReduceMotion ? 0 : 0.34,
                                 ease: [0.22, 1, 0.36, 1],
                               }}
-                              className="overflow-hidden"
+                              className="overflow-hidden will-change-[height,opacity]"
                             >
                               <div className="pt-2 pb-1.5">
-                                <h3 className="font-serif text-[20px] leading-[1.22] text-[#16140F] lg:text-[23px]">
+                                <h3 className="font-serif text-[20px] leading-[1.22] text-[#0E1012] lg:text-[23px]">
                                   {step.headline}
                                 </h3>
-                                <p className="mt-1.5 max-w-[38ch] text-[13.5px] leading-[1.58] text-[#737373] lg:text-[14px]">
+                                <p className="mt-1.5 max-w-[38ch] text-[13.5px] leading-[1.58] text-[#4E5258] lg:text-[14px]">
                                   {step.description}
                                 </p>
                                 <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
                                   <button
                                     type="button"
                                     onClick={() => handleStepAction(step.primaryCta.action)}
-                                    className="text-xs font-bold text-[#E87048] transition-colors hover:text-[#D85C34] hover:underline lg:text-[13px]"
+                                    className="text-xs font-bold text-[#3B49DF] transition-colors hover:text-[#2F3CC8] hover:underline lg:text-[13px]"
                                   >
                                     {step.primaryCta.label}
                                   </button>
@@ -1412,7 +1412,7 @@ export function FounderJourneySection({
                                     <button
                                       type="button"
                                       onClick={() => handleStepAction(step.secondaryCta.action)}
-                                      className="text-xs font-semibold text-[#16140F] transition-colors hover:text-[#E87048] hover:underline lg:text-[13px]"
+                                      className="text-xs font-semibold text-[#0E1012] transition-colors hover:text-[#3B49DF] hover:underline lg:text-[13px]"
                                     >
                                       {step.secondaryCta.label}
                                     </button>
@@ -1433,7 +1433,7 @@ export function FounderJourneySection({
           {/* RIGHT (~60%): Large Airy Animated Pastel Canvas */}
           <div className="min-w-0">
             <div
-              className="relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-[32px] border border-[#EAEAEA] px-6 py-6 shadow-[0_32px_80px_-34px_rgba(22,20,15,0.14)] transition-[background] duration-500 md:h-[70vh] md:min-h-[540px] lg:h-[76vh] lg:min-h-[600px] lg:max-h-[720px] lg:px-10 lg:py-8"
+              className="relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-[32px] border border-[#DCDCD4] px-6 py-6 shadow-[0_32px_80px_-34px_rgba(14,16,18,0.14)] transition-[background] duration-500 md:h-[70vh] md:min-h-[540px] lg:h-[76vh] lg:min-h-[600px] lg:max-h-[720px] lg:px-10 lg:py-8"
               style={{ background: activeStep.stageGradient }}
             >
               {/* Subtle Ambient Animated Gradient Orbs */}
@@ -1471,40 +1471,40 @@ export function FounderJourneySection({
                       aria-label={`Jump to step ${st.number}: ${st.label}`}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
                         idx === activeIndex
-                          ? 'w-7 bg-[#E87048]'
+                          ? 'w-7 bg-[#3B49DF]'
                           : idx < activeIndex
-                            ? 'w-3 bg-[#E87048]/45'
-                            : 'w-2 bg-[#16140F]/15 hover:bg-[#16140F]/30'
+                            ? 'w-3 bg-[#3B49DF]/45'
+                            : 'w-2 bg-[#0E1012]/15 hover:bg-[#0E1012]/30'
                       }`}
                     />
                   ))}
                 </div>
-                <span className="rounded-full border border-[#EAEAEA]/90 bg-white/85 px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-[#737373] tabular-nums uppercase backdrop-blur-xs">
+                <span className="rounded-full border border-[#DCDCD4]/90 bg-white/85 px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-[#4E5258] tabular-nums uppercase backdrop-blur-xs">
                   {activeStep.number} / 05
                 </span>
               </div>
 
               {/* Centered Animated Product Demo Composition */}
               <div className="relative z-10 flex flex-1 items-center justify-center py-4">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={activeStep.id}
                     initial={
                       shouldReduceMotion
                         ? false
-                        : { opacity: 0, y: 14, scale: 0.96, filter: 'blur(4px)' }
+                        : { opacity: 0, y: 12, scale: 0.98 }
                     }
-                    animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={
                       shouldReduceMotion
                         ? undefined
-                        : { opacity: 0, y: -12, scale: 0.96, filter: 'blur(4px)' }
+                        : { opacity: 0, y: -10, scale: 0.98 }
                     }
                     transition={{
-                      duration: shouldReduceMotion ? 0 : 0.24,
+                      duration: shouldReduceMotion ? 0 : 0.36,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="w-full"
+                    className="w-full will-change-transform"
                   >
                     {renderVisual(activeStep.id, false)}
                   </motion.div>

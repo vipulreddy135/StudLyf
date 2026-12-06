@@ -419,20 +419,20 @@ export function InvestorPage({
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28 }}
-      className="bg-[var(--bg)] text-[var(--text)]"
+      className="bg-[var(--bg)] pb-24 text-[var(--text)]"
     >
       {/* 2. Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-22">
+      <section className="relative overflow-hidden border-b border-[#DCDCD4] bg-[#FFFFFF] py-16 sm:py-22">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E87048]/30 bg-[#FFF5F0] px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#E87048] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B49DF]/30 bg-[#EEF0FC] px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#3B49DF] uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               Investor-Only Discovery Portal
             </span>
-            <h1 className="mt-4 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[42px]">
+            <h1 className="mt-4 font-serif text-[34px] leading-[1.12] text-[#0E1012] sm:text-[42px]">
               Discover India&apos;s Next Generation of Startups.
             </h1>
-            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[#737373]">
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[#4E5258]">
               Explore promising startups, evaluate business performance, discover investment
               opportunities, and connect with ambitious entrepreneurs.
             </p>
@@ -441,7 +441,7 @@ export function InvestorPage({
               <button
                 type="button"
                 onClick={() => scrollToEl('investor-search')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E87048] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-[#D85C34]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-[#2F3CC8]"
               >
                 <span>Explore Startups</span>
                 <ArrowRight className="h-4 w-4" />
@@ -456,7 +456,7 @@ export function InvestorPage({
               <button
                 type="button"
                 onClick={() => scrollToEl('investor-dashboard')}
-                className="rounded-lg border border-[#EAEAEA] bg-white px-4.5 py-2.5 text-[14.5px] font-medium text-[#16140F] transition-colors hover:border-[#E87048] hover:text-[#281058]"
+                className="rounded-lg border border-[#DCDCD4] bg-white px-4.5 py-2.5 text-[14.5px] font-medium text-[#0E1012] transition-colors hover:border-[#3B49DF] hover:text-[#2F3CC8]"
               >
                 Investor Dashboard
               </button>
@@ -464,18 +464,18 @@ export function InvestorPage({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 shadow-[0_18px_48px_-22px_rgba(40,16,88,0.18)] sm:p-6">
-              <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3.5">
+            <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-[0_18px_48px_-22px_rgba(59,73,223,0.18)] sm:p-6">
+              <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3.5">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.1em] text-[#737373] uppercase">
+                  <p className="text-xs font-semibold tracking-[0.1em] text-[#4E5258] uppercase">
                     Ecosystem Deal Pulse
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#16140F]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#0E1012]">
                     {startups.length} Startups Across {locations.length - 1} States
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F1FA] px-2.5 py-1 text-[11px] font-semibold text-[#281058]">
-                  <TrendingUp className="h-3.5 w-3.5 text-[#E87048]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FC] px-2.5 py-1 text-[11px] font-semibold text-[#2F3CC8]">
+                  <TrendingUp className="h-3.5 w-3.5 text-[#3B49DF]" />
                   Investor Portal
                 </span>
               </div>
@@ -486,15 +486,15 @@ export function InvestorPage({
                   return (
                     <div key={item.category}>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#16140F]">{item.category}</span>
-                        <span className="tabular-nums text-[#737373]">{item.count} startups</span>
+                        <span className="font-medium text-[#0E1012]">{item.category}</span>
+                        <span className="tabular-nums text-[#4E5258]">{item.count} startups</span>
                       </div>
-                      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F5F5F0]">
+                      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F4F4F0]">
                         <motion.div
                           initial={shouldReduceMotion ? { width: `${pct}%` } : { width: 0 }}
                           animate={{ width: `${pct}%` }}
                           transition={{ duration: 0.6, delay: idx * 0.08 }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#281058] via-[#D83290] to-[#E87048]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#2F3CC8] via-[#3B49DF] to-[#3B49DF]"
                         />
                       </div>
                     </div>
@@ -507,7 +507,7 @@ export function InvestorPage({
       </section>
 
       {/* 3. Startup Ecosystem Overview */}
-      <section className="border-b border-[#EAEAEA] bg-white py-12">
+      <section className="border-b border-[#DCDCD4] bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -520,12 +520,12 @@ export function InvestorPage({
             ].map((stat) => {
               const Icon = stat.icon;
               return (
-                <div key={stat.label} className="rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4">
-                  <Icon className="h-4 w-4 text-[#E87048]" />
-                  <div className="mt-2 font-serif text-2xl text-[#16140F]">
+                <div key={stat.label} className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4">
+                  <Icon className="h-4 w-4 text-[#3B49DF]" />
+                  <div className="mt-2 font-serif text-2xl text-[#0E1012]">
                     <AnimatedCounter value={stat.value} />
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#737373]">{stat.label}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#4E5258]">{stat.label}</p>
                 </div>
               );
             })}
@@ -534,43 +534,43 @@ export function InvestorPage({
       </section>
 
       {/* 4. Startup Search and Filters */}
-      <section id="investor-search" className="border-b border-[#EAEAEA] bg-[#FFFFFF] pt-14 pb-8">
+      <section id="investor-search" className="border-b border-[#DCDCD4] bg-[#FFFFFF] pt-14 pb-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+                <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                   Startup Search & Screening
                 </span>
-                <h2 className="mt-2 font-serif text-[28px] leading-tight text-[#000000] sm:text-[34px]">
+                <h2 className="mt-2 font-serif text-[28px] leading-tight text-[#0E1012] sm:text-[34px]">
                   Screen Indian Ventures by Thesis
                 </h2>
               </div>
-              <p className="text-sm text-[#737373]">
-                <span className="font-semibold text-[#16140F]">{filteredStartups.length}</span> startups
+              <p className="text-sm text-[#4E5258]">
+                <span className="font-semibold text-[#0E1012]">{filteredStartups.length}</span> startups
                 match
               </p>
             </div>
           </SectionReveal>
 
-          <div className="mt-6 rounded-2xl border border-[#EAEAEA] bg-white p-4 shadow-2xs sm:p-5">
+          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-white p-4 shadow-2xs sm:p-5">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
               <div className="relative md:col-span-4">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4E5258]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search startups, founders, sectors..."
                   aria-label="Search startups"
-                  className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-3 pl-10 text-sm"
+                  className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] pr-3 pl-10 text-sm"
                 />
               </div>
               <select
                 value={industryFilter}
                 onChange={(e) => setIndustryFilter(e.target.value)}
                 aria-label="Filter by industry"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
               >
                 <option value="All">All Industries</option>
                 {STARTUP_CATEGORIES.map((c) => (
@@ -581,7 +581,7 @@ export function InvestorPage({
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 aria-label="Filter by location"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
               >
                 {locations.map((loc) => (
                   <option key={loc} value={loc}>{loc === 'All' ? 'All Locations' : loc}</option>
@@ -591,7 +591,7 @@ export function InvestorPage({
                 value={stageFilter}
                 onChange={(e) => setStageFilter(e.target.value)}
                 aria-label="Filter by funding stage"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
               >
                 <option value="All">All Stages</option>
                 {STAGE_OPTIONS.map((stg) => (
@@ -602,7 +602,7 @@ export function InvestorPage({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort startups"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm font-medium md:col-span-2"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm font-medium md:col-span-2"
               >
                 <option value="recent">Sort: Recently Added</option>
                 <option value="funding">Sort: Highest Funding</option>
@@ -611,12 +611,12 @@ export function InvestorPage({
               </select>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EAEAEA] pt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#DCDCD4] pt-3">
               <select
                 value={requirementFilter}
                 onChange={(e) => setRequirementFilter(e.target.value)}
                 aria-label="Filter by investment requirement"
-                className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+                className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
               >
                 <option value="All">Any Requirement</option>
                 <option value="Under ₹2Cr">Under ₹2Cr</option>
@@ -627,7 +627,7 @@ export function InvestorPage({
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by verification status"
-                className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+                className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
               >
                 <option value="All">All Verification Statuses</option>
                 <option value="Verified">Verified</option>
@@ -639,29 +639,29 @@ export function InvestorPage({
       </section>
 
       {/* 5. Featured Startups */}
-      <section className="border-b border-[#EAEAEA] bg-white py-12">
+      <section className="border-b border-[#DCDCD4] bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[26px] text-[#000000]">Featured Startups</h2>
+          <h2 className="font-serif text-[26px] text-[#0E1012]">Featured Startups</h2>
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
             {featuredStartups.map((st) => {
               const badge = getVerificationBadge(st);
               return (
                 <div
                   key={st.id}
-                  className="flex items-center justify-between rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4"
+                  className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <StartupLogo startup={st} size="sm" />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#16140F]">{st.name}</p>
-                      <p className="truncate text-xs text-[#737373]">
+                      <p className="truncate text-sm font-semibold text-[#0E1012]">{st.name}</p>
+                      <p className="truncate text-xs text-[#4E5258]">
                         {st.industry} · {badge.label}
                       </p>
                     </div>
                   </div>
                   <Link
                     to={`/startups/${st.id}`}
-                    className="shrink-0 text-xs font-semibold text-[#E87048] hover:underline"
+                    className="shrink-0 text-xs font-semibold text-[#3B49DF] hover:underline"
                   >
                     View Profile
                   </Link>
@@ -673,17 +673,17 @@ export function InvestorPage({
       </section>
 
       {/* 6. Explore All Startups */}
-      <section id="investor-discovery" className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16">
+      <section id="investor-discovery" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#000000]">Explore All Startups</h2>
+          <h2 className="font-serif text-[28px] text-[#0E1012]">Explore All Startups</h2>
 
           <div className="mt-6">
             {loadingStartups ? (
               <CardSkeleton count={6} />
             ) : filteredStartups.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#D8D8D2] bg-white p-10 text-center">
-                <p className="font-semibold text-[#16140F]">No startups match these filters</p>
-                <p className="mt-1 text-sm text-[#737373]">Try adjusting your search criteria.</p>
+              <div className="rounded-2xl border border-dashed border-[#DCDCD4] bg-white p-10 text-center">
+                <p className="font-semibold text-[#0E1012]">No startups match these filters</p>
+                <p className="mt-1 text-sm text-[#4E5258]">Try adjusting your search criteria.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -695,17 +695,17 @@ export function InvestorPage({
                     <motion.article
                       key={st.id}
                       whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                      className="flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-white p-5 shadow-2xs"
+                      className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-2xs"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             <StartupLogo startup={st} size="md" />
                             <div className="min-w-0">
-                              <h3 className="truncate text-[16px] font-semibold text-[#16140F]">
+                              <h3 className="truncate text-[16px] font-semibold text-[#0E1012]">
                                 {st.name}
                               </h3>
-                              <p className="text-xs font-medium text-[#E87048]">{st.industry}</p>
+                              <p className="text-xs font-medium text-[#3B49DF]">{st.industry}</p>
                             </div>
                           </div>
                           <button
@@ -714,8 +714,8 @@ export function InvestorPage({
                             aria-label={isSaved ? `Remove ${st.name} from shortlist` : `Shortlist ${st.name}`}
                             className={`rounded-lg border p-1.5 ${
                               isSaved
-                                ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                                : 'border-[#EAEAEA] text-[#737373]'
+                                ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                                : 'border-[#DCDCD4] text-[#4E5258]'
                             }`}
                           >
                             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -727,52 +727,52 @@ export function InvestorPage({
                             {badge.label}
                           </span>
                           {st.dpiitRecognized && (
-                            <span className="rounded-full bg-[#F5F1FA] px-2 py-0.5 text-[10.5px] font-semibold text-[#281058]">
+                            <span className="rounded-full bg-[#EEF0FC] px-2 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
                               DPIIT
                             </span>
                           )}
                         </div>
 
-                        <p className="mt-2.5 line-clamp-2 text-[13px] text-[#737373]">
+                        <p className="mt-2.5 line-clamp-2 text-[13px] text-[#4E5258]">
                           {st.shortDescription || st.description}
                         </p>
 
-                        <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#EAEAEA] pt-3 text-[11.5px]">
+                        <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#DCDCD4] pt-3 text-[11.5px]">
                           <div>
-                            <dt className="text-[#737373]">Location & Year</dt>
-                            <dd className="truncate font-medium text-[#16140F]">
+                            <dt className="text-[#4E5258]">Location & Year</dt>
+                            <dd className="truncate font-medium text-[#0E1012]">
                               {st.headquarters}, {st.stateName} ({st.foundingYear || 'N/A'})
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[#737373]">Entity & Model</dt>
-                            <dd className="truncate font-medium text-[#16140F]">
+                            <dt className="text-[#4E5258]">Entity & Model</dt>
+                            <dd className="truncate font-medium text-[#0E1012]">
                               {st.legalEntityType || 'Startup'} · {st.businessModel || 'B2B'}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[#737373]">Traction & Revenue</dt>
-                            <dd className="truncate font-medium text-[#16140F]">
+                            <dt className="text-[#4E5258]">Traction & Revenue</dt>
+                            <dd className="truncate font-medium text-[#0E1012]">
                               {st.traction || st.revenueRange || `Score ${st.popularityScore || 60}/100`}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[#737373]">Stage & Target</dt>
-                            <dd className="truncate font-medium text-[#281058]">
+                            <dt className="text-[#4E5258]">Stage & Target</dt>
+                            <dd className="truncate font-medium text-[#2F3CC8]">
                               {st.stage || 'Seed'} · {st.fundingRequirements || 'On Request'}
                             </dd>
                           </div>
                         </dl>
 
-                        <p className="mt-2 truncate text-[11.5px] text-[#737373]">
-                          Team: <span className="font-medium text-[#16140F]">{st.founders || 'Founding Team'}</span>
+                        <p className="mt-2 truncate text-[11.5px] text-[#4E5258]">
+                          Team: <span className="font-medium text-[#0E1012]">{st.founders || 'Founding Team'}</span>
                         </p>
                       </div>
 
-                      <div className="mt-4 flex items-center gap-2 border-t border-[#EAEAEA] pt-3.5">
+                      <div className="mt-4 flex items-center gap-2 border-t border-[#DCDCD4] pt-3.5">
                         <Link
                           to={`/startups/${st.id}`}
-                          className="flex-1 rounded-lg bg-[#281058] px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-[#3A197A]"
+                          className="flex-1 rounded-lg bg-[#2F3CC8] px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-[#2530A8]"
                         >
                           View Details
                         </Link>
@@ -782,8 +782,8 @@ export function InvestorPage({
                           aria-pressed={isCompared}
                           className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${
                             isCompared
-                              ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                              : 'border-[#EAEAEA] text-[#16140F]'
+                              ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                              : 'border-[#DCDCD4] text-[#0E1012]'
                           }`}
                         >
                           <GitCompare className="h-3.5 w-3.5" />
@@ -795,7 +795,7 @@ export function InvestorPage({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Visit ${st.name} website`}
-                            className="rounded-lg border border-[#EAEAEA] p-2 text-[#737373] hover:text-[#16140F]"
+                            className="rounded-lg border border-[#DCDCD4] p-2 text-[#4E5258] hover:text-[#0E1012]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
@@ -811,12 +811,12 @@ export function InvestorPage({
       </section>
 
       {/* 7. Investment Opportunities */}
-      <section id="investor-opportunities" className="border-b border-[#EAEAEA] bg-white py-16">
+      <section id="investor-opportunities" className="border-b border-[#DCDCD4] bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+          <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
             Confirmed Capital Raises
           </span>
-          <h2 className="mt-2 font-serif text-[28px] text-[#000000] sm:text-[34px]">
+          <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
             Investment Opportunities
           </h2>
 
@@ -824,45 +824,45 @@ export function InvestorPage({
             {confirmedOpportunities.map((st) => (
               <div
                 key={st.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-[#FAFAF8] p-5"
+                className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-5"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <StartupLogo startup={st} size="sm" />
                       <div>
-                        <h3 className="text-sm font-semibold text-[#16140F]">{st.name}</h3>
-                        <p className="text-xs text-[#737373]">{st.industry}</p>
+                        <h3 className="text-sm font-semibold text-[#0E1012]">{st.name}</h3>
+                        <p className="text-xs text-[#4E5258]">{st.industry}</p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-[#F5F1FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#281058]">
+                    <span className="rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3CC8]">
                       {st.stage || 'Seed'}
                     </span>
                   </div>
 
-                  <dl className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAEAEA] bg-white p-3 text-xs">
+                  <dl className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#DCDCD4] bg-white p-3 text-xs">
                     <div>
-                      <dt className="text-[#737373]">Funding Target</dt>
-                      <dd className="font-semibold text-[#16140F]">
+                      <dt className="text-[#4E5258]">Funding Target</dt>
+                      <dd className="font-semibold text-[#0E1012]">
                         {st.fundingRequirements || 'On Founder Request'}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#737373]">Raised / Prior</dt>
-                      <dd className="font-semibold text-[#16140F]">
+                      <dt className="text-[#4E5258]">Raised / Prior</dt>
+                      <dd className="font-semibold text-[#0E1012]">
                         {st.previousFunding || 'Bootstrapped'}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#737373]">Equity / Valuation</dt>
-                      <dd className="font-semibold text-[#16140F]">In Deal Room</dd>
+                      <dt className="text-[#4E5258]">Equity / Valuation</dt>
+                      <dd className="font-semibold text-[#0E1012]">In Deal Room</dd>
                     </div>
                     <div>
-                      <dt className="text-[#737373]">Use of Funds</dt>
-                      <dd className="truncate font-semibold text-[#16140F]">Product & GTM</dd>
+                      <dt className="text-[#4E5258]">Use of Funds</dt>
+                      <dd className="truncate font-semibold text-[#0E1012]">Product & GTM</dd>
                     </div>
                   </dl>
-                  <p className="mt-3 line-clamp-2 text-xs text-[#737373]">
+                  <p className="mt-3 line-clamp-2 text-xs text-[#4E5258]">
                     {st.traction || st.shortDescription}
                   </p>
                 </div>
@@ -873,13 +873,13 @@ export function InvestorPage({
                     onClick={() =>
                       userSession?.role === 'investor' ? onOpenWorkspace?.() : onOpenAuth?.('investor')
                     }
-                    className="flex-1 rounded-lg bg-[#E87048] px-3 py-2 text-xs font-semibold text-white hover:bg-[#D85C34]"
+                    className="flex-1 rounded-lg bg-[#3B49DF] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2F3CC8]"
                   >
                     Connect & Request Terms
                   </button>
                   <Link
                     to={`/startups/${st.id}`}
-                    className="rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-xs font-semibold text-[#16140F]"
+                    className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-xs font-semibold text-[#0E1012]"
                   >
                     Profile
                   </Link>
@@ -891,9 +891,9 @@ export function InvestorPage({
       </section>
 
       {/* 8. Industry Explorer */}
-      <section className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-14">
+      <section className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#000000]">Industry Explorer</h2>
+          <h2 className="font-serif text-[28px] text-[#0E1012]">Industry Explorer</h2>
           <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
             {sectorBreakdown.map((item) => (
               <button
@@ -903,13 +903,13 @@ export function InvestorPage({
                   setIndustryFilter(item.category);
                   scrollToEl('investor-search');
                 }}
-                className="flex items-center justify-between rounded-xl border border-[#EAEAEA] bg-white p-4 text-left hover:border-[#E87048]"
+                className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-white p-4 text-left hover:border-[#3B49DF]"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#16140F]">{item.category}</p>
-                  <p className="mt-0.5 text-xs text-[#737373]">{item.count} startups</p>
+                  <p className="text-sm font-semibold text-[#0E1012]">{item.category}</p>
+                  <p className="mt-0.5 text-xs text-[#4E5258]">{item.count} startups</p>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#E87048]" />
+                <ArrowRight className="h-4 w-4 text-[#3B49DF]" />
               </button>
             ))}
           </div>
@@ -917,23 +917,23 @@ export function InvestorPage({
       </section>
 
       {/* 9. AI Investment Analysis */}
-      <section id="investor-ai" className="border-b border-[#EAEAEA] bg-white py-16">
+      <section id="investor-ai" className="border-b border-[#DCDCD4] bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 <Bot className="h-4 w-4" /> AI Investment Analysis
               </span>
-              <h2 className="mt-2 font-serif text-[28px] text-[#000000] sm:text-[34px]">
+              <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
                 Due Diligence & Risk Research Assistant
               </h2>
             </div>
-            <span className="rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1 text-[11px] font-medium text-[#737373]">
+            <span className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1 text-[11px] font-medium text-[#4E5258]">
               Informational AI analysis — not verified investment advice
             </span>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#EAEAEA] bg-[#FAFAF8] p-5 sm:p-6">
+          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-3">
               <select
                 value={aiStartupId}
@@ -942,7 +942,7 @@ export function InvestorPage({
                   setAiLiveOutput(null);
                 }}
                 aria-label="Select startup for AI analysis"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-white px-3 text-sm font-medium"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-sm font-medium"
               >
                 {startups.slice(0, 20).map((s) => (
                   <option key={s.id} value={s.id}>{s.name} ({s.industry})</option>
@@ -956,7 +956,7 @@ export function InvestorPage({
                   setAiLiveOutput(null);
                 }}
                 aria-label="Select AI analysis mode"
-                className="h-10 rounded-lg border border-[#EAEAEA] bg-white px-3 text-sm"
+                className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-sm"
               >
                 {AI_ANALYSIS_MODES.map((m) => (
                   <option key={m} value={m}>{m}</option>
@@ -967,14 +967,14 @@ export function InvestorPage({
                 type="button"
                 onClick={handleRunLiveAi}
                 disabled={aiLoading}
-                className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3A197A] disabled:opacity-60"
+                className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2530A8] disabled:opacity-60"
               >
                 {aiLoading ? 'Analyzing...' : 'Run AI Diligence'}
               </button>
             </div>
 
             {aiLiveNote && (
-              <p className="mt-3 text-xs font-medium text-[#E87048]">{aiLiveNote}</p>
+              <p className="mt-3 text-xs font-medium text-[#3B49DF]">{aiLiveNote}</p>
             )}
 
             {aiAnalysis && (
@@ -987,12 +987,12 @@ export function InvestorPage({
                   ['Financial Observations', aiAnalysis.financialObservations],
                   ['Missing Information', aiAnalysis.missingInformation],
                 ].map(([heading, items]) => (
-                  <div key={heading} className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                    <h3 className="text-xs font-semibold text-[#281058] uppercase">{heading}</h3>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#737373]">
+                  <div key={heading} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
+                    <h3 className="text-xs font-semibold text-[#2F3CC8] uppercase">{heading}</h3>
+                    <ul className="mt-2 space-y-1.5 text-xs text-[#4E5258]">
                       {(items || []).map((line, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E87048]" />
+                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B49DF]" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -1000,11 +1000,11 @@ export function InvestorPage({
                   </div>
                 ))}
 
-                <div className="rounded-xl border border-[#EAEAEA] bg-white p-4 md:col-span-2 lg:col-span-3">
-                  <h3 className="text-xs font-semibold text-[#E87048] uppercase">
+                <div className="rounded-xl border border-[#DCDCD4] bg-white p-4 md:col-span-2 lg:col-span-3">
+                  <h3 className="text-xs font-semibold text-[#3B49DF] uppercase">
                     Suggested Founder Due Diligence Questions
                   </h3>
-                  <ol className="mt-2 list-inside list-decimal space-y-1 text-xs text-[#16140F]">
+                  <ol className="mt-2 list-inside list-decimal space-y-1 text-xs text-[#0E1012]">
                     {(aiAnalysis.suggestedQuestions || []).map((q, i) => (
                       <li key={i}>{q}</li>
                     ))}
@@ -1017,14 +1017,14 @@ export function InvestorPage({
       </section>
 
       {/* 10. Startup Comparison & Exclusive Investor Dashboard */}
-      <section id="investor-dashboard" className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16">
+      <section id="investor-dashboard" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+              <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 Comparison & Investor Dashboard
               </span>
-              <h2 className="mt-2 font-serif text-[28px] text-[#000000] sm:text-[34px]">
+              <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
                 Compare Up to 4 Startups & Manage Pipeline
               </h2>
             </div>
@@ -1048,17 +1048,17 @@ export function InvestorPage({
           </div>
 
           {/* Startup Comparison (up to 4) */}
-          <div className="mt-6 rounded-2xl border border-[#EAEAEA] bg-white p-5">
+          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-white p-5">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-semibold">
-                <GitCompare className="h-4 w-4 text-[#E87048]" />
+                <GitCompare className="h-4 w-4 text-[#3B49DF]" />
                 Startup Comparison Matrix ({comparedStartups.length}/4)
               </h3>
               {comparedStartups.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setCompareIds([])}
-                  className="text-xs font-medium text-[#737373] hover:text-[#16140F]"
+                  className="text-xs font-medium text-[#4E5258] hover:text-[#0E1012]"
                 >
                   Clear all
                 </button>
@@ -1066,7 +1066,7 @@ export function InvestorPage({
             </div>
 
             {comparedStartups.length === 0 ? (
-              <p className="mt-3 text-sm text-[#737373]">
+              <p className="mt-3 text-sm text-[#4E5258]">
                 Select &ldquo;Compare&rdquo; on up to 4 startup cards above to compare industry,
                 stage, revenue, growth, customers, team size, business model, funding, valuation,
                 and equity offered.
@@ -1075,10 +1075,10 @@ export function InvestorPage({
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#EAEAEA] text-[#737373]">
+                    <tr className="border-b border-[#DCDCD4] text-[#4E5258]">
                       <th className="py-2 pr-4 font-semibold">Dimension</th>
                       {comparedStartups.map((st) => (
-                        <th key={st.id} className="px-3 py-2 font-semibold text-[#16140F]">
+                        <th key={st.id} className="px-3 py-2 font-semibold text-[#0E1012]">
                           <div className="flex items-center justify-between gap-2">
                             <span>{st.name}</span>
                             <button
@@ -1093,7 +1093,7 @@ export function InvestorPage({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EAEAEA]">
+                  <tbody className="divide-y divide-[#DCDCD4]">
                     {[
                       ['Industry', (s) => s.industry],
                       ['Funding Stage', (s) => s.stage || 'Seed'],
@@ -1106,9 +1106,9 @@ export function InvestorPage({
                       ['Valuation / Equity', () => 'In Deal Room'],
                     ].map(([label, getter]) => (
                       <tr key={label}>
-                        <td className="py-2.5 pr-4 font-medium text-[#737373]">{label}</td>
+                        <td className="py-2.5 pr-4 font-medium text-[#4E5258]">{label}</td>
                         {comparedStartups.map((st) => (
-                          <td key={st.id} className="px-3 py-2.5 text-[#16140F]">{getter(st)}</td>
+                          <td key={st.id} className="px-3 py-2.5 text-[#0E1012]">{getter(st)}</td>
                         ))}
                       </tr>
                     ))}
@@ -1126,18 +1126,18 @@ export function InvestorPage({
               ['Active Opportunities', confirmedOpportunities.length],
               ['Meeting Requests', workspaceData?.meetings?.length || 0],
             ].map(([label, val]) => (
-              <div key={label} className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                <p className="font-serif text-2xl text-[#16140F]">{val}</p>
-                <p className="text-xs text-[#737373]">{label}</p>
+              <div key={label} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
+                <p className="font-serif text-2xl text-[#0E1012]">{val}</p>
+                <p className="text-xs text-[#4E5258]">{label}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 lg:col-span-6">
+            <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5 lg:col-span-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold">Shortlist, Activities & Notifications</h3>
-                <Bell className="h-4 w-4 text-[#E87048]" />
+                <Bell className="h-4 w-4 text-[#3B49DF]" />
               </div>
               <div className="mt-3 space-y-2">
                 {startups
@@ -1146,17 +1146,17 @@ export function InvestorPage({
                   .map((st) => (
                     <div
                       key={st.id}
-                      className="flex items-center justify-between rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
                     >
                       <span className="font-semibold">{st.name} · {st.stage}</span>
                       <div className="flex items-center gap-3">
-                        <Link to={`/startups/${st.id}`} className="font-semibold text-[#281058]">
+                        <Link to={`/startups/${st.id}`} className="font-semibold text-[#2F3CC8]">
                           Inspect
                         </Link>
                         <button
                           type="button"
                           onClick={() => onToggleSave(st.id)}
-                          className="text-[#737373] hover:text-[#C82838]"
+                          className="text-[#4E5258] hover:text-[#0E1012]"
                         >
                           Remove
                         </button>
@@ -1165,10 +1165,10 @@ export function InvestorPage({
                   ))}
               </div>
               {workspaceData?.recentActivity?.length > 0 && (
-                <ul className="mt-4 space-y-1.5 border-t border-[#EAEAEA] pt-3 text-xs text-[#737373]">
+                <ul className="mt-4 space-y-1.5 border-t border-[#DCDCD4] pt-3 text-xs text-[#4E5258]">
                   {workspaceData.recentActivity.slice(0, 3).map((act) => (
                     <li key={act.id} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#E87048]" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#3B49DF]" />
                       <span>{act.summary || act.action_type}</span>
                     </li>
                   ))}
@@ -1178,11 +1178,11 @@ export function InvestorPage({
 
             <form
               onSubmit={handleSaveInvestorProfile}
-              className="rounded-2xl border border-[#EAEAEA] bg-white p-5 lg:col-span-6"
+              className="rounded-2xl border border-[#DCDCD4] bg-white p-5 lg:col-span-6"
             >
               <h3 className="text-base font-semibold">Manage Investor Profile</h3>
               {userSession?.role !== 'investor' ? (
-                <p className="mt-2 text-xs text-[#737373]">
+                <p className="mt-2 text-xs text-[#4E5258]">
                   Sign in as an Investor or submit the Investor Registration form below to manage
                   your live profile, meeting requests, and connections.
                 </p>
@@ -1193,12 +1193,12 @@ export function InvestorPage({
                     value={profileDraft.organization}
                     onChange={(e) => setProfileDraft((p) => ({ ...p, organization: e.target.value }))}
                     placeholder="Organization / Fund"
-                    className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
                   />
                   <select
                     value={profileDraft.investorType}
                     onChange={(e) => setProfileDraft((p) => ({ ...p, investorType: e.target.value }))}
-                    className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
                   >
                     {PORTAL_INVESTOR_CATEGORIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -1207,7 +1207,7 @@ export function InvestorPage({
                   <select
                     value={profileDraft.investmentRange}
                     onChange={(e) => setProfileDraft((p) => ({ ...p, investmentRange: e.target.value }))}
-                    className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
                   >
                     {INVESTMENT_RANGES.map((r) => (
                       <option key={r} value={r}>{r}</option>
@@ -1218,17 +1218,17 @@ export function InvestorPage({
                     value={profileDraft.location}
                     onChange={(e) => setProfileDraft((p) => ({ ...p, location: e.target.value }))}
                     placeholder="Preferred Location"
-                    className="h-9 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
                   />
                   <div className="flex items-center justify-between sm:col-span-2">
                     <button
                       type="submit"
                       disabled={profileSaving}
-                      className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white"
+                      className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white"
                     >
                       {profileSaving ? 'Saving...' : 'Save Investor Profile'}
                     </button>
-                    {profileMessage && <span className="text-xs text-[#138808]">{profileMessage}</span>}
+                    {profileMessage && <span className="text-xs text-[#2F3CC8]">{profileMessage}</span>}
                   </div>
                 </div>
               )}
@@ -1238,15 +1238,15 @@ export function InvestorPage({
       </section>
 
       {/* 11. Investor Benefits */}
-      <section className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16">
+      <section className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#000000]">Investor Benefits</h2>
+          <h2 className="font-serif text-[28px] text-[#0E1012]">Investor Benefits</h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {INVESTOR_BENEFITS.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-[#EAEAEA] bg-white p-5">
-                <div className="h-1.5 w-8 rounded-full bg-[#E87048]" />
-                <h3 className="mt-3 text-[15px] font-semibold text-[#16140F]">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#737373]">{item.description}</p>
+              <div key={item.title} className="rounded-2xl border border-[#DCDCD4] bg-white p-5">
+                <div className="h-1.5 w-8 rounded-full bg-[#3B49DF]" />
+                <h3 className="mt-3 text-[15px] font-semibold text-[#0E1012]">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5258]">{item.description}</p>
               </div>
             ))}
           </div>
@@ -1254,13 +1254,13 @@ export function InvestorPage({
       </section>
 
       {/* 12. Investor Registration */}
-      <section id="investor-registration" className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16">
+      <section id="investor-registration" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#EAEAEA] bg-white p-6 shadow-sm sm:p-8">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+          <div className="rounded-2xl border border-[#DCDCD4] bg-white p-6 shadow-sm sm:p-8">
+            <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
               Investor Registration
             </span>
-            <h2 className="mt-2 font-serif text-[28px] text-[#000000]">
+            <h2 className="mt-2 font-serif text-[28px] text-[#0E1012]">
               Create Investor Profile
             </h2>
             <form onSubmit={handleRegisterSubmit} className="mt-6 space-y-4">
@@ -1271,7 +1271,7 @@ export function InvestorPage({
                   value={regForm.fullName}
                   onChange={(e) => setRegForm((p) => ({ ...p, fullName: e.target.value }))}
                   placeholder="Full Name *"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <input
                   type="email"
@@ -1279,14 +1279,14 @@ export function InvestorPage({
                   value={regForm.email}
                   onChange={(e) => setRegForm((p) => ({ ...p, email: e.target.value }))}
                   placeholder="Work Email *"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <input
                   type="tel"
                   value={regForm.phone}
                   onChange={(e) => setRegForm((p) => ({ ...p, phone: e.target.value }))}
                   placeholder="Phone Number"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <input
                   type="password"
@@ -1295,7 +1295,7 @@ export function InvestorPage({
                   value={regForm.password}
                   onChange={(e) => setRegForm((p) => ({ ...p, password: e.target.value }))}
                   placeholder="Password (min 6 chars) *"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <input
                   type="text"
@@ -1303,13 +1303,13 @@ export function InvestorPage({
                   value={regForm.organization}
                   onChange={(e) => setRegForm((p) => ({ ...p, organization: e.target.value }))}
                   placeholder="Organization / Fund *"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <select
                   value={regForm.investorType}
                   onChange={(e) => setRegForm((p) => ({ ...p, investorType: e.target.value }))}
                   aria-label="Investor category"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 >
                   {PORTAL_INVESTOR_CATEGORIES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -1320,13 +1320,13 @@ export function InvestorPage({
                   value={regForm.investmentExperience}
                   onChange={(e) => setRegForm((p) => ({ ...p, investmentExperience: e.target.value }))}
                   placeholder="Investment Experience (e.g. 10 deals)"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <select
                   value={regForm.investmentRange}
                   onChange={(e) => setRegForm((p) => ({ ...p, investmentRange: e.target.value }))}
                   aria-label="Investment range"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 >
                   {INVESTMENT_RANGES.map((r) => (
                     <option key={r} value={r}>{r}</option>
@@ -1337,14 +1337,14 @@ export function InvestorPage({
                   value={regForm.linkedin}
                   onChange={(e) => setRegForm((p) => ({ ...p, linkedin: e.target.value }))}
                   placeholder="LinkedIn Profile URL"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
                 <input
                   type="url"
                   value={regForm.website}
                   onChange={(e) => setRegForm((p) => ({ ...p, website: e.target.value }))}
                   placeholder="Website URL"
-                  className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                 />
               </div>
 
@@ -1358,8 +1358,8 @@ export function InvestorPage({
                       onClick={() => toggleArrayValue('preferredIndustries', c)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.preferredIndustries.includes(c)
-                          ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                          : 'border-[#EAEAEA] bg-[#FAFAF8] text-[#737373]'
+                          ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
                       }`}
                     >
                       {c}
@@ -1378,8 +1378,8 @@ export function InvestorPage({
                       onClick={() => toggleArrayValue('investmentStages', s)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.investmentStages.includes(s)
-                          ? 'border-[#281058] bg-[#F5F1FA] text-[#281058]'
-                          : 'border-[#EAEAEA] bg-[#FAFAF8] text-[#737373]'
+                          ? 'border-[#2F3CC8] bg-[#EEF0FC] text-[#2F3CC8]'
+                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
                       }`}
                     >
                       {s}
@@ -1398,8 +1398,8 @@ export function InvestorPage({
                       onClick={() => toggleArrayValue('preferredLocations', st.name)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.preferredLocations.includes(st.name)
-                          ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                          : 'border-[#EAEAEA] bg-[#FAFAF8] text-[#737373]'
+                          ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
                       }`}
                     >
                       {st.name}
@@ -1413,16 +1413,16 @@ export function InvestorPage({
                 value={regForm.bio}
                 onChange={(e) => setRegForm((p) => ({ ...p, bio: e.target.value }))}
                 placeholder="Professional Biography & Investment Thesis"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-sm"
+                className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-sm"
               />
 
               {regError && (
-                <div className="rounded-lg border border-[#E84050]/30 bg-[#FFF2F3] px-3 py-2 text-xs font-medium text-[#C82838]">
+                <div className="rounded-lg border border-[#4E5258]/30 bg-[#EAEAE4] px-3 py-2 text-xs font-medium text-[#0E1012]">
                   {regError}
                 </div>
               )}
               {regSuccess && (
-                <div className="rounded-lg border border-[#138808]/30 bg-[#F2FBF2] px-3 py-2 text-xs font-medium text-[#138808]">
+                <div className="rounded-lg border border-[#2F3CC8]/30 bg-[#EEF0FC] px-3 py-2 text-xs font-medium text-[#2F3CC8]">
                   {regSuccess}
                 </div>
               )}
@@ -1430,7 +1430,7 @@ export function InvestorPage({
               <button
                 type="submit"
                 disabled={regSubmitting}
-                className="w-full rounded-lg bg-[#E87048] px-5 py-3 text-sm font-semibold text-white hover:bg-[#D85C34] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#3B49DF] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2F3CC8] disabled:opacity-60"
               >
                 {regSubmitting ? 'Creating Investor Profile...' : 'Register Investor Profile'}
               </button>
@@ -1442,10 +1442,10 @@ export function InvestorPage({
       {/* 13. Investment Risk Disclaimer */}
       <section className="bg-[#FFFFFF] py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-start gap-3 rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4 text-xs leading-relaxed text-[#737373]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E87048]" />
+          <div className="flex items-start gap-3 rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4 text-xs leading-relaxed text-[#4E5258]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#3B49DF]" />
             <p>
-              <strong className="text-[#16140F]">Investment Risk Disclaimer:</strong> Early-stage
+              <strong className="text-[#0E1012]">Investment Risk Disclaimer:</strong> Early-stage
               startup investing carries high capital risk and illiquidity. STUDYLF provides startup
               discovery tools and informational AI analysis only and does not offer SEBI-registered
               investment, legal, or tax advice. Perform independent legal and financial due diligence

@@ -129,11 +129,11 @@ function resolveStartupMapPoint(startup) {
   const hubMeta = STATE_HUB_METADATA[stateId];
   const hubPt = HUB_COORDS[stateId];
   if (hubMeta && hubPt) {
-    return { x: hubPt.x, y: hubPt.y, accent: hubMeta.accent || '#E87048' };
+    return { x: hubPt.x, y: hubPt.y, accent: hubMeta.accent || '#3B49DF' };
   }
   const stateLoc = STATE_BY_ID[stateId];
   if (stateLoc?.bbox) {
-    return { x: stateLoc.bbox.cx, y: stateLoc.bbox.cy, accent: '#E87048' };
+    return { x: stateLoc.bbox.cx, y: stateLoc.bbox.cy, accent: '#3B49DF' };
   }
   return null;
 }
@@ -163,7 +163,7 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
       {/* Extruded 3D depth silhouette (zero expensive SVG blur filter) */}
       <g transform="translate(3.5, 5.5)" opacity="0.48" pointerEvents="none" aria-hidden="true">
         {STATIC_STATE_LOCATIONS.map((loc) => (
-          <path key={`depth-${loc.id}`} d={loc.path} fill="#E4E1D7" />
+          <path key={`depth-${loc.id}`} d={loc.path} fill="#DCDCD4" />
         ))}
       </g>
 
@@ -174,10 +174,10 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
           cy={CHAKRA_CENTER.y}
           r={CHAKRA_CENTER.r}
           fill="none"
-          stroke="#16140F"
+          stroke="#0E1012"
           strokeWidth="1.2"
         />
-        <circle cx={CHAKRA_CENTER.x} cy={CHAKRA_CENTER.y} r="5.5" fill="#16140F" />
+        <circle cx={CHAKRA_CENTER.x} cy={CHAKRA_CENTER.y} r="5.5" fill="#0E1012" />
         {CHAKRA_SPOKES.map((s, i) => (
           <line
             key={`spoke-${i}`}
@@ -185,7 +185,7 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
             y1={s.y1}
             x2={s.x2}
             y2={s.y2}
-            stroke="#16140F"
+            stroke="#0E1012"
             strokeWidth="0.9"
           />
         ))}
@@ -215,9 +215,9 @@ const StaticIndiaBaseLayer = memo(function StaticIndiaBaseLayer({
                   onStateClick(loc.id);
                 }
               }}
-              fill={hasData ? '#FFFFFF' : 'url(#india-surfaceGrad)'}
-              stroke={hasData ? '#A59BB8' : '#C8C0D8'}
-              strokeWidth={hasData ? 1.1 : 0.9}
+              fill={hasData ? '#FFFFFF' : '#EAEAE4'}
+              stroke={hasData ? 'rgba(14, 16, 18, 0.34)' : 'rgba(14, 16, 18, 0.18)'}
+              strokeWidth={hasData ? 1.1 : 0.85}
               strokeLinejoin="round"
               className="cursor-pointer focus:outline-none"
             />
@@ -252,7 +252,7 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
           fromId,
           toId,
           d: buildCorridorPath(a, b, idx),
-          accent: idx % 2 === 0 ? '#281058' : '#D83290',
+          accent: idx % 2 === 0 ? '#3B49DF' : '#141518',
           delay: (idx * 0.4) % 3,
           duration: 3.6 + (idx % 3) * 0.7,
         };
@@ -269,7 +269,7 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
             <path
               key={`base-arc-${arc.id}`}
               d={arc.d}
-              stroke="#281058"
+              stroke="#2F3CC8"
               strokeOpacity="0.16"
               strokeWidth="1.05"
               strokeDasharray="3 3"
@@ -278,7 +278,7 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
             <motion.path
               key={`base-arc-${arc.id}`}
               d={arc.d}
-              stroke="#281058"
+              stroke="#2F3CC8"
               strokeWidth="1.05"
               strokeDasharray="3 3"
               initial={{ pathLength: 0, opacity: 0 }}
@@ -347,8 +347,8 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
                     cx={pt.x}
                     cy={pt.y}
                     r="10"
-                    fill={meta.accent}
-                    opacity="0.18"
+                    fill="#3B49DF"
+                    opacity="0.16"
                     className="animate-ping pointer-events-none"
                     style={{ transformOrigin: `${pt.x}px ${pt.y}px`, animationDuration: '3.2s' }}
                   />
@@ -359,8 +359,8 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
                     y1={pt.y}
                     x2={lx}
                     y2={ly}
-                    stroke={meta.accent}
-                    strokeOpacity="0.48"
+                    stroke="#3B49DF"
+                    strokeOpacity="0.45"
                     strokeWidth="1.1"
                     className="pointer-events-none"
                   />
@@ -370,16 +370,16 @@ const StaticHubsAndCorridors = memo(function StaticHubsAndCorridors({
                   cy={pt.y}
                   r={isHovered ? 7.5 : 5.5}
                   fill="#FFFFFF"
-                  stroke={meta.accent}
+                  stroke="#3B49DF"
                   strokeWidth={isHovered ? 2.2 : 1.9}
                   className="transition-all duration-200"
                 />
-                <circle cx={pt.x} cy={pt.y} r={isHovered ? 3 : 2.3} fill={meta.accent} />
+                <circle cx={pt.x} cy={pt.y} r={isHovered ? 3 : 2.3} fill="#3B49DF" />
                 <text
                   x={pt.x + meta.labelOffset.dx}
                   y={pt.y + meta.labelOffset.dy}
                   textAnchor={meta.labelOffset.anchor}
-                  className="pointer-events-none fill-[#16140F]/90 font-sans text-[13.5px] font-semibold"
+                  className="pointer-events-none fill-[#0E1012]/90 font-sans text-[13.5px] font-semibold"
                   style={{
                     paintOrder: 'stroke',
                     stroke: '#FFFFFF',
@@ -707,28 +707,18 @@ export function InteractiveIndiaMap({
       transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex h-full w-full items-center justify-center"
     >
-      {/* Subtle ambient lavender & warm glow behind India map */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mx-auto max-w-[740px] opacity-65 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at 46% 32%, rgba(121, 32, 165, 0.12), transparent 52%), radial-gradient(circle at 56% 74%, rgba(232, 112, 72, 0.10), transparent 52%)',
-        }}
-      />
-
       <svg
         ref={svgRef}
         viewBox={`${VIEWBOX_X} ${VIEWBOX_Y} ${VIEWBOX_W} ${VIEWBOX_H}`}
         role="img"
         aria-label="Interactive geographical map of India startup ecosystem"
-        className="relative h-auto max-h-[62svh] w-full max-w-full overflow-visible drop-shadow-[0_18px_38px_rgba(40,16,88,0.12)] select-none lg:h-[85svh] lg:max-h-[88svh] lg:w-auto"
+        className="relative h-auto max-h-[62svh] w-full max-w-full overflow-visible drop-shadow-[0_14px_28px_rgba(32,8,13,0.08)] select-none lg:h-[85svh] lg:max-h-[88svh] lg:w-auto"
       >
         <defs>
           <linearGradient id="india-surfaceGrad" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#F2ECFA" />
+            <stop offset="0%" stopColor="#EEF0FC" />
             <stop offset="50%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#F4EEFC" />
+            <stop offset="100%" stopColor="#EEF0FC" />
           </linearGradient>
         </defs>
 
@@ -970,7 +960,7 @@ export function InteractiveIndiaMap({
                 </div>
               </div>
               {autoStartup.shortDescription && (
-                <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#737373]">
+                <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#4E5258]">
                   {autoStartup.shortDescription}
                 </p>
               )}
@@ -1002,17 +992,17 @@ export function InteractiveIndiaMap({
           className="hidden transition-transform duration-150 ease-out sm:block"
         >
           {topHoverStartups.length > 0 ? (
-            <div className="w-[336px] rounded-[12px] border border-[#EAEAEA] bg-white p-4 shadow-[0_18px_40px_-12px_rgba(22,20,15,0.2)]">
-              <div className="flex items-start justify-between gap-2 border-b border-[#EAEAEA] pb-2.5">
+            <div className="w-[336px] rounded-[12px] border border-[#DCDCD4] bg-white p-4 shadow-[0_18px_40px_-12px_rgba(22,20,15,0.2)]">
+              <div className="flex items-start justify-between gap-2 border-b border-[#DCDCD4] pb-2.5">
                 <div>
-                  <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#D83290] uppercase">
+                  <span className="text-[10.5px] font-semibold tracking-[0.12em] text-[#3B49DF] uppercase">
                     Headquarters State
                   </span>
-                  <h3 className="font-serif text-[21px] leading-tight text-[#000000]">
+                  <h3 className="font-serif text-[21px] leading-tight text-[#0E1012]">
                     {activeHoverLoc.name}
                   </h3>
                 </div>
-                <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#16140F] tabular-nums">
+                <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E1012] tabular-nums">
                   {activeHoverStartups.length}{' '}
                   {activeHoverStartups.length === 1 ? 'Startup' : 'Startups'}
                 </span>
@@ -1022,21 +1012,21 @@ export function InteractiveIndiaMap({
                 {topHoverStartups.map((st) => (
                   <div
                     key={st.id}
-                    className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-2.5 transition-colors hover:border-[#16140F]/25"
+                    className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-2.5 transition-colors hover:border-[#0E1012]/25"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2.5">
                         <StartupLogo startup={st} size="sm" />
                         <div className="min-w-0">
-                          <p className="truncate text-[13.5px] font-bold text-[#16140F]">
+                          <p className="truncate text-[13.5px] font-bold text-[#0E1012]">
                             {st.name}
                           </p>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#737373]">
+                          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#4E5258]">
                             <span>{st.industry}</span>
                             <span aria-hidden="true">·</span>
                             <span>{st.headquarters}</span>
                             {st.stage && (
-                              <span className="rounded border border-[#EAEAEA] bg-white px-1.5 py-0.25 text-[10px] font-semibold text-[#16140F]">
+                              <span className="rounded border border-[#DCDCD4] bg-white px-1.5 py-0.25 text-[10px] font-semibold text-[#0E1012]">
                                 {st.stage}
                               </span>
                             )}
@@ -1050,13 +1040,13 @@ export function InteractiveIndiaMap({
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
                           aria-label={`Visit ${st.name} official website`}
-                          className="shrink-0 rounded p-1 text-[#737373] transition-colors hover:text-[#281058]"
+                          className="shrink-0 rounded p-1 text-[#4E5258] transition-colors hover:text-[#2F3CC8]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       )}
                     </div>
-                    <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#737373]">
+                    <p className="mt-1.5 line-clamp-1 text-[11.5px] text-[#4E5258]">
                       {st.shortDescription}
                     </p>
                   </div>
@@ -1073,14 +1063,14 @@ export function InteractiveIndiaMap({
               </button>
             </div>
           ) : (
-            <div className="w-[248px] rounded-[12px] border border-[#EAEAEA] bg-white p-3.5 shadow-[0_14px_34px_-12px_rgba(22,20,15,0.18)]">
+            <div className="w-[248px] rounded-[12px] border border-[#DCDCD4] bg-white p-3.5 shadow-[0_14px_34px_-12px_rgba(22,20,15,0.18)]">
               <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#737373]" />
-                <h3 className="font-serif text-[18px] leading-tight text-[#16140F]">
+                <MapPin className="h-3.5 w-3.5 text-[#4E5258]" />
+                <h3 className="font-serif text-[18px] leading-tight text-[#0E1012]">
                   {activeHoverLoc.name}
                 </h3>
               </div>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-[#737373]">
+              <p className="mt-1.5 text-[12px] leading-relaxed text-[#4E5258]">
                 No startup listings available yet.
               </p>
             </div>
@@ -1103,7 +1093,7 @@ export function InteractiveIndiaMap({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setSelectedState(null)}
-              className="fixed inset-0 bg-[#16140F]/40 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#0E1012]/40 backdrop-blur-[2px]"
             />
 
             <motion.aside
@@ -1111,33 +1101,33 @@ export function InteractiveIndiaMap({
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 40, y: 20 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 bottom-0 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-t-2xl border border-[#EAEAEA] bg-[#FAFAF8] shadow-2xl lg:top-0 lg:right-0 lg:bottom-0 lg:left-auto lg:max-h-none lg:w-full lg:max-w-[560px] lg:rounded-t-none lg:rounded-l-2xl"
+              className="fixed inset-x-0 bottom-0 z-50 flex max-h-[86dvh] flex-col overflow-hidden rounded-t-2xl border border-[#DCDCD4] bg-[#F4F4F0] shadow-2xl lg:top-0 lg:right-0 lg:bottom-0 lg:left-auto lg:max-h-none lg:w-full lg:max-w-[560px] lg:rounded-t-none lg:rounded-l-2xl"
             >
               <div className="flex justify-center pt-2.5 lg:hidden" aria-hidden="true">
-                <span className="h-1 w-10 rounded-full bg-[#D6D3C9]" />
+                <span className="h-1 w-10 rounded-full bg-[#DCDCD4]" />
               </div>
 
-              <div className="flex items-start justify-between gap-4 border-b border-[#EAEAEA] bg-white px-5 py-4 sm:px-6 sm:py-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[#DCDCD4] bg-white px-5 py-4 sm:px-6 sm:py-5">
                 <div>
                   <button
                     type="button"
                     onClick={() => setSelectedState(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Return to Complete India Map</span>
                   </button>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
-                    <h3 className="font-serif text-[28px] leading-tight text-[#000000]">
+                    <h3 className="font-serif text-[28px] leading-tight text-[#0E1012]">
                       {selectedLoc.name}
                     </h3>
-                    <span className="rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-0.5 text-xs font-semibold text-[#16140F] tabular-nums">
+                    <span className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-0.5 text-xs font-semibold text-[#0E1012] tabular-nums">
                       {selectedStartups.length}{' '}
                       {selectedStartups.length === 1 ? 'Startup' : 'Startups'}
                     </span>
                   </div>
                   {STATE_HUB_METADATA[selectedLoc.id]?.overview && (
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#737373]">
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#4E5258]">
                       {STATE_HUB_METADATA[selectedLoc.id].overview}
                     </p>
                   )}
@@ -1147,7 +1137,7 @@ export function InteractiveIndiaMap({
                   type="button"
                   onClick={() => setSelectedState(null)}
                   aria-label="Close state panel"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] text-[#737373] transition-colors hover:border-[#16140F] hover:text-[#16140F]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258] transition-colors hover:border-[#0E1012] hover:text-[#0E1012]"
                 >
                   <X className="h-4.5 w-4.5" />
                 </button>
@@ -1155,12 +1145,12 @@ export function InteractiveIndiaMap({
 
               <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
                 {selectedStartups.length === 0 ? (
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-8 text-center">
-                    <MapPin className="mx-auto h-7 w-7 text-[#737373]" />
-                    <h4 className="mt-3 font-serif text-2xl text-[#16140F]">
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-8 text-center">
+                    <MapPin className="mx-auto h-7 w-7 text-[#4E5258]" />
+                    <h4 className="mt-3 font-serif text-2xl text-[#0E1012]">
                       No Startup Listings Available Yet
                     </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-[#737373]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4E5258]">
                       No startup listings are currently available for{' '}
                       <strong>{selectedLoc.name}</strong>.
                     </p>
@@ -1178,7 +1168,7 @@ export function InteractiveIndiaMap({
                       <button
                         type="button"
                         onClick={() => setSelectedState(null)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-4.5 py-2.5 text-sm font-semibold text-[#16140F] hover:border-[#16140F]"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-4.5 py-2.5 text-sm font-semibold text-[#0E1012] hover:border-[#0E1012]"
                       >
                         Return to India Map
                       </button>
@@ -1186,23 +1176,23 @@ export function InteractiveIndiaMap({
                   </div>
                 ) : (
                   <>
-                    <div className="space-y-3 rounded-xl border border-[#EAEAEA] bg-white p-4">
+                    <div className="space-y-3 rounded-xl border border-[#DCDCD4] bg-white p-4">
                       <div className="relative">
-                        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4E5258]" />
                         <input
                           type="text"
                           value={panelSearch}
                           onChange={(e) => setPanelSearch(e.target.value)}
                           placeholder={`Search startups in ${selectedLoc.name}...`}
                           aria-label={`Search startups in ${selectedLoc.name}`}
-                          className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-8 pl-9 text-sm text-[#16140F] placeholder:text-[#737373] focus:border-[#16140F] focus:bg-white focus:outline-none"
+                          className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] py-2 pr-8 pl-9 text-sm text-[#0E1012] placeholder:text-[#4E5258] focus:border-[#0E1012] focus:bg-white focus:outline-none"
                         />
                         {panelSearch && (
                           <button
                             type="button"
                             onClick={() => setPanelSearch('')}
                             aria-label="Clear search"
-                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#737373] hover:text-[#16140F]"
+                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#4E5258] hover:text-[#0E1012]"
                           >
                             <X className="h-3.5 w-3.5" />
                           </button>
@@ -1214,7 +1204,7 @@ export function InteractiveIndiaMap({
                           value={panelStage}
                           onChange={(e) => setPanelStage(e.target.value)}
                           aria-label="Filter by funding stage"
-                          className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-[13px] font-medium text-[#16140F] focus:border-[#16140F] focus:outline-none"
+                          className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-[13px] font-medium text-[#0E1012] focus:border-[#0E1012] focus:outline-none"
                         >
                           {FUNDING_STAGES.map((stage) => (
                             <option key={stage} value={stage}>
@@ -1224,12 +1214,12 @@ export function InteractiveIndiaMap({
                         </select>
 
                         <div className="relative">
-                          <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#737373]" />
+                          <SlidersHorizontal className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#4E5258]" />
                           <select
                             value={panelSort}
                             onChange={(e) => setPanelSort(e.target.value)}
                             aria-label="Sort startups"
-                            className="w-full appearance-none rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-8 pl-9 text-[13px] font-medium text-[#16140F] focus:border-[#281058] focus:outline-none"
+                            className="w-full appearance-none rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] py-2 pr-8 pl-9 text-[13px] font-medium text-[#0E1012] focus:border-[#2F3CC8] focus:outline-none"
                           >
                             <option value="popular">Sort: Popularity</option>
                             <option value="stage">Sort: Stage</option>
@@ -1238,13 +1228,13 @@ export function InteractiveIndiaMap({
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap gap-1.5 border-t border-[#EAEAEA] pt-3">
+                      <div className="flex flex-wrap gap-1.5 border-t border-[#DCDCD4] pt-3">
                         <button
                           type="button"
                           onClick={() => setPanelCategory('All')}
                           className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${panelCategory === 'All'
-                            ? 'bg-[#281058] text-white'
-                            : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F] hover:border-[#281058]/30'
+                            ? 'bg-[#2F3CC8] text-white'
+                            : 'border border-[#DCDCD4] bg-[#F4F4F0] text-[#0E1012] hover:border-[#2F3CC8]/30'
                             }`}
                         >
                           All
@@ -1256,7 +1246,7 @@ export function InteractiveIndiaMap({
                             onClick={() => setPanelCategory(cat)}
                             className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-colors ${panelCategory === cat
                               ? 'studylf-gradient-bg text-white'
-                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]/80 hover:border-[#281058]/30'
+                              : 'border border-[#DCDCD4] bg-[#F4F4F0] text-[#0E1012]/80 hover:border-[#2F3CC8]/30'
                               }`}
                           >
                             {cat}
@@ -1265,17 +1255,17 @@ export function InteractiveIndiaMap({
                       </div>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between text-xs text-[#737373]">
+                    <div className="mt-4 flex items-center justify-between text-xs text-[#4E5258]">
                       <span>
                         Showing{' '}
-                        <strong className="text-[#16140F]">{filteredPanelStartups.length}</strong> of{' '}
+                        <strong className="text-[#0E1012]">{filteredPanelStartups.length}</strong> of{' '}
                         {selectedStartups.length} startups
                       </span>
                       <span>Headquartered in {selectedLoc.name}</span>
                     </div>
 
                     {filteredPanelStartups.length === 0 ? (
-                      <div className="mt-4 rounded-xl border border-[#EAEAEA] bg-white p-6 text-center text-sm text-[#737373]">
+                      <div className="mt-4 rounded-xl border border-[#DCDCD4] bg-white p-6 text-center text-sm text-[#4E5258]">
                         No startups match those filters in {selectedLoc.name}.
                       </div>
                     ) : (

@@ -328,12 +328,12 @@ export function FounderWorkspace({
   }, [mentors, experts, networkSearch, networkCat]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#16140F]">
-      <header className="sticky top-0 z-30 border-b border-[#EAEAEA] bg-white px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E1012]">
+      <header className="sticky top-0 z-30 border-b border-[#DCDCD4] bg-white px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <BrandLogo />
-            <span className="hidden rounded-full border border-[#D83290]/30 bg-[#FDF2F8] px-2.5 py-0.5 text-xs font-semibold text-[#9E1C66] sm:inline-block">
+            <span className="hidden rounded-full border border-[#3B49DF]/30 bg-[#EEF0FC] px-2.5 py-0.5 text-xs font-semibold text-[#2F3CC8] sm:inline-block">
               Founder Workspace
             </span>
           </div>
@@ -341,7 +341,7 @@ export function FounderWorkspace({
             <button
               type="button"
               onClick={onCloseWorkspace}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Public Platform</span>
@@ -349,7 +349,7 @@ export function FounderWorkspace({
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#737373] hover:text-[#D83290]"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4E5258] hover:text-[#3B49DF]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -360,10 +360,10 @@ export function FounderWorkspace({
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
         <aside className="lg:col-span-3">
-          <div className="rounded-xl border border-[#EAEAEA] bg-white p-3">
-            <div className="mb-3 border-b border-[#EAEAEA] px-3 pb-3">
-              <p className="text-sm font-bold text-[#16140F]">{user.full_name}</p>
-              <p className="text-xs text-[#737373]">
+          <div className="rounded-xl border border-[#DCDCD4] bg-white p-3">
+            <div className="mb-3 border-b border-[#DCDCD4] px-3 pb-3">
+              <p className="text-sm font-bold text-[#0E1012]">{user.full_name}</p>
+              <p className="text-xs text-[#4E5258]">
                 {startup?.name || 'Complete your startup profile'}
               </p>
             </div>
@@ -377,10 +377,10 @@ export function FounderWorkspace({
                     type="button"
                     onClick={() => setActiveTab(item.id)}
                     className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors sm:text-sm ${
-                      active ? 'bg-[#281058] text-white' : 'text-[#16140F]/80 hover:bg-[#F5F1FA]'
+                      active ? 'bg-[#2F3CC8] text-white' : 'text-[#0E1012]/80 hover:bg-[#EEF0FC]'
                     }`}
                   >
-                    <Icon className={`h-4 w-4 ${active ? 'text-[#E87048]' : 'text-[#737373]'}`} />
+                    <Icon className={`h-4 w-4 ${active ? 'text-[#3B49DF]' : 'text-[#4E5258]'}`} />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -391,7 +391,7 @@ export function FounderWorkspace({
 
         <main className="space-y-5 lg:col-span-9">
           {feedback && (
-            <div className="flex items-center gap-2 rounded-xl border border-[#138808]/30 bg-[#138808]/8 p-3.5 text-sm font-medium text-[#0f6806]">
+            <div className="flex items-center gap-2 rounded-xl border border-[#2F3CC8]/30 bg-[#2F3CC8]/8 p-3.5 text-sm font-medium text-[#2530A8]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{feedback}</span>
             </div>
@@ -417,10 +417,10 @@ export function FounderWorkspace({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="h-24 animate-pulse rounded-xl border border-[#EAEAEA] bg-white" />
+                  <div key={n} className="h-24 animate-pulse rounded-xl border border-[#DCDCD4] bg-white" />
                 ))}
               </div>
-              <div className="h-48 animate-pulse rounded-xl border border-[#EAEAEA] bg-white" />
+              <div className="h-48 animate-pulse rounded-xl border border-[#DCDCD4] bg-white" />
             </div>
           ) : (
             <>
@@ -428,21 +428,21 @@ export function FounderWorkspace({
               {activeTab === 'overview' && (
                 <div className="space-y-5">
                   {/* Profile Completion Alert when incomplete */}
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-6">
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-6">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <span className="text-[11px] font-semibold tracking-wider text-[#D83290] uppercase">
+                        <span className="text-[11px] font-semibold tracking-wider text-[#3B49DF] uppercase">
                           Startup Profile
                         </span>
-                        <h1 className="mt-1 font-serif text-2xl text-[#000000] sm:text-3xl">
+                        <h1 className="mt-1 font-serif text-2xl text-[#0E1012] sm:text-3xl">
                           {startup?.name || 'Complete your startup profile'}
                         </h1>
-                        <p className="mt-1 text-sm text-[#737373]">
+                        <p className="mt-1 text-sm text-[#4E5258]">
                           {startup?.description ||
                             'Complete your startup profile so verified investors can evaluate your business.'}
                         </p>
                       </div>
-                      <span className="rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1 text-xs font-semibold text-[#16140F]">
+                      <span className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1 text-xs font-semibold text-[#0E1012]">
                         {startup?.verificationStatus || 'Incomplete'}
                       </span>
                     </div>
@@ -450,12 +450,12 @@ export function FounderWorkspace({
                     {/* Profile Completion Progress */}
                     <div className="mt-5">
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[#737373]">Profile Completion</span>
-                        <span className="text-[#16140F] tabular-nums">
+                        <span className="text-[#4E5258]">Profile Completion</span>
+                        <span className="text-[#0E1012] tabular-nums">
                           {overview.profileCompletion ?? 0}%
                         </span>
                       </div>
-                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#F5F5F0]">
+                      <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#F4F4F0]">
                         <div
                           className="studylf-gradient-bg h-full rounded-full transition-all"
                           style={{ width: `${overview.profileCompletion ?? 0}%` }}
@@ -467,7 +467,7 @@ export function FounderWorkspace({
                       <button
                         type="button"
                         onClick={() => setActiveTab('profile')}
-                        className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#281050]"
+                        className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2F3CC8]"
                       >
                         {(overview.profileCompletion ?? 0) < 100
                           ? 'Complete Your Startup Profile'
@@ -493,11 +493,11 @@ export function FounderWorkspace({
                       { label: 'Pending Assignments', value: overview.pendingAssignments ?? 0 },
                       { label: 'Offers Received', value: overview.offersReceived ?? 0 },
                     ].map((k) => (
-                      <div key={k.label} className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                        <p className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+                      <div key={k.label} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
+                        <p className="text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
                           {k.label}
                         </p>
-                        <p className="mt-1 font-sans text-2xl font-bold text-[#16140F] tabular-nums">
+                        <p className="mt-1 font-sans text-2xl font-bold text-[#0E1012] tabular-nums">
                           {k.value}
                         </p>
                       </div>
@@ -505,43 +505,43 @@ export function FounderWorkspace({
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <div className="flex items-center gap-2 border-b border-[#EAEAEA] pb-3">
-                        <Bell className="h-4 w-4 text-[#D83290]" />
-                        <h3 className="text-sm font-bold text-[#16140F]">Notifications</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <div className="flex items-center gap-2 border-b border-[#DCDCD4] pb-3">
+                        <Bell className="h-4 w-4 text-[#3B49DF]" />
+                        <h3 className="text-sm font-bold text-[#0E1012]">Notifications</h3>
                       </div>
                       {notifications.length === 0 ? (
-                        <p className="mt-3 text-sm text-[#737373]">No notifications yet.</p>
+                        <p className="mt-3 text-sm text-[#4E5258]">No notifications yet.</p>
                       ) : (
-                        <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+                        <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
                           {notifications.slice(0, 5).map((n) => (
                             <li key={n.id} className="py-2.5">
-                              <p className="font-semibold text-[#16140F]">{n.title}</p>
-                              <p className="text-[#737373]">{n.body}</p>
+                              <p className="font-semibold text-[#0E1012]">{n.title}</p>
+                              <p className="text-[#4E5258]">{n.body}</p>
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
 
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
-                        <h3 className="text-sm font-bold text-[#16140F]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3">
+                        <h3 className="text-sm font-bold text-[#0E1012]">
                           Recommended Public Grants
                         </h3>
                         <button
                           type="button"
                           onClick={() => setActiveTab('grants')}
-                          className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                          className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                         >
                           View All
                         </button>
                       </div>
-                      <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+                      <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
                         {grantsWithEligibility.slice(0, 3).map((g) => (
                           <li key={g.id} className="py-2.5">
-                            <p className="font-semibold text-[#16140F]">{g.title}</p>
-                            <p className="text-[#737373]">
+                            <p className="font-semibold text-[#0E1012]">{g.title}</p>
+                            <p className="text-[#4E5258]">
                               {g.provider} · {g.likelyFit ? 'Matches industry/stage' : g.dpiitNote}
                             </p>
                           </li>
@@ -556,24 +556,24 @@ export function FounderWorkspace({
               {activeTab === 'profile' && (
                 <form
                   onSubmit={handleSaveProfile}
-                  className="space-y-4 rounded-xl border border-[#EAEAEA] bg-white p-6"
+                  className="space-y-4 rounded-xl border border-[#DCDCD4] bg-white p-6"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAEAEA] pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCD4] pb-4">
                     <div>
-                      <h2 className="font-serif text-2xl text-[#000000]">My Startup Profile</h2>
-                      <p className="text-xs text-[#737373]">
+                      <h2 className="font-serif text-2xl text-[#0E1012]">My Startup Profile</h2>
+                      <p className="text-xs text-[#4E5258]">
                         All saved details persist to your database record and reflect across
                         applications.
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#F5F5F0] px-3 py-1 text-xs font-semibold">
+                    <span className="rounded-full bg-[#F4F4F0] px-3 py-1 text-xs font-semibold">
                       {overview.profileCompletion ?? 0}% Complete
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Startup Name *
                       </label>
                       <input
@@ -581,28 +581,28 @@ export function FounderWorkspace({
                         required
                         value={form.name}
                         onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Website
                       </label>
                       <input
                         type="text"
                         value={form.website}
                         onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Industry *
                       </label>
                       <select
                         value={form.industry}
                         onChange={(e) => setForm((f) => ({ ...f, industry: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         {STARTUP_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -612,7 +612,7 @@ export function FounderWorkspace({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Sub-Industry
                       </label>
                       <input
@@ -620,17 +620,17 @@ export function FounderWorkspace({
                         value={form.subIndustry}
                         onChange={(e) => setForm((f) => ({ ...f, subIndustry: e.target.value }))}
                         placeholder="e.g., Conversational Voice AI"
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         State
                       </label>
                       <select
                         value={form.stateId}
                         onChange={(e) => setForm((f) => ({ ...f, stateId: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         {indiaMap.locations
                           .slice()
@@ -643,7 +643,7 @@ export function FounderWorkspace({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Headquarters City *
                       </label>
                       <input
@@ -651,22 +651,22 @@ export function FounderWorkspace({
                         required
                         value={form.headquarters}
                         onChange={(e) => setForm((f) => ({ ...f, headquarters: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Founded Year
                       </label>
                       <input
                         type="number"
                         value={form.foundingYear}
                         onChange={(e) => setForm((f) => ({ ...f, foundingYear: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Legal Entity Type
                       </label>
                       <input
@@ -676,17 +676,17 @@ export function FounderWorkspace({
                           setForm((f) => ({ ...f, legalEntityType: e.target.value }))
                         }
                         placeholder="e.g., Private Limited, LLP"
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Funding Stage
                       </label>
                       <select
                         value={form.fundingStage}
                         onChange={(e) => setForm((f) => ({ ...f, fundingStage: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option value="Pre-Seed">Pre-Seed</option>
                         <option value="Seed">Seed</option>
@@ -694,13 +694,13 @@ export function FounderWorkspace({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Customer Segment (B2B / B2C)
                       </label>
                       <select
                         value={form.b2bB2c}
                         onChange={(e) => setForm((f) => ({ ...f, b2bB2c: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option value="B2B">B2B</option>
                         <option value="B2C">B2C</option>
@@ -710,7 +710,7 @@ export function FounderWorkspace({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                       Short Description
                     </label>
                     <input
@@ -719,12 +719,12 @@ export function FounderWorkspace({
                       onChange={(e) =>
                         setForm((f) => ({ ...f, shortDescription: e.target.value }))
                       }
-                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#737373] uppercase">
+                    <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                       Detailed Company Description *
                     </label>
                     <textarea
@@ -732,13 +732,13 @@ export function FounderWorkspace({
                       required
                       value={form.description}
                       onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Problem Statement
                       </label>
                       <textarea
@@ -747,33 +747,33 @@ export function FounderWorkspace({
                         onChange={(e) =>
                           setForm((f) => ({ ...f, problemStatement: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Solution &amp; Unique Value Proposition
                       </label>
                       <textarea
                         rows={2}
                         value={form.solutionUvp}
                         onChange={(e) => setForm((f) => ({ ...f, solutionUvp: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Business Model
                       </label>
                       <input
                         type="text"
                         value={form.businessModel}
                         onChange={(e) => setForm((f) => ({ ...f, businessModel: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Target Customers
                       </label>
                       <input
@@ -782,22 +782,22 @@ export function FounderWorkspace({
                         onChange={(e) =>
                           setForm((f) => ({ ...f, targetCustomers: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Traction (Disclosed)
                       </label>
                       <input
                         type="text"
                         value={form.traction}
                         onChange={(e) => setForm((f) => ({ ...f, traction: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Funding Requirement
                       </label>
                       <input
@@ -806,22 +806,22 @@ export function FounderWorkspace({
                         onChange={(e) =>
                           setForm((f) => ({ ...f, fundingRequirements: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Revenue Range (If Disclosed)
                       </label>
                       <input
                         type="text"
                         value={form.revenueRange}
                         onChange={(e) => setForm((f) => ({ ...f, revenueRange: e.target.value }))}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Team Members (comma separated)
                       </label>
                       <input
@@ -830,12 +830,12 @@ export function FounderWorkspace({
                         onChange={(e) =>
                           setForm((f) => ({ ...f, teamMembersText: e.target.value }))
                         }
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                   </div>
 
-                  <label className="flex items-center gap-2 text-xs font-semibold text-[#16140F]">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-[#0E1012]">
                     <input
                       type="checkbox"
                       checked={form.dpiitRecognized}
@@ -846,9 +846,9 @@ export function FounderWorkspace({
                     <span>DPIIT Recognized Startup</span>
                   </label>
 
-                  <div className="grid grid-cols-1 gap-4 border-t border-[#EAEAEA] pt-4 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 border-t border-[#DCDCD4] pt-4 sm:grid-cols-3">
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Company Logo
                       </label>
                       <input
@@ -858,11 +858,11 @@ export function FounderWorkspace({
                           const f = e.target.files?.[0];
                           if (f) handleUploadDoc(f, 'startup_logo');
                         }}
-                        className="mt-1 w-full text-xs text-[#737373]"
+                        className="mt-1 w-full text-xs text-[#4E5258]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Pitch Deck (PDF)
                       </label>
                       <input
@@ -872,11 +872,11 @@ export function FounderWorkspace({
                           const f = e.target.files?.[0];
                           if (f) handleUploadDoc(f, 'pitch_deck');
                         }}
-                        className="mt-1 w-full text-xs text-[#737373]"
+                        className="mt-1 w-full text-xs text-[#4E5258]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         DPIIT / Financials
                       </label>
                       <input
@@ -886,7 +886,7 @@ export function FounderWorkspace({
                           const f = e.target.files?.[0];
                           if (f) handleUploadDoc(f, form.dpiitRecognized ? 'dpiit_certificate' : 'financials');
                         }}
-                        className="mt-1 w-full text-xs text-[#737373]"
+                        className="mt-1 w-full text-xs text-[#4E5258]"
                       />
                     </div>
                   </div>
@@ -904,9 +904,9 @@ export function FounderWorkspace({
               {activeTab === 'applications' && (
                 <div className="space-y-4">
                   {applications.length === 0 ? (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-8 text-center">
-                      <p className="font-serif text-xl text-[#16140F]">No Applications Yet</p>
-                      <p className="mt-1 text-sm text-[#737373]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-8 text-center">
+                      <p className="font-serif text-xl text-[#0E1012]">No Applications Yet</p>
+                      <p className="mt-1 text-sm text-[#4E5258]">
                         Explore registered investors and submit your startup application.
                       </p>
                       <button
@@ -919,18 +919,18 @@ export function FounderWorkspace({
                     </div>
                   ) : (
                     applications.map((a) => (
-                      <div key={a.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={a.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <p className="font-bold text-[#16140F]">
+                            <p className="font-bold text-[#0E1012]">
                               {a.investor_org || a.investor_name}
                             </p>
-                            <p className="text-xs text-[#737373]">
+                            <p className="text-xs text-[#4E5258]">
                               Partner: {a.investor_name} · Submitted {a.created_at.slice(0, 10)}
                             </p>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="rounded-full bg-[#F5F5F0] px-3 py-1 text-xs font-semibold">
+                            <span className="rounded-full bg-[#F4F4F0] px-3 py-1 text-xs font-semibold">
                               {a.status}
                             </span>
                             {!['Accepted', 'Rejected', 'Withdrawn'].includes(a.status) && (
@@ -941,7 +941,7 @@ export function FounderWorkspace({
                                   await loadWorkspace();
                                   notifyUser('Application withdrawn.');
                                 }}
-                                className="rounded-lg border border-[#EAEAEA] px-2.5 py-1 text-xs font-semibold text-[#737373] hover:text-red-600"
+                                className="rounded-lg border border-[#DCDCD4] px-2.5 py-1 text-xs font-semibold text-[#4E5258] hover:text-red-600"
                               >
                                 Withdraw
                               </button>
@@ -950,8 +950,8 @@ export function FounderWorkspace({
                         </div>
 
                         {a.info_request_message && (
-                          <div className="mt-3 rounded-lg border border-[#D83290]/30 bg-[#FDF2F8] p-3 text-xs">
-                            <p className="font-semibold text-[#9E1C66]">
+                          <div className="mt-3 rounded-lg border border-[#3B49DF]/30 bg-[#EEF0FC] p-3 text-xs">
+                            <p className="font-semibold text-[#2F3CC8]">
                               Investor Requested Information: {a.info_request_message}
                             </p>
                             <form
@@ -973,11 +973,11 @@ export function FounderWorkspace({
                                   setAppReplyMap((p) => ({ ...p, [a.id]: e.target.value }))
                                 }
                                 placeholder="Write your response..."
-                                className="flex-1 rounded border border-[#EAEAEA] bg-white px-2.5 py-1.5 text-xs"
+                                className="flex-1 rounded border border-[#DCDCD4] bg-white px-2.5 py-1.5 text-xs"
                               />
                               <button
                                 type="submit"
-                                className="rounded bg-[#16140F] px-3 py-1.5 text-xs font-semibold text-white"
+                                className="rounded bg-[#0E1012] px-3 py-1.5 text-xs font-semibold text-white"
                               >
                                 Reply
                               </button>
@@ -986,7 +986,7 @@ export function FounderWorkspace({
                         )}
 
                         {a.decision_reason && (
-                          <p className="mt-2 rounded bg-[#FAFAF8] p-2.5 text-xs">
+                          <p className="mt-2 rounded bg-[#F4F4F0] p-2.5 text-xs">
                             <strong>Decision Note:</strong> {a.decision_reason}
                           </p>
                         )}
@@ -999,18 +999,18 @@ export function FounderWorkspace({
               {/* D. INVESTORS */}
               {activeTab === 'investors' && (
                 <div className="space-y-4">
-                  <div className="flex flex-col gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4 sm:flex-row">
+                  <div className="flex flex-col gap-3 rounded-xl border border-[#DCDCD4] bg-white p-4 sm:flex-row">
                     <input
                       type="text"
                       value={invSearch}
                       onChange={(e) => setInvSearch(e.target.value)}
                       placeholder="Filter investors by name, firm, location, or sector..."
-                      className="flex-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm"
+                      className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3.5 py-2 text-sm"
                     />
                     <select
                       value={invStageFilter}
                       onChange={(e) => setInvStageFilter(e.target.value)}
-                      className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     >
                       <option value="All">All Stages</option>
                       <option value="Pre-Seed">Pre-Seed</option>
@@ -1020,31 +1020,31 @@ export function FounderWorkspace({
                   </div>
 
                   {filteredInvestors.map((inv) => (
-                    <div key={inv.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                    <div key={inv.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-[#16140F]">
+                            <h3 className="font-bold text-[#0E1012]">
                               {inv.organization || inv.name}
                             </h3>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-[#138808]/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#0f6806]">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#2F3CC8]/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#2530A8]">
                               <ShieldCheck className="h-3 w-3" />
                               {inv.isVerified ? 'Verified Investor' : 'Registered'}
                             </span>
                           </div>
-                          <p className="text-xs text-[#737373]">
+                          <p className="text-xs text-[#4E5258]">
                             {inv.investorType} · {inv.location} · Sectors:{' '}
                             {(inv.preferredIndustries || []).join(', ') || 'Multi-sector'} · Stages:{' '}
                             {(inv.investmentStages || []).join(', ') || 'All'}
                           </p>
-                          <p className="mt-2 text-sm text-[#737373]">
+                          <p className="mt-2 text-sm text-[#4E5258]">
                             {inv.investmentPreferences || inv.portfolioInfo}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => setApplyingInvestorId(inv.id)}
-                          className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                          className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                         >
                           Apply / Connect
                         </button>
@@ -1067,7 +1067,7 @@ export function FounderWorkspace({
                               setError(err.message);
                             }
                           }}
-                          className="mt-4 space-y-2.5 border-t border-[#EAEAEA] pt-3"
+                          className="mt-4 space-y-2.5 border-t border-[#DCDCD4] pt-3"
                         >
                           <textarea
                             rows={2}
@@ -1075,19 +1075,19 @@ export function FounderWorkspace({
                             value={pitchNote}
                             onChange={(e) => setPitchNote(e.target.value)}
                             placeholder="Personalized message explaining startup-investor fit..."
-                            className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                            className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                           />
                           <div className="flex gap-2">
                             <button
                               type="submit"
-                              className="rounded-lg bg-[#16140F] px-4 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#0E1012] px-4 py-1.5 text-xs font-semibold text-white"
                             >
                               Submit Application
                             </button>
                             <button
                               type="button"
                               onClick={() => setApplyingInvestorId('')}
-                              className="text-xs text-[#737373]"
+                              className="text-xs text-[#4E5258]"
                             >
                               Cancel
                             </button>
@@ -1107,51 +1107,51 @@ export function FounderWorkspace({
                     value={grantSearch}
                     onChange={(e) => setGrantSearch(e.target.value)}
                     placeholder="Search verified government grants & schemes..."
-                    className="w-full rounded-xl border border-[#EAEAEA] bg-white px-4 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-[#DCDCD4] bg-white px-4 py-2.5 text-sm"
                   />
 
                   {grantsWithEligibility.map((g) => {
                     const isSaved = savedGrantIds.includes(g.id);
                     return (
-                      <div key={g.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={g.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div className="max-w-2xl">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded bg-[#FDF2F8] px-2 py-0.5 text-[11px] font-semibold text-[#9E1C66]">
+                              <span className="rounded bg-[#EEF0FC] px-2 py-0.5 text-[11px] font-semibold text-[#2F3CC8]">
                                 {g.grant_type}
                               </span>
-                              <span className="rounded bg-[#138808]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0f6806]">
+                              <span className="rounded bg-[#2F3CC8]/10 px-2 py-0.5 text-[11px] font-semibold text-[#2530A8]">
                                 {g.verification_status}
                               </span>
                               {g.likelyFit && (
-                                <span className="rounded bg-[#16140F] px-2 py-0.5 text-[11px] font-semibold text-white">
+                                <span className="rounded bg-[#0E1012] px-2 py-0.5 text-[11px] font-semibold text-white">
                                   Profile Match
                                 </span>
                               )}
                             </div>
-                            <h3 className="mt-2 font-bold text-[#16140F]">{g.title}</h3>
-                            <p className="text-xs text-[#737373]">
+                            <h3 className="mt-2 font-bold text-[#0E1012]">{g.title}</h3>
+                            <p className="text-xs text-[#4E5258]">
                               {g.provider} · Last verified {g.last_verified_at}
                             </p>
-                            <p className="mt-2 text-sm text-[#16140F]/80">{g.description}</p>
-                            <div className="mt-3 space-y-1 text-xs text-[#737373]">
+                            <p className="mt-2 text-sm text-[#0E1012]/80">{g.description}</p>
+                            <div className="mt-3 space-y-1 text-xs text-[#4E5258]">
                               <p>
-                                <strong className="text-[#16140F]">Eligibility:</strong>{' '}
+                                <strong className="text-[#0E1012]">Eligibility:</strong>{' '}
                                 {g.eligibility}
                               </p>
                               <p>
-                                <strong className="text-[#16140F]">Required Documents:</strong>{' '}
+                                <strong className="text-[#0E1012]">Required Documents:</strong>{' '}
                                 {g.required_documents}
                               </p>
                               <p>
-                                <strong className="text-[#16140F]">Dates / Schedule:</strong>{' '}
+                                <strong className="text-[#0E1012]">Dates / Schedule:</strong>{' '}
                                 {g.deadline}
                               </p>
                               <a
                                 href={g.source_url || g.website}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                                className="inline-flex items-center gap-1 font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                               >
                                 <span>Official Source ({g.source_name || 'Portal'})</span>
                                 <ExternalLink className="h-3 w-3" />
@@ -1169,8 +1169,8 @@ export function FounderWorkspace({
                               }}
                               className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
                                 isSaved
-                                  ? 'border-[#D83290] bg-[#FDF2F8] text-[#D83290]'
-                                  : 'border-[#EAEAEA] bg-white text-[#16140F]'
+                                  ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                                  : 'border-[#DCDCD4] bg-white text-[#0E1012]'
                               }`}
                             >
                               <Bookmark className="h-3.5 w-3.5" />
@@ -1179,7 +1179,7 @@ export function FounderWorkspace({
                             <button
                               type="button"
                               onClick={() => setApplyingGrantId(g.id)}
-                              className="rounded-lg bg-[#16140F] px-3.5 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#0E1012] px-3.5 py-1.5 text-xs font-semibold text-white"
                             >
                               Track / Apply
                             </button>
@@ -1200,7 +1200,7 @@ export function FounderWorkspace({
                               await loadWorkspace();
                               notifyUser('Grant application tracked in workspace.');
                             }}
-                            className="mt-4 space-y-2.5 border-t border-[#EAEAEA] pt-3"
+                            className="mt-4 space-y-2.5 border-t border-[#DCDCD4] pt-3"
                           >
                             <textarea
                               rows={2}
@@ -1208,7 +1208,7 @@ export function FounderWorkspace({
                               value={grantStatement}
                               onChange={(e) => setGrantStatement(e.target.value)}
                               placeholder="Summarize project eligibility & proposal..."
-                              className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                              className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                             />
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <input
@@ -1219,7 +1219,7 @@ export function FounderWorkspace({
                                   const up = await handleUploadDoc(f, 'grant_doc', false);
                                   if (up) setGrantDocId(up.id);
                                 }}
-                                className="text-xs text-[#737373]"
+                                className="text-xs text-[#4E5258]"
                               />
                               <button
                                 type="submit"
@@ -1235,16 +1235,16 @@ export function FounderWorkspace({
                   })}
 
                   {grantApplications.length > 0 && (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <h3 className="font-serif text-xl text-[#16140F]">Tracked Grant Applications</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <h3 className="font-serif text-xl text-[#0E1012]">Tracked Grant Applications</h3>
                       <ul className="mt-3 space-y-2 text-xs">
                         {grantApplications.map((ga) => (
                           <li
                             key={ga.id}
-                            className="flex items-center justify-between rounded-lg bg-[#FAFAF8] p-3"
+                            className="flex items-center justify-between rounded-lg bg-[#F4F4F0] p-3"
                           >
                             <span>{ga.grant_title}</span>
-                            <span className="font-semibold text-[#138808]">{ga.status}</span>
+                            <span className="font-semibold text-[#2F3CC8]">{ga.status}</span>
                           </li>
                         ))}
                       </ul>
@@ -1256,13 +1256,13 @@ export function FounderWorkspace({
               {/* F. MENTORS & EXPERTS */}
               {activeTab === 'network' && (
                 <div className="space-y-4">
-                  <div className="space-y-3 rounded-xl border border-[#EAEAEA] bg-white p-4">
+                  <div className="space-y-3 rounded-xl border border-[#DCDCD4] bg-white p-4">
                     <input
                       type="text"
                       value={networkSearch}
                       onChange={(e) => setNetworkSearch(e.target.value)}
                       placeholder="Search mentors and domain experts..."
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3.5 py-2 text-sm"
                     />
                     <div className="flex flex-wrap gap-1.5">
                       {NETWORK_CATEGORIES.map((c) => (
@@ -1272,8 +1272,8 @@ export function FounderWorkspace({
                           onClick={() => setNetworkCat(c)}
                           className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                             networkCat === c
-                              ? 'bg-[#16140F] text-white'
-                              : 'border border-[#EAEAEA] bg-[#FAFAF8] text-[#16140F]'
+                              ? 'bg-[#0E1012] text-white'
+                              : 'border border-[#DCDCD4] bg-[#F4F4F0] text-[#0E1012]'
                           }`}
                         >
                           {c}
@@ -1284,18 +1284,18 @@ export function FounderWorkspace({
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {networkList.map((person) => (
-                      <div key={person.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                        <span className="rounded bg-[#F5F5F0] px-2 py-0.5 text-[11px] font-semibold uppercase">
+                      <div key={person.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                        <span className="rounded bg-[#F4F4F0] px-2 py-0.5 text-[11px] font-semibold uppercase">
                           {person._type}
                           {person.category ? ` · ${person.category}` : ''}
                         </span>
-                        <h4 className="mt-2 font-bold text-[#16140F]">{person.name}</h4>
-                        <p className="text-xs text-[#D83290]">{person.organization}</p>
-                        <p className="mt-1 text-xs font-semibold text-[#16140F]">
+                        <h4 className="mt-2 font-bold text-[#0E1012]">{person.name}</h4>
+                        <p className="text-xs text-[#3B49DF]">{person.organization}</p>
+                        <p className="mt-1 text-xs font-semibold text-[#0E1012]">
                           {person.expertise}
                         </p>
-                        <p className="mt-1 text-xs text-[#737373]">{person.description}</p>
-                        <p className="mt-2 text-[11px] text-[#737373]">
+                        <p className="mt-1 text-xs text-[#4E5258]">{person.description}</p>
+                        <p className="mt-2 text-[11px] text-[#4E5258]">
                           Availability: {person.availability}
                         </p>
                         <button
@@ -1304,7 +1304,7 @@ export function FounderWorkspace({
                             setRequestTarget(person);
                             setReqTime(person.availability || '');
                           }}
-                          className="mt-3 rounded-lg bg-[#281058] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                          className="mt-3 rounded-lg bg-[#2F3CC8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                         >
                           Request Session
                         </button>
@@ -1329,9 +1329,9 @@ export function FounderWorkspace({
                         await loadWorkspace();
                         notifyUser('Session request submitted.');
                       }}
-                      className="space-y-3 rounded-xl border border-[#281058] bg-white p-5"
+                      className="space-y-3 rounded-xl border border-[#2F3CC8] bg-white p-5"
                     >
-                      <h3 className="font-serif text-xl text-[#16140F]">
+                      <h3 className="font-serif text-xl text-[#0E1012]">
                         Request {requestTarget._type} session with {requestTarget.name}
                       </h3>
                       <input
@@ -1340,21 +1340,21 @@ export function FounderWorkspace({
                         value={reqTopic}
                         onChange={(e) => setReqTopic(e.target.value)}
                         placeholder="Topic *"
-                        className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <textarea
                         rows={2}
                         value={reqDetails}
                         onChange={(e) => setReqDetails(e.target.value)}
                         placeholder="Explain your specific questions or requirements..."
-                        className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <input
                         type="text"
                         value={reqTime}
                         onChange={(e) => setReqTime(e.target.value)}
                         placeholder="Preferred time slot"
-                        className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <div className="flex gap-2">
                         <button
@@ -1366,7 +1366,7 @@ export function FounderWorkspace({
                         <button
                           type="button"
                           onClick={() => setRequestTarget(null)}
-                          className="text-xs text-[#737373]"
+                          className="text-xs text-[#4E5258]"
                         >
                           Cancel
                         </button>
@@ -1375,23 +1375,23 @@ export function FounderWorkspace({
                   )}
 
                   {mentorshipRequests.length > 0 && (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <h3 className="font-serif text-xl text-[#16140F]">Your Session Requests</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <h3 className="font-serif text-xl text-[#0E1012]">Your Session Requests</h3>
                       <ul className="mt-3 space-y-2 text-xs">
                         {mentorshipRequests.map((r) => (
-                          <li key={r.id} className="rounded-lg bg-[#FAFAF8] p-3">
+                          <li key={r.id} className="rounded-lg bg-[#F4F4F0] p-3">
                             <div className="flex items-center justify-between">
                               <strong>
                                 {r.target_name || r.target_type} — {r.topic}
                               </strong>
-                              <span className="font-semibold text-[#D83290]">{r.status}</span>
+                              <span className="font-semibold text-[#3B49DF]">{r.status}</span>
                             </div>
                             {r.meeting_link && (
                               <a
                                 href={r.meeting_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 inline-block text-[#138808] underline"
+                                className="mt-1 inline-block text-[#2F3CC8] underline"
                               >
                                 Join Session Link
                               </a>
@@ -1408,37 +1408,37 @@ export function FounderWorkspace({
               {activeTab === 'assignments' && (
                 <div className="space-y-4">
                   {assignments.length === 0 ? (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 text-sm text-[#737373]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-6 text-sm text-[#4E5258]">
                       No assignments received from investors yet.
                     </div>
                   ) : (
                     assignments.map((asg) => (
-                      <div key={asg.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={asg.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <h4 className="font-bold text-[#16140F]">{asg.title}</h4>
-                            <p className="text-xs text-[#737373]">
+                            <h4 className="font-bold text-[#0E1012]">{asg.title}</h4>
+                            <p className="text-xs text-[#4E5258]">
                               From {asg.investor_org || asg.investor_name} · Priority: {asg.priority} ·
                               Due {asg.due_date}
                             </p>
                           </div>
-                          <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-xs font-semibold">
+                          <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-xs font-semibold">
                             {asg.status}
                           </span>
                         </div>
-                        <p className="mt-2 text-sm text-[#737373]">{asg.description}</p>
+                        <p className="mt-2 text-sm text-[#4E5258]">{asg.description}</p>
                         {asg.instructions && (
-                          <p className="mt-1 text-xs text-[#737373]">
+                          <p className="mt-1 text-xs text-[#4E5258]">
                             <strong>Instructions:</strong> {asg.instructions}
                           </p>
                         )}
                         {asg.review_comments && (
-                          <p className="mt-2 rounded bg-[#FAFAF8] p-2.5 text-xs">
+                          <p className="mt-2 rounded bg-[#F4F4F0] p-2.5 text-xs">
                             <strong>Investor Review:</strong> {asg.review_comments}
                           </p>
                         )}
 
-                        <div className="mt-3 space-y-2 border-t border-[#EAEAEA] pt-3">
+                        <div className="mt-3 space-y-2 border-t border-[#DCDCD4] pt-3">
                           <textarea
                             rows={2}
                             value={asgNotesMap[asg.id] ?? (asg.submission_notes || '')}
@@ -1446,7 +1446,7 @@ export function FounderWorkspace({
                               setAsgNotesMap((prev) => ({ ...prev, [asg.id]: e.target.value }))
                             }
                             placeholder="Write your submission response..."
-                            className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs"
+                            className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
                           />
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <input
@@ -1457,7 +1457,7 @@ export function FounderWorkspace({
                                 const up = await handleUploadDoc(f, 'assignment_submission', false);
                                 if (up) setAsgDocMap((prev) => ({ ...prev, [asg.id]: up.id }));
                               }}
-                              className="text-xs text-[#737373]"
+                              className="text-xs text-[#4E5258]"
                             />
                             <button
                               type="button"
@@ -1476,10 +1476,10 @@ export function FounderWorkspace({
                           </div>
                         </div>
 
-                        <div className="mt-3 border-t border-[#EAEAEA] pt-3">
+                        <div className="mt-3 border-t border-[#DCDCD4] pt-3">
                           {(asg.comments || []).map((c) => (
-                            <p key={c.id} className="mb-1 text-xs text-[#737373]">
-                              <strong className="text-[#16140F]">{c.author_name}:</strong> {c.comment}
+                            <p key={c.id} className="mb-1 text-xs text-[#4E5258]">
+                              <strong className="text-[#0E1012]">{c.author_name}:</strong> {c.comment}
                             </p>
                           ))}
                           <form
@@ -1500,11 +1500,11 @@ export function FounderWorkspace({
                                 setAsgCommentMap((p) => ({ ...p, [asg.id]: e.target.value }))
                               }
                               placeholder="Ask investor a question..."
-                              className="flex-1 rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 text-xs"
+                              className="flex-1 rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 text-xs"
                             />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1 rounded bg-[#16140F] px-2.5 py-1 text-xs font-semibold text-white"
+                              className="inline-flex items-center gap-1 rounded bg-[#0E1012] px-2.5 py-1 text-xs font-semibold text-white"
                             >
                               <MessageSquare className="h-3 w-3" />
                               <span>Ask</span>
@@ -1521,26 +1521,26 @@ export function FounderWorkspace({
               {activeTab === 'meetings' && (
                 <div className="space-y-3">
                   {meetings.length === 0 ? (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 text-sm text-[#737373]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-6 text-sm text-[#4E5258]">
                       No meetings scheduled yet.
                     </div>
                   ) : (
                     meetings.map((m) => (
-                      <div key={m.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={m.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <p className="font-bold text-[#16140F]">{m.title}</p>
-                            <p className="text-xs text-[#737373]">
+                            <p className="font-bold text-[#0E1012]">{m.title}</p>
+                            <p className="text-xs text-[#4E5258]">
                               {m.investor_org || m.investor_name} · {m.scheduled_at} ({m.timezone}) ·{' '}
                               <strong>{m.status}</strong>
                             </p>
-                            {m.agenda && <p className="mt-1 text-xs text-[#737373]">Agenda: {m.agenda}</p>}
+                            {m.agenda && <p className="mt-1 text-xs text-[#4E5258]">Agenda: {m.agenda}</p>}
                             {m.meeting_link && (
                               <a
                                 href={m.meeting_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 inline-block text-xs font-semibold text-[#281058] underline"
+                                className="mt-1 inline-block text-xs font-semibold text-[#2F3CC8] underline"
                               >
                                 Join Meeting Link
                               </a>
@@ -1553,7 +1553,7 @@ export function FounderWorkspace({
                                 await api.respondMeetingFounder(m.id, { status: 'Accepted' });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg bg-[#138808] px-3 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
                             >
                               Accept
                             </button>
@@ -1566,7 +1566,7 @@ export function FounderWorkspace({
                                 });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold"
+                              className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold"
                             >
                               Reschedule
                             </button>
@@ -1576,7 +1576,7 @@ export function FounderWorkspace({
                                 await api.respondMeetingFounder(m.id, { status: 'Declined' });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#737373]"
+                              className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#4E5258]"
                             >
                               Decline
                             </button>
@@ -1592,23 +1592,23 @@ export function FounderWorkspace({
               {activeTab === 'offers' && (
                 <div className="space-y-4">
                   {offers.length === 0 ? (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 text-sm text-[#737373]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-6 text-sm text-[#4E5258]">
                       No investment offer letters received yet.
                     </div>
                   ) : (
                     offers.map((o) => (
-                      <div key={o.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={o.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="font-bold text-[#16140F]">
+                            <p className="font-bold text-[#0E1012]">
                               {o.investor_org || o.investor_name} — {o.currency} {o.proposed_amount} (
                               {o.instrument_type})
                             </p>
-                            <p className="text-xs text-[#737373]">
+                            <p className="text-xs text-[#4E5258]">
                               Status: <strong>{o.status}</strong> · Expires {o.expiry_date} ·
                               Investor Contact: {o.investor_email}
                             </p>
-                            <p className="mt-2 text-sm text-[#16140F]/80">{o.terms_and_conditions}</p>
+                            <p className="mt-2 text-sm text-[#0E1012]/80">{o.terms_and_conditions}</p>
                           </div>
                           <div className="flex gap-2">
                             <button
@@ -1616,7 +1616,7 @@ export function FounderWorkspace({
                               onClick={() =>
                                 setPreviewOfferId((p) => (p === o.id ? null : o.id))
                               }
-                              className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold"
+                              className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold"
                             >
                               {previewOfferId === o.id ? 'Hide PDF' : 'Preview PDF'}
                             </button>
@@ -1624,7 +1624,7 @@ export function FounderWorkspace({
                               href={api.getOfferPdfUrl(o.id)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-lg border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-semibold"
+                              className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-1.5 text-xs font-semibold"
                             >
                               Download PDF
                             </a>
@@ -1635,19 +1635,19 @@ export function FounderWorkspace({
                           <iframe
                             title={`Offer PDF Preview ${o.id}`}
                             src={api.getOfferPdfUrl(o.id, true)}
-                            className="mt-4 h-[420px] w-full rounded-lg border border-[#EAEAEA]"
+                            className="mt-4 h-[420px] w-full rounded-lg border border-[#DCDCD4]"
                           />
                         )}
 
                         {o.history?.length > 0 && (
-                          <div className="mt-3 text-[11px] text-[#737373]">
+                          <div className="mt-3 text-[11px] text-[#4E5258]">
                             History:{' '}
                             {o.history.map((h) => `${h.status} (${h.created_at.slice(0, 10)})`).join(' → ')}
                           </div>
                         )}
 
                         {!['Accepted', 'Declined', 'Withdrawn', 'Expired'].includes(o.status) && (
-                          <div className="mt-4 border-t border-[#EAEAEA] pt-3">
+                          <div className="mt-4 border-t border-[#DCDCD4] pt-3">
                             {acceptingOfferId === o.id ? (
                               <form
                                 onSubmit={async (e) => {
@@ -1661,9 +1661,9 @@ export function FounderWorkspace({
                                   await loadWorkspace();
                                   notifyUser('Offer proposal accepted.');
                                 }}
-                                className="space-y-2.5 rounded-lg bg-[#FAFAF8] p-3"
+                                className="space-y-2.5 rounded-lg bg-[#F4F4F0] p-3"
                               >
-                                <p className="text-xs font-semibold text-[#16140F]">
+                                <p className="text-xs font-semibold text-[#0E1012]">
                                   Confirm Acceptance (Non-Binding Proposal Sign-off)
                                 </p>
                                 <input
@@ -1672,26 +1672,26 @@ export function FounderWorkspace({
                                   value={founderSignature}
                                   onChange={(e) => setFounderSignature(e.target.value)}
                                   placeholder="Type your full name to confirm"
-                                  className="w-full rounded border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs"
+                                  className="w-full rounded border border-[#DCDCD4] bg-white px-3 py-1.5 text-xs"
                                 />
                                 <input
                                   type="text"
                                   value={offerResponseNote}
                                   onChange={(e) => setOfferResponseNote(e.target.value)}
                                   placeholder="Optional acceptance note"
-                                  className="w-full rounded border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs"
+                                  className="w-full rounded border border-[#DCDCD4] bg-white px-3 py-1.5 text-xs"
                                 />
                                 <div className="flex gap-2">
                                   <button
                                     type="submit"
-                                    className="rounded bg-[#138808] px-3.5 py-1.5 text-xs font-semibold text-white"
+                                    className="rounded bg-[#2F3CC8] px-3.5 py-1.5 text-xs font-semibold text-white"
                                   >
                                     Confirm Acceptance
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setAcceptingOfferId(null)}
-                                    className="text-xs text-[#737373]"
+                                    className="text-xs text-[#4E5258]"
                                   >
                                     Cancel
                                   </button>
@@ -1702,7 +1702,7 @@ export function FounderWorkspace({
                                 <button
                                   type="button"
                                   onClick={() => setAcceptingOfferId(o.id)}
-                                  className="rounded-lg bg-[#138808] px-3.5 py-1.5 text-xs font-semibold text-white"
+                                  className="rounded-lg bg-[#2F3CC8] px-3.5 py-1.5 text-xs font-semibold text-white"
                                 >
                                   Accept Proposal
                                 </button>
@@ -1712,7 +1712,7 @@ export function FounderWorkspace({
                                     await api.respondOfferFounder(o.id, { action: 'decline' });
                                     await loadWorkspace();
                                   }}
-                                  className="rounded-lg border border-[#EAEAEA] px-3.5 py-1.5 text-xs font-semibold text-[#737373]"
+                                  className="rounded-lg border border-[#DCDCD4] px-3.5 py-1.5 text-xs font-semibold text-[#4E5258]"
                                 >
                                   Decline
                                 </button>
@@ -1726,7 +1726,7 @@ export function FounderWorkspace({
                                     await loadWorkspace();
                                     notifyUser('Clarification request sent.');
                                   }}
-                                  className="rounded-lg border border-[#EAEAEA] px-3.5 py-1.5 text-xs font-semibold"
+                                  className="rounded-lg border border-[#DCDCD4] px-3.5 py-1.5 text-xs font-semibold"
                                 >
                                   Request Clarification
                                 </button>
@@ -1743,13 +1743,13 @@ export function FounderWorkspace({
               {/* J. DOCUMENTS */}
               {activeTab === 'documents' && (
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                    <h3 className="font-serif text-xl text-[#16140F]">Upload Private Document</h3>
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                    <h3 className="font-serif text-xl text-[#0E1012]">Upload Private Document</h3>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <select
                         value={uploadCat}
                         onChange={(e) => setUploadCat(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs font-medium"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs font-medium"
                       >
                         {DOCUMENT_CATEGORIES.map((c) => (
                           <option key={c.value} value={c.value}>
@@ -1757,7 +1757,7 @@ export function FounderWorkspace({
                           </option>
                         ))}
                       </select>
-                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]">
                         <Upload className="h-3.5 w-3.5" />
                         <span>Select &amp; Upload File</span>
                         <input
@@ -1772,17 +1772,17 @@ export function FounderWorkspace({
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                    <h3 className="font-serif text-xl text-[#16140F]">Private Document Vault</h3>
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                    <h3 className="font-serif text-xl text-[#0E1012]">Private Document Vault</h3>
                     {documents.length === 0 ? (
-                      <p className="mt-2 text-sm text-[#737373]">No documents uploaded yet.</p>
+                      <p className="mt-2 text-sm text-[#4E5258]">No documents uploaded yet.</p>
                     ) : (
-                      <ul className="mt-3 divide-y divide-[#EAEAEA]">
+                      <ul className="mt-3 divide-y divide-[#DCDCD4]">
                         {documents.map((d) => (
                           <li key={d.id} className="flex items-center justify-between py-2.5 text-sm">
                             <div>
-                              <p className="font-semibold text-[#16140F]">{d.original_name}</p>
-                              <p className="text-xs text-[#737373]">
+                              <p className="font-semibold text-[#0E1012]">{d.original_name}</p>
+                              <p className="text-xs text-[#4E5258]">
                                 {d.category} · {Math.round(d.size_bytes / 1024)} KB · Private RBAC
                               </p>
                             </div>
@@ -1790,7 +1790,7 @@ export function FounderWorkspace({
                               href={api.getDocumentUrl(d.id)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                              className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                             >
                               Open Securely
                             </a>

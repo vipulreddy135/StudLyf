@@ -29,12 +29,12 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#16140F]">
-      <header className="sticky top-0 z-30 border-b border-[#EAEAEA] bg-white px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E1012]">
+      <header className="sticky top-0 z-30 border-b border-[#DCDCD4] bg-white px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-3">
             <BrandLogo />
-            <span className="rounded-full bg-[#281058] px-2.5 py-0.5 text-xs font-semibold text-white">
+            <span className="rounded-full bg-[#2F3CC8] px-2.5 py-0.5 text-xs font-semibold text-white">
               Admin &amp; Verification Console
             </span>
           </div>
@@ -42,7 +42,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
             <button
               type="button"
               onClick={onCloseWorkspace}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Public Platform</span>
@@ -50,7 +50,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#737373]"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[#4E5258]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -61,7 +61,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
         {feedback && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#138808]/30 bg-[#138808]/10 p-3 text-xs font-semibold text-[#0f6806]">
+          <div className="flex items-center gap-2 rounded-xl border border-[#2F3CC8]/30 bg-[#2F3CC8]/10 p-3 text-xs font-semibold text-[#2530A8]">
             <CheckCircle2 className="h-4 w-4" />
             <span>{feedback}</span>
           </div>
@@ -80,7 +80,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold ${
-                tab === t.id ? 'bg-[#281058] text-white' : 'border border-[#EAEAEA] bg-white hover:border-[#281058]/35'
+                tab === t.id ? 'bg-[#2F3CC8] text-white' : 'border border-[#DCDCD4] bg-white hover:border-[#2F3CC8]/35'
               }`}
             >
               {t.label}
@@ -89,7 +89,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
         </div>
 
         {loading ? (
-          <p className="text-sm text-[#737373]">Loading admin overview...</p>
+          <p className="text-sm text-[#4E5258]">Loading admin overview...</p>
         ) : (
           <>
             {tab === 'startups' && (
@@ -97,13 +97,13 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                 {(data?.startups || []).map((st) => (
                   <div
                     key={st.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCDCD4] bg-white p-4"
                   >
                     <div>
-                      <p className="font-bold text-[#16140F]">
+                      <p className="font-bold text-[#0E1012]">
                         {st.name} ({st.verificationStatus})
                       </p>
-                      <p className="text-xs text-[#737373]">
+                      <p className="text-xs text-[#4E5258]">
                         {st.industry} · {st.location} · Source: {st.sourceName}
                       </p>
                     </div>
@@ -115,7 +115,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                           await load();
                           notify(`${st.name} verified.`);
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#138808] px-3 py-1.5 text-xs font-semibold text-white"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
                       >
                         <ShieldCheck className="h-3.5 w-3.5" />
                         <span>Verify</span>
@@ -126,7 +126,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                           await api.verifyStartupAdmin(st.id, 'Rejected', 'Rejected by admin');
                           await load();
                         }}
-                        className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#737373]"
+                        className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#4E5258]"
                       >
                         Reject
                       </button>
@@ -141,13 +141,13 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                 {(data?.investors || []).map((inv) => (
                   <div
                     key={inv.id}
-                    className="flex items-center justify-between rounded-xl border border-[#EAEAEA] bg-white p-4"
+                    className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-white p-4"
                   >
                     <div>
                       <p className="font-bold">
                         {inv.organization || inv.full_name} ({inv.investor_type})
                       </p>
-                      <p className="text-xs text-[#737373]">{inv.email}</p>
+                      <p className="text-xs text-[#4E5258]">{inv.email}</p>
                     </div>
                     <button
                       type="button"
@@ -155,7 +155,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                         await api.verifyInvestorAdmin(inv.id, !inv.is_verified);
                         await load();
                       }}
-                      className="rounded-lg bg-[#16140F] px-3 py-1.5 text-xs font-semibold text-white"
+                      className="rounded-lg bg-[#0E1012] px-3 py-1.5 text-xs font-semibold text-white"
                     >
                       {inv.is_verified ? 'Unverify' : 'Verify Investor'}
                     </button>
@@ -166,13 +166,13 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
 
             {tab === 'sources' && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                   <h3 className="font-serif text-xl">Registered Public Data Sources</h3>
                   <ul className="mt-3 space-y-2 text-xs">
                     {(data?.dataSources || []).map((src) => (
-                      <li key={src.id} className="rounded bg-[#FAFAF8] p-3">
+                      <li key={src.id} className="rounded bg-[#F4F4F0] p-3">
                         <strong>{src.source_name}</strong> ({src.provenance_type}) — {src.source_url}
-                        <p className="text-[#737373]">Limitations: {src.limitations}</p>
+                        <p className="text-[#4E5258]">Limitations: {src.limitations}</p>
                       </li>
                     ))}
                   </ul>
@@ -182,9 +182,9 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
 
             {tab === 'email' && (
               <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#EAEAEA] bg-white p-5 sm:grid-cols-3 text-xs">
+                <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#DCDCD4] bg-white p-5 sm:grid-cols-3 text-xs">
                   <div>
-                    <p className="font-semibold uppercase text-[#737373]">Email Provider</p>
+                    <p className="font-semibold uppercase text-[#4E5258]">Email Provider</p>
                     <p className="mt-1 font-bold">
                       {data?.integrations?.email?.configured
                         ? `Configured (${data.integrations.email.provider})`
@@ -192,7 +192,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                     </p>
                   </div>
                   <div>
-                    <p className="font-semibold uppercase text-[#737373]">STUDYLF AI</p>
+                    <p className="font-semibold uppercase text-[#4E5258]">STUDYLF AI</p>
                     <p className="mt-1 font-bold">
                       {data?.integrations?.ai?.configured
                         ? `Configured (${data.integrations.ai.provider})`
@@ -200,26 +200,26 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                     </p>
                   </div>
                   <div>
-                    <p className="font-semibold uppercase text-[#737373]">Google Calendar</p>
+                    <p className="font-semibold uppercase text-[#4E5258]">Google Calendar</p>
                     <p className="mt-1 font-bold">
                       {data?.integrations?.calendar?.configured ? 'Configured' : 'Not Configured'}
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                   <h3 className="font-serif text-xl">Email Delivery Logs</h3>
                   {(data?.emailLogs || []).length === 0 ? (
-                    <p className="mt-2 text-sm text-[#737373]">No email delivery logs yet.</p>
+                    <p className="mt-2 text-sm text-[#4E5258]">No email delivery logs yet.</p>
                   ) : (
-                    <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+                    <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
                       {data.emailLogs.map((log) => (
                         <li key={log.id} className="flex items-center justify-between py-2.5">
                           <div>
                             <p className="font-semibold">
                               {log.subject} → {log.recipient_email}
                             </p>
-                            <p className="text-[#737373]">
+                            <p className="text-[#4E5258]">
                               Status: <strong>{log.status}</strong> · Attempts: {log.attempt_count}{' '}
                               {log.error_message ? `· ${log.error_message}` : ''}
                             </p>
@@ -231,7 +231,7 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
                                 await api.retryEmailAdmin(log.id);
                                 await load();
                               }}
-                              className="inline-flex items-center gap-1 rounded border border-[#EAEAEA] px-2.5 py-1 font-semibold"
+                              className="inline-flex items-center gap-1 rounded border border-[#DCDCD4] px-2.5 py-1 font-semibold"
                             >
                               <RefreshCw className="h-3 w-3" />
                               <span>Retry</span>
@@ -246,9 +246,9 @@ export function AdminWorkspace({ user, onCloseWorkspace, onSignOut }) {
             )}
 
             {tab === 'audit' && (
-              <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+              <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                 <h3 className="font-serif text-xl">System Audit Logs</h3>
-                <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+                <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
                   {(data?.auditLogs || []).map((a) => (
                     <li key={a.id} className="py-2">
                       <strong>{a.action}</strong> ({a.actor_role}) · {a.target_type}:{a.target_id} ·{' '}

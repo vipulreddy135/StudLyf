@@ -1,18 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
 import { InteractiveIndiaMap } from './InteractiveIndiaMap';
 
-const HEADLINE_WORDS = ['Building', 'a', 'Startup', 'is', 'hard.'];
+const HEADLINE_WORDS = ['Building', 'a', 'Startup', 'is'];
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
 /**
- * Full-screen split Hero:
- * - Top-left: STUDLYF brand mark with orange dot linking to home
- * - Left (~55% desktop): Large interactive India map (80-88svh)
- * - Right (~45% desktop): Unboxed, sequentially animated editorial typography
- * - Bottom-center (~32px): Animated Scroll button to next section
+ * Architectural Split-Screen Hero (Althor + Mind Wave + Aurelia synthesis):
+ * - Stone alabaster canvas (#F4F4F0) with subtle dashed architectural framing
+ * - Left (~55%): Interactive India Map centerpiece with single cobalt accent (#3B49DF)
+ * - Right (~45%): Instrument Serif display headline + Inter Tight body + mono eyebrow
  */
 export const Hero = React.forwardRef(function Hero(
   {
@@ -31,49 +29,41 @@ export const Hero = React.forwardRef(function Hero(
 ) {
   const shouldReduceMotion = useReducedMotion();
 
-  const handleScrollNext = () => {
-    const nextEl =
-      document.querySelector('[aria-label="India Startup Ecosystem Editorial Banner"]') ||
-      document.getElementById('ecosystem') ||
-      document.querySelector('[data-nav-section="ecosystem"]');
-    if (nextEl) {
-      nextEl.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({
-        top: window.innerHeight,
-        behavior: shouldReduceMotion ? 'auto' : 'smooth',
-      });
-    }
-  };
   return (
     <section
       id="top"
       ref={ref}
       aria-label="India Startup Network & Interactive Map"
-      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[var(--bg)] px-[clamp(24px,5vw,80px)] pt-18 pb-22 lg:py-8"
+      className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden border-b border-dashed border-[var(--border)] bg-[var(--bg)] px-[clamp(24px,5vw,80px)] pt-20 pb-24 lg:py-8"
     >
-      {/* Top Bar: Left STUDLYF Brand Mark, Right Restrained Auth/Workspace Actions */}
+      {/* Subtle architectural outer frame lines (desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-[clamp(24px,5vw,80px)] left-[clamp(24px,5vw,80px)] mx-auto hidden max-w-[1600px] border-x border-dashed border-[var(--border)]/80 lg:block"
+      />
+
+      {/* Top Bar: Left STUDLYF Brand Mark, Right Pill Actions */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={shouldReduceMotion ? undefined : { opacity: 1 }}
         transition={{ duration: 0.45, delay: 0.02, ease: EASE_OUT_EXPO }}
-        className="absolute top-6 right-[clamp(24px,5vw,80px)] left-[clamp(24px,5vw,80px)] z-30 flex items-center justify-between sm:top-7"
+        className="absolute top-6 right-[clamp(24px,5vw,80px)] left-[clamp(24px,5vw,80px)] z-30 mx-auto flex max-w-[1600px] items-center justify-between sm:top-7 lg:px-6"
       >
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' })}
-          className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold tracking-[0.2em] text-[var(--text-ink)] uppercase transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="inline-flex items-center gap-2 font-mono text-[14px] font-medium tracking-[0.22em] text-[var(--text)] uppercase transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <span>STUDLYF</span>
           <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           {userSession ? (
             <button
               type="button"
               onClick={onOpenWorkspace}
-              className="studylf-btn-primary rounded-full px-3.5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs"
+              className="studylf-btn-primary px-4 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:text-[13px]"
             >
               Open Workspace
             </button>
@@ -82,14 +72,14 @@ export const Hero = React.forwardRef(function Hero(
               <button
                 type="button"
                 onClick={() => onOpenAuth?.('login')}
-                className="studylf-btn-secondary rounded-full px-3.5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.08em] uppercase sm:text-xs"
+                className="studylf-btn-secondary px-4 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:text-[13px]"
               >
                 Sign In
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth?.('founder')}
-                className="studylf-btn-primary hidden rounded-full px-3.5 py-1.5 font-sans text-[11px] font-semibold tracking-[0.08em] uppercase sm:inline-flex sm:text-xs"
+                className="studylf-btn-primary hidden px-4 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:inline-flex sm:text-[13px]"
               >
                 Join Network
               </button>
@@ -98,11 +88,21 @@ export const Hero = React.forwardRef(function Hero(
         </div>
       </motion.div>
 
-      {/* Main Split Container (~1600px max width) */}
-      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[55fr_45fr] lg:gap-12">
-        {/* LEFT (~55% desktop, stacked below text on mobile/tablet): Large India Map */}
+      {/* Main Split Container */}
+      <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[54fr_46fr] lg:gap-12 lg:px-6">
+        {/* LEFT (~54% desktop, stacked below text on mobile): India Map Artwork */}
         <div className="order-2 flex w-full items-center justify-center lg:order-1 lg:min-h-[82svh]">
-          <div className="flex w-full items-center justify-center lg:h-[85svh] lg:max-h-[88svh]">
+          <div className="relative flex w-full items-center justify-center lg:h-[84svh] lg:max-h-[86svh]">
+            {/* Subtle architectural orbital rings behind the map */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 500 500"
+              className="pointer-events-none absolute h-[88%] w-[88%] text-[var(--border)] opacity-70"
+            >
+              <circle cx="250" cy="250" r="180" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 5" />
+              <circle cx="250" cy="250" r="235" fill="none" stroke="currentColor" strokeWidth="0.7" />
+            </svg>
+
             <InteractiveIndiaMap
               startups={startups}
               savedIds={savedIds}
@@ -116,20 +116,19 @@ export const Hero = React.forwardRef(function Hero(
           </div>
         </div>
 
-        {/* RIGHT (~45% desktop, stacked above map on mobile/tablet): Unboxed Animated Typography */}
+        {/* RIGHT (~46% desktop, stacked above map on mobile): Unboxed Editorial Typography */}
         <div className="order-1 w-full lg:order-2">
-          {/* 4. Eyebrow: slides up and fades in */}
           <motion.span
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.2, ease: EASE_OUT_EXPO }}
-            className="studylf-eyebrow"
+            transition={{ duration: 0.42, delay: 0.16, ease: EASE_OUT_EXPO }}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.18em] text-[var(--text)] uppercase"
           >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
             INDIA STARTUP NETWORK
           </motion.span>
 
-          {/* 5. Main Headline: word-by-word masked reveal */}
-          <h1 className="mt-4 font-serif text-[clamp(2.8rem,6.2vw,6.2rem)] leading-none tracking-[-0.02em] text-[var(--text)]">
+          <h1 className="mt-5 font-serif text-[clamp(3rem,5.8vw,5.75rem)] leading-[0.98] tracking-[-0.025em] text-[var(--text)]">
             {HEADLINE_WORDS.map((word, idx) => (
               <React.Fragment key={`${word}-${idx}`}>
                 <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
@@ -138,75 +137,63 @@ export const Hero = React.forwardRef(function Hero(
                     animate={shouldReduceMotion ? undefined : { y: '0%', opacity: 1 }}
                     transition={{
                       duration: 0.5,
-                      delay: shouldReduceMotion ? 0 : 0.34 + idx * 0.07,
+                      delay: shouldReduceMotion ? 0 : 0.28 + idx * 0.065,
                       ease: EASE_OUT_EXPO,
                     }}
                     className="inline-block"
                   >
                     {word}
                   </motion.span>
-                </span>
-                {idx < HEADLINE_WORDS.length - 1 ? ' ' : ''}
+                </span>{' '}
               </React.Fragment>
             ))}
+            <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
+              <motion.span
+                initial={shouldReduceMotion ? false : { y: '110%', opacity: 0 }}
+                animate={shouldReduceMotion ? undefined : { y: '0%', opacity: 1 }}
+                transition={{
+                  duration: 0.5,
+                  delay: shouldReduceMotion ? 0 : 0.54,
+                  ease: EASE_OUT_EXPO,
+                }}
+                className="inline-block italic text-[var(--accent)]"
+              >
+                hard.
+              </motion.span>
+            </span>
           </h1>
 
-          {/* 6. Orange bar grows downward, then subheading slides in */}
+          {/* Supporting Headline with Cobalt Bar */}
           <div className="relative mt-6 flex items-stretch pl-4 sm:mt-7 sm:pl-5">
             <motion.span
               aria-hidden="true"
               initial={shouldReduceMotion ? false : { scaleY: 0 }}
               animate={shouldReduceMotion ? undefined : { scaleY: 1 }}
-              transition={{ duration: 0.38, delay: 0.85, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.38, delay: 0.72, ease: EASE_OUT_EXPO }}
               style={{ transformOrigin: 'top' }}
-              className="absolute top-0 bottom-0 left-0 w-[3px] rounded-full bg-[var(--accent)]"
+              className="absolute top-0 bottom-0 left-0 w-[2.5px] rounded-full bg-[var(--accent)]"
             />
             <motion.p
               initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
               animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
-              transition={{ duration: 0.45, delay: 1.0, ease: EASE_OUT_EXPO }}
-              className="font-serif text-[clamp(1.5rem,2.1vw,1.95rem)] leading-[1.28] text-[var(--text)]"
+              transition={{ duration: 0.45, delay: 0.86, ease: EASE_OUT_EXPO }}
+              className="font-serif text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.25] text-[var(--text)]"
             >
               Finding the right opportunities shouldn&apos;t be.
             </motion.p>
           </div>
 
-          {/* 7. Body text fades up */}
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 1.24, ease: EASE_OUT_EXPO }}
-            className="mt-4 max-w-lg font-sans text-[15.5px] leading-[1.68] text-[var(--text-muted)] sm:text-[17px]"
+            transition={{ duration: 0.45, delay: 1.06, ease: EASE_OUT_EXPO }}
+            className="mt-4 max-w-lg font-sans text-[16px] leading-[1.68] text-[var(--text-muted)] sm:text-[17px]"
           >
             STUDLYF connects Indian founders, angel and institutional investors, and official grant
             programmes through evidence-backed profiles and permission-controlled fundraising workflows.
           </motion.p>
         </div>
       </div>
-
-      {/* Centered Scroll Button (~32px from bottom) */}
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-        animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, delay: 1.48, ease: EASE_OUT_EXPO }}
-        className="absolute inset-x-0 bottom-8 z-20 flex justify-center"
-      >
-        <button
-          type="button"
-          onClick={handleScrollNext}
-          aria-label="Scroll to next section"
-          className="group inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-4 py-2 font-mono text-[11px] font-medium tracking-[0.14em] text-[var(--text-ink)] uppercase shadow-sm backdrop-blur-md transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-dark)] hover:text-[var(--text-on-dark)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-        >
-          <span>Scroll</span>
-          <motion.span
-            animate={shouldReduceMotion ? undefined : { y: [0, 3.5, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex"
-          >
-            <ArrowDown className="h-3.5 w-3.5 text-[var(--accent)]" />
-          </motion.span>
-        </button>
-      </motion.div>
     </section>
   );
 });

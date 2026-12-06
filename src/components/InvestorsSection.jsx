@@ -55,7 +55,7 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
   return (
     <section
       data-nav-section="investors"
-      className="studylf-section bg-[var(--bg)]"
+      className="studylf-section-dark"
     >
       <div className="studylf-container">
         {/* Alternating Split Row 2 (Reversed): Text LEFT, Image RIGHT */}
@@ -69,28 +69,28 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
           >
             <span
               id="investors"
-              className="studylf-section-anchor studylf-eyebrow"
+              className="studylf-section-anchor inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.18em] text-[var(--accent)] uppercase"
             >
               For Investors
             </span>
-            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.12] text-[var(--text)]">
+            <h2 className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.12] text-[var(--text-on-dark)]">
               High-Signal Deal Flow Across India.
             </h2>
-            <p className="mt-3.5 font-sans text-[16px] leading-[1.68] text-[var(--text-muted)]">
+            <p className="mt-3.5 font-sans text-[16px] leading-[1.68] text-[var(--muted-on-dark)]">
               Built for angel investors, syndicates, family offices, and venture capital funds backing
               India&apos;s next generation of category-defining builders.
             </p>
           </motion.div>
 
-          <div className="studylf-image-frame order-1 lg:order-2 lg:col-span-6">
-            {/* PLACEHOLDER IMAGE: Replace with investor pitch review / venture partner briefing photography */}
+          <div className="overflow-hidden rounded-2xl border border-[var(--border-on-dark)] bg-[var(--bg-dark)] shadow-sm order-1 lg:order-2 lg:col-span-6">
+            {/* PLACEHOLDER IMAGE: Replace with investor pitch review / venture partner briefing photography (1200x900px) */}
             <img
               src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80"
               srcSet="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=75 600w, https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80 1200w"
               sizes="(max-width: 1024px) 100vw, 50vw"
               alt="Angel investors and venture partners reviewing early-stage startup deal flow"
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+              className="studylf-photo aspect-[4/3] w-full transition-transform duration-500 hover:scale-[1.03]"
             />
           </div>
         </div>
@@ -110,15 +110,15 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
                   delay: shouldReduceMotion ? 0 : index * 0.06,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex h-full min-h-[204px] flex-col rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-6 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-[#E87048]/60 hover:shadow-md"
+                className="group flex h-full min-h-[204px] flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-md"
               >
-                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E87048]/20 bg-[#FFF5F0] text-[#E87048] transition-colors duration-200 group-hover:bg-[#E87048] group-hover:text-white">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--bg-dark)] group-hover:text-[var(--text-on-dark)]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 font-sans text-[15.5px] font-bold text-[#171717]">
+                <h3 className="mt-4 font-sans text-[16px] font-bold text-[var(--text)]">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#737373]">
+                <p className="mt-2 font-sans text-[14.5px] leading-[1.6] text-[var(--text-muted)]">
                   {feature.description}
                 </p>
               </motion.article>
@@ -132,40 +132,40 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#EAEAEA] bg-[#FFFFFF] p-6 shadow-2xs lg:grid-cols-12"
+          className="mt-8 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xs lg:grid-cols-12"
         >
           <div className="lg:col-span-8">
-            <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
-                <Bookmark className="h-4 w-4 text-[#E87048]" />
-                <span className="text-[14px] font-semibold text-[#171717]">
+                <Bookmark className="h-4 w-4 text-[var(--accent)]" />
+                <span className="font-sans text-[14.5px] font-semibold text-[var(--text)]">
                   Saved Startups Watchlist
                 </span>
               </div>
-              <span className="rounded-full bg-[#FFF5F0] px-2.5 py-0.5 text-xs font-semibold text-[#E87048] tabular-nums">
+              <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--text)] tabular-nums">
                 {savedStartups.length} saved
               </span>
             </div>
 
             {savedStartups.length === 0 ? (
-              <p className="mt-3 text-[13.5px] leading-relaxed text-[#737373]">
+              <p className="mt-3 font-sans text-[14px] leading-relaxed text-[var(--text-muted)]">
                 Shortlist high-signal startups in the Investor Portal to track them here for
                 diligence and founder outreach.
               </p>
             ) : (
-              <ul className="mt-2 divide-y divide-[#EAEAEA]">
+              <ul className="mt-2 divide-y divide-[var(--border)]">
                 {savedStartups.slice(0, 3).map((item) => (
                   <li key={item.id} className="flex items-center justify-between py-2.5">
                     <div>
-                      <p className="text-[14px] font-semibold text-[#171717]">{item.name}</p>
-                      <p className="text-[12px] text-[#737373]">
+                      <p className="font-sans text-[14.5px] font-semibold text-[var(--text)]">{item.name}</p>
+                      <p className="font-sans text-[13px] text-[var(--text-muted)]">
                         {item.category} · {item.stage} · {item.location}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onViewDetails(item)}
-                      className="text-[12.5px] font-semibold text-[#E87048] transition-colors hover:text-[#D85C34] hover:underline"
+                      className="font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--accent-text)] uppercase hover:underline"
                     >
                       Profile
                     </button>
@@ -179,7 +179,7 @@ export function InvestorsSection({ savedStartups = [], onViewDetails, onJoinInve
             <button
               type="button"
               onClick={onJoinInvestor}
-              className="studylf-btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-[14.5px] font-semibold lg:w-auto"
+              className="studylf-btn-accent group inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 font-sans text-[14.5px] font-semibold lg:w-auto"
             >
               <span>Discover Investment Opportunities</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

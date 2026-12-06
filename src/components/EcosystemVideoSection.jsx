@@ -81,18 +81,18 @@ export function EcosystemVideoSection({
       id="who-we-are"
       data-nav-section="who-we-are"
       aria-label="STUDYLF Ecosystem Proof and Video"
-      className="overflow-x-clip border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-24 lg:py-28"
+      className="studylf-section overflow-x-clip bg-[var(--bg)]"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
+      <div className="studylf-container">
         {/* ONE SINGLE CONTINUOUS OUTER ROUNDED FRAME containing both stats and video */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
           animate={isInView || shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-[26px] border-[1.5px] border-[#BFBDB5] bg-[#FFFFFF] px-5 pt-7 pb-10 sm:rounded-[34px] sm:px-10 sm:pt-10 sm:pb-14 lg:px-14 lg:pt-12 lg:pb-16"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 pt-7 pb-10 sm:rounded-3xl sm:px-10 sm:pt-10 sm:pb-14 lg:px-14 lg:pt-12 lg:pb-16"
         >
           {/* Top horizontal framing line inside the outer frame */}
-          <div aria-hidden="true" className="h-[1.5px] w-full bg-[#D5D3CB]" />
+          <div aria-hidden="true" className="h-[1px] w-full bg-[var(--border)]" />
 
           {/* TOP: 4 Horizontally Distributed Statistics (no cards/boxes) */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-7 py-7 sm:py-9 md:grid-cols-4 md:gap-y-0 lg:py-10">
@@ -108,7 +108,7 @@ export function EcosystemVideoSection({
                 }}
                 className="flex flex-col items-center text-center md:items-start md:pl-4 md:text-left lg:pl-6"
               >
-                <p className="font-sans text-[34px] leading-none font-bold tracking-[-0.03em] text-[#16140F] sm:text-[42px] lg:text-[50px]">
+                <p className="studylf-stat text-[var(--text)]">
                   <AnimatedStatValue
                     value={item.value}
                     suffix={item.suffix}
@@ -117,7 +117,7 @@ export function EcosystemVideoSection({
                     reduceMotion={Boolean(shouldReduceMotion)}
                   />
                 </p>
-                <p className="mt-2 font-sans text-[11px] font-semibold tracking-[0.16em] text-[#737373] uppercase sm:text-[12px]">
+                <p className="mt-2 font-mono text-[11px] font-medium tracking-[0.16em] text-[var(--text-muted)] uppercase sm:text-[12px]">
                   {item.label}
                 </p>
               </motion.div>
@@ -128,7 +128,7 @@ export function EcosystemVideoSection({
           <div className="md:flex md:items-start">
             <div
               aria-hidden="true"
-              className="hidden h-[1.5px] flex-1 bg-[#D5D3CB] md:mr-4 md:block"
+              className="hidden h-[1px] flex-1 bg-[var(--border)] md:mr-4 md:block"
             />
 
             <motion.div

@@ -352,20 +352,20 @@ export function FounderPage({
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28 }}
-      className="bg-[var(--bg)] text-[var(--text)]"
+      className="bg-[var(--bg)] pb-24 text-[var(--text)]"
     >
       {/* 2. Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-22">
+      <section className="relative overflow-hidden border-b border-[#DCDCD4] bg-[#FFFFFF] py-16 sm:py-22">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E87048]/30 bg-[#FFF5F0] px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#E87048] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B49DF]/30 bg-[#EEF0FC] px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#3B49DF] uppercase">
               <Rocket className="h-3.5 w-3.5" />
               STUDYLF For Founders
             </span>
-            <h1 className="mt-4 font-serif text-[34px] leading-[1.12] text-[#000000] sm:text-[44px]">
+            <h1 className="mt-4 font-serif text-[34px] leading-[1.12] text-[#0E1012] sm:text-[44px]">
               Turn Your Startup Vision Into Reality.
             </h1>
-            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[#737373]">
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[#4E5258]">
               Build connections, discover funding opportunities, find expert mentors, and get the
               resources you need to grow your startup.
             </p>
@@ -374,7 +374,7 @@ export function FounderPage({
               <button
                 type="button"
                 onClick={() => scrollToEl('founder-investors')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E87048] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-[#D85C34] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#281058]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-[#2F3CC8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F3CC8]"
               >
                 <span>Discover Investors</span>
                 <ArrowRight className="h-4 w-4" />
@@ -389,7 +389,7 @@ export function FounderPage({
               <button
                 type="button"
                 onClick={() => scrollToEl('founder-registration')}
-                className="rounded-lg border border-[#EAEAEA] bg-white px-4.5 py-2.5 text-[14.5px] font-medium text-[#16140F] transition-colors hover:border-[#E87048] hover:text-[#281058]"
+                className="rounded-lg border border-[#DCDCD4] bg-white px-4.5 py-2.5 text-[14.5px] font-medium text-[#0E1012] transition-colors hover:border-[#3B49DF] hover:text-[#2F3CC8]"
               >
                 Create Startup Profile
               </button>
@@ -398,32 +398,32 @@ export function FounderPage({
 
           {/* Animated Founder Dashboard Illustration */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#EAEAEA] bg-white p-5 shadow-[0_18px_48px_-22px_rgba(40,16,88,0.18)] sm:p-6">
-              <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3.5">
+            <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-[0_18px_48px_-22px_rgba(59,73,223,0.18)] sm:p-6">
+              <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3.5">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.1em] text-[#737373] uppercase">
+                  <p className="text-xs font-semibold tracking-[0.1em] text-[#4E5258] uppercase">
                     Founder Readiness Hub
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#16140F]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#0E1012]">
                     Fundraising, Grants & Mentorship Progress
                   </p>
                 </div>
-                <span className="rounded-full bg-[#FFF5F0] px-2.5 py-1 text-[11px] font-semibold text-[#E87048]">
+                <span className="rounded-full bg-[#EEF0FC] px-2.5 py-1 text-[11px] font-semibold text-[#3B49DF]">
                   {completionPct}% Ready
                 </span>
               </div>
 
               <div className="mt-4">
                 <div className="flex justify-between text-xs">
-                  <span className="font-medium text-[#16140F]">Startup Profile Completion</span>
-                  <span className="font-semibold text-[#281058]">{completionPct}%</span>
+                  <span className="font-medium text-[#0E1012]">Startup Profile Completion</span>
+                  <span className="font-semibold text-[#2F3CC8]">{completionPct}%</span>
                 </div>
-                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#F5F5F0]">
+                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#F4F4F0]">
                   <motion.div
                     initial={shouldReduceMotion ? { width: `${completionPct}%` } : { width: 0 }}
                     animate={{ width: `${completionPct}%` }}
                     transition={{ duration: 0.65 }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#281058] via-[#D83290] to-[#E87048]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#2F3CC8] via-[#3B49DF] to-[#3B49DF]"
                   />
                 </div>
               </div>
@@ -436,12 +436,12 @@ export function FounderPage({
                 ].map((tile) => (
                   <div
                     key={tile.label}
-                    className="rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-center"
+                    className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-center"
                   >
-                    <div className="font-serif text-xl text-[#16140F]">
+                    <div className="font-serif text-xl text-[#0E1012]">
                       <AnimatedCounter value={tile.value} />
                     </div>
-                    <p className="mt-0.5 text-[11px] font-medium text-[#737373]">{tile.label}</p>
+                    <p className="mt-0.5 text-[11px] font-medium text-[#4E5258]">{tile.label}</p>
                   </div>
                 ))}
               </div>
@@ -451,7 +451,7 @@ export function FounderPage({
       </section>
 
       {/* 3. Founder Overview Statistics */}
-      <section className="border-b border-[#EAEAEA] bg-white py-12">
+      <section className="border-b border-[#DCDCD4] bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {[
@@ -464,12 +464,12 @@ export function FounderPage({
             ].map((stat) => {
               const Icon = stat.icon;
               return (
-                <div key={stat.label} className="rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4">
-                  <Icon className="h-4 w-4 text-[#E87048]" />
-                  <div className="mt-2 font-serif text-2xl text-[#16140F]">
+                <div key={stat.label} className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4">
+                  <Icon className="h-4 w-4 text-[#3B49DF]" />
+                  <div className="mt-2 font-serif text-2xl text-[#0E1012]">
                     <AnimatedCounter value={stat.value} />
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#737373]">{stat.label}</p>
+                  <p className="mt-0.5 text-xs font-medium text-[#4E5258]">{stat.label}</p>
                 </div>
               );
             })}
@@ -478,44 +478,44 @@ export function FounderPage({
       </section>
 
       {/* 4. Discover Investors */}
-      <section id="founder-investors" className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-20">
+      <section id="founder-investors" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+            <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
               Investor Directory
             </span>
-            <h2 className="mt-2 font-serif text-[30px] leading-tight text-[#000000] sm:text-[36px]">
+            <h2 className="mt-2 font-serif text-[30px] leading-tight text-[#0E1012] sm:text-[36px]">
               Discover Aligned Indian Investors
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[#737373]">
+            <p className="mt-2 max-w-2xl text-sm text-[#4E5258]">
               Verified investor accounts appear alongside clearly marked sample profiles for layout
               demonstration.
             </p>
           </SectionReveal>
 
           {feedbackNotice && (
-            <div className="mt-4 rounded-xl border border-[#E87048]/30 bg-[#FFF5F0] px-4 py-2.5 text-xs font-medium text-[#16140F]">
+            <div className="mt-4 rounded-xl border border-[#3B49DF]/30 bg-[#EEF0FC] px-4 py-2.5 text-xs font-medium text-[#0E1012]">
               {feedbackNotice}
             </div>
           )}
 
           {/* Filters */}
-          <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAEAEA] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#DCDCD4] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="relative lg:col-span-2">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4E5258]" />
               <input
                 type="search"
                 value={invSearch}
                 onChange={(e) => setInvSearch(e.target.value)}
                 placeholder="Search investors, funds, sectors..."
-                className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] pr-3 pl-9 text-sm"
+                className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] pr-3 pl-9 text-sm"
               />
             </div>
             <select
               value={invTypeFilter}
               onChange={(e) => setInvTypeFilter(e.target.value)}
               aria-label="Filter by investor type"
-              className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+              className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
             >
               <option value="All">All Investor Types</option>
               {INVESTOR_TYPES.map((t) => (
@@ -528,7 +528,7 @@ export function FounderPage({
               value={invIndustryFilter}
               onChange={(e) => setInvIndustryFilter(e.target.value)}
               aria-label="Filter by preferred industry"
-              className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+              className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
             >
               <option value="All">All Industries</option>
               {STARTUP_CATEGORIES.map((c) => (
@@ -541,7 +541,7 @@ export function FounderPage({
               value={invStageFilter}
               onChange={(e) => setInvStageFilter(e.target.value)}
               aria-label="Filter by funding stage"
-              className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+              className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
             >
               <option value="All">All Stages</option>
               {STAGE_OPTIONS.slice(0, 4).map((s) => (
@@ -554,7 +554,7 @@ export function FounderPage({
               value={invLocationFilter}
               onChange={(e) => setInvLocationFilter(e.target.value)}
               aria-label="Filter by investor location"
-              className="h-10 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-xs font-medium"
+              className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
             >
               {investorLocations.map((loc) => (
                 <option key={loc} value={loc}>
@@ -572,8 +572,8 @@ export function FounderPage({
                 onClick={() => setInvRangeFilter(rng)}
                 className={`rounded-full border px-3 py-1 text-xs font-medium ${
                   invRangeFilter === rng
-                    ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                    : 'border-[#EAEAEA] bg-white text-[#737373]'
+                    ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                    : 'border-[#DCDCD4] bg-white text-[#4E5258]'
                 }`}
               >
                 {rng === 'All' ? 'Any Check Size' : rng}
@@ -582,8 +582,8 @@ export function FounderPage({
           </div>
 
           {filteredInvestors.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-dashed border-[#D8D8D2] bg-white p-10 text-center">
-              <p className="font-semibold text-[#16140F]">No investors match these filters</p>
+            <div className="mt-6 rounded-2xl border border-dashed border-[#DCDCD4] bg-white p-10 text-center">
+              <p className="font-semibold text-[#0E1012]">No investors match these filters</p>
               <button
                 type="button"
                 onClick={() => {
@@ -594,7 +594,7 @@ export function FounderPage({
                   setInvStageFilter('All');
                   setInvLocationFilter('All');
                 }}
-                className="mt-2 text-xs font-semibold text-[#E87048] hover:underline"
+                className="mt-2 text-xs font-semibold text-[#3B49DF] hover:underline"
               >
                 Reset investor filters
               </button>
@@ -604,46 +604,46 @@ export function FounderPage({
               {filteredInvestors.map((inv) => (
                 <div
                   key={inv.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-white p-5 shadow-2xs"
+                  className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-2xs"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#281058] text-sm font-bold text-white">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2F3CC8] text-sm font-bold text-white">
                           {(inv.name || 'IN').slice(0, 2).toUpperCase()}
                         </div>
                         <div>
-                          <h3 className="text-[15.5px] font-semibold text-[#16140F]">{inv.name}</h3>
-                          <p className="text-xs font-medium text-[#737373]">{inv.organization}</p>
+                          <h3 className="text-[15.5px] font-semibold text-[#0E1012]">{inv.name}</h3>
+                          <p className="text-xs font-medium text-[#4E5258]">{inv.organization}</p>
                         </div>
                       </div>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                           inv.isSample
-                            ? 'bg-[#F5F5F0] text-[#737373]'
-                            : 'bg-[#F5F1FA] text-[#281058]'
+                            ? 'bg-[#F4F4F0] text-[#4E5258]'
+                            : 'bg-[#EEF0FC] text-[#2F3CC8]'
                         }`}
                       >
                         {inv.isSample ? 'Sample' : inv.investorType || 'Investor'}
                       </span>
                     </div>
 
-                    <div className="mt-4 space-y-1.5 text-xs text-[#737373]">
+                    <div className="mt-4 space-y-1.5 text-xs text-[#4E5258]">
                       <p>
-                        <span className="font-semibold text-[#16140F]">Type:</span>{' '}
-                        {inv.investorType} · <span className="font-semibold text-[#16140F]">Range:</span>{' '}
+                        <span className="font-semibold text-[#0E1012]">Type:</span>{' '}
+                        {inv.investorType} · <span className="font-semibold text-[#0E1012]">Range:</span>{' '}
                         {inv.investmentRange || 'Seed / Early'}
                       </p>
                       <p className="flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-[#E87048]" />
+                        <MapPin className="h-3.5 w-3.5 text-[#3B49DF]" />
                         <span>{inv.location || 'India'}</span>
                       </p>
                       <p>
-                        <span className="font-semibold text-[#16140F]">Stages:</span>{' '}
+                        <span className="font-semibold text-[#0E1012]">Stages:</span>{' '}
                         {(inv.investmentStages || []).join(', ') || 'Pre-Seed, Seed'}
                       </p>
                       <p className="line-clamp-2">
-                        <span className="font-semibold text-[#16140F]">Thesis / Past:</span>{' '}
+                        <span className="font-semibold text-[#0E1012]">Thesis / Past:</span>{' '}
                         {inv.previousInvestments}
                       </p>
                     </div>
@@ -652,7 +652,7 @@ export function FounderPage({
                       {(inv.preferredIndustries || []).slice(0, 4).map((ind) => (
                         <span
                           key={ind}
-                          className="rounded-md border border-[#EAEAEA] bg-[#FAFAF8] px-2 py-0.5 text-[11px] font-medium text-[#16140F]"
+                          className="rounded-md border border-[#DCDCD4] bg-[#F4F4F0] px-2 py-0.5 text-[11px] font-medium text-[#0E1012]"
                         >
                           {ind}
                         </span>
@@ -660,11 +660,11 @@ export function FounderPage({
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-2 border-t border-[#EAEAEA] pt-3.5">
+                  <div className="mt-4 flex items-center gap-2 border-t border-[#DCDCD4] pt-3.5">
                     <button
                       type="button"
                       onClick={() => handleConnectAction(inv.name)}
-                      className="flex-1 rounded-lg bg-[#E87048] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D85C34]"
+                      className="flex-1 rounded-lg bg-[#3B49DF] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2F3CC8]"
                     >
                       Connect & Pitch
                     </button>
@@ -673,7 +673,7 @@ export function FounderPage({
                         href={inv.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-[#EAEAEA] px-2.5 py-2 text-xs font-medium text-[#16140F] hover:border-[#16140F]"
+                        className="rounded-lg border border-[#DCDCD4] px-2.5 py-2 text-xs font-medium text-[#0E1012] hover:border-[#0E1012]"
                       >
                         LinkedIn
                       </a>
@@ -684,7 +684,7 @@ export function FounderPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${inv.organization} website`}
-                        className="rounded-lg border border-[#EAEAEA] p-2 text-[#737373] hover:text-[#16140F]"
+                        className="rounded-lg border border-[#DCDCD4] p-2 text-[#4E5258] hover:text-[#0E1012]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -698,14 +698,14 @@ export function FounderPage({
       </section>
 
       {/* 5. Funding Opportunities & Founder Dashboard */}
-      <section className="border-b border-[#EAEAEA] bg-white py-16">
+      <section className="border-b border-[#DCDCD4] bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+              <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 Founder Command Center
               </span>
-              <h2 className="mt-2 font-serif text-[30px] text-[#000000] sm:text-[36px]">
+              <h2 className="mt-2 font-serif text-[30px] text-[#0E1012] sm:text-[36px]">
                 Founder Dashboard & Funding Pipeline
               </h2>
             </div>
@@ -740,9 +740,9 @@ export function FounderPage({
                 value: founderDash?.recentActivity?.length || 0,
               },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4">
-                <p className="font-serif text-2xl text-[#16140F]">{item.value}</p>
-                <p className="mt-1 text-xs font-medium text-[#737373]">{item.label}</p>
+              <div key={item.label} className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4">
+                <p className="font-serif text-2xl text-[#0E1012]">{item.value}</p>
+                <p className="mt-1 text-xs font-medium text-[#4E5258]">{item.label}</p>
               </div>
             ))}
           </div>
@@ -750,15 +750,15 @@ export function FounderPage({
       </section>
 
       {/* 6. Grants & Government Schemes */}
-      <section id="founder-grants" className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16 sm:py-20">
+      <section id="founder-grants" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+          <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
             Non-Dilutive Capital
           </span>
-          <h2 className="mt-2 font-serif text-[30px] leading-tight text-[#000000] sm:text-[36px]">
+          <h2 className="mt-2 font-serif text-[30px] leading-tight text-[#0E1012] sm:text-[36px]">
             Indian Government Grants & Schemes
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#737373]">
+          <p className="mt-2 max-w-2xl text-sm text-[#4E5258]">
             Official public programs are linked directly to government portals. Deadlines are shown
             only when verified; confirm active application windows directly on each portal.
           </p>
@@ -767,47 +767,47 @@ export function FounderPage({
             {allGrants.map((grant) => (
               <div
                 key={grant.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-white p-5 shadow-2xs"
+                className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-2xs"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-semibold text-[#281058] uppercase">
+                      <span className="text-[11px] font-semibold text-[#2F3CC8] uppercase">
                         {grant.organization}
                       </span>
-                      <h3 className="mt-1 text-base font-semibold text-[#16140F]">{grant.name}</h3>
+                      <h3 className="mt-1 text-base font-semibold text-[#0E1012]">{grant.name}</h3>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F5F1FA] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#281058]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
                       <ShieldCheck className="h-3 w-3" /> Official Portal
                     </span>
                   </div>
 
-                  <dl className="mt-4 space-y-2 text-xs text-[#737373]">
+                  <dl className="mt-4 space-y-2 text-xs text-[#4E5258]">
                     <div>
-                      <dt className="font-semibold text-[#16140F]">Eligibility</dt>
+                      <dt className="font-semibold text-[#0E1012]">Eligibility</dt>
                       <dd>{grant.eligibility}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#16140F]">Funding Support</dt>
+                      <dt className="font-semibold text-[#0E1012]">Funding Support</dt>
                       <dd>{grant.fundingSupport}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#16140F]">Application Process</dt>
+                      <dt className="font-semibold text-[#0E1012]">Application Process</dt>
                       <dd>{grant.applicationProcess}</dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-[#16140F]">Application Deadline</dt>
+                      <dt className="font-semibold text-[#0E1012]">Application Deadline</dt>
                       <dd>{grant.deadline || grant.deadlineNote}</dd>
                     </div>
                   </dl>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#EAEAEA] pt-3.5">
+                <div className="mt-4 flex items-center justify-between border-t border-[#DCDCD4] pt-3.5">
                   <a
                     href={grant.officialWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E87048] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3B49DF] hover:underline"
                   >
                     <span>Visit Official Website</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -815,7 +815,7 @@ export function FounderPage({
                   <button
                     type="button"
                     onClick={() => handleConnectAction(grant.name)}
-                    className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#281058]"
+                    className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#2F3CC8]"
                   >
                     Save to Tracker
                   </button>
@@ -827,12 +827,12 @@ export function FounderPage({
       </section>
 
       {/* 7. Mentors & Experts */}
-      <section className="border-b border-[#EAEAEA] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DCDCD4] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+          <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
             Advisory Network
           </span>
-          <h2 className="mt-2 font-serif text-[30px] text-[#000000] sm:text-[36px]">
+          <h2 className="mt-2 font-serif text-[30px] text-[#0E1012] sm:text-[36px]">
             Mentors, Advisors & Functional Experts
           </h2>
 
@@ -844,8 +844,8 @@ export function FounderPage({
                 onClick={() => setMentorTab(tab)}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   mentorTab === tab
-                    ? 'border-[#E87048] bg-[#FFF5F0] text-[#E87048]'
-                    : 'border-[#EAEAEA] bg-[#FAFAF8] text-[#737373]'
+                    ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                    : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
                 }`}
               >
                 {tab}
@@ -857,25 +857,25 @@ export function FounderPage({
             {filteredMentors.map((person) => (
               <div
                 key={person.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#EAEAEA] bg-[#FAFAF8] p-5"
+                className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#281058]">
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3CC8]">
                       {person.category}
                     </span>
                     {person.isSample && (
-                      <span className="text-[10.5px] font-medium text-[#737373]">Sample profile</span>
+                      <span className="text-[10.5px] font-medium text-[#4E5258]">Sample profile</span>
                     )}
                   </div>
-                  <h3 className="mt-3 text-base font-semibold text-[#16140F]">{person.name}</h3>
-                  <p className="text-xs font-medium text-[#E87048]">{person.roleTitle}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#737373]">
-                    <span className="font-semibold text-[#16140F]">Expertise:</span>{' '}
+                  <h3 className="mt-3 text-base font-semibold text-[#0E1012]">{person.name}</h3>
+                  <p className="text-xs font-medium text-[#3B49DF]">{person.roleTitle}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#4E5258]">
+                    <span className="font-semibold text-[#0E1012]">Expertise:</span>{' '}
                     {person.expertise}
                   </p>
-                  <p className="mt-1 text-xs text-[#737373]">
-                    <span className="font-semibold text-[#16140F]">Experience:</span>{' '}
+                  <p className="mt-1 text-xs text-[#4E5258]">
+                    <span className="font-semibold text-[#0E1012]">Experience:</span>{' '}
                     {person.experience}
                   </p>
                 </div>
@@ -883,7 +883,7 @@ export function FounderPage({
                 <button
                   type="button"
                   onClick={() => handleConnectAction(person.name)}
-                  className="mt-4 w-full rounded-lg border border-[#281058] bg-white px-3 py-2 text-xs font-semibold text-[#281058] transition-colors hover:bg-[#F5F1FA]"
+                  className="mt-4 w-full rounded-lg border border-[#2F3CC8] bg-white px-3 py-2 text-xs font-semibold text-[#2F3CC8] transition-colors hover:bg-[#EEF0FC]"
                 >
                   Request Mentorship Session
                 </button>
@@ -894,17 +894,17 @@ export function FounderPage({
       </section>
 
       {/* 8. Startup Resources */}
-      <section className="border-b border-[#EAEAEA] bg-[#FFFFFF] py-16">
+      <section className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#000000]">Business Growth Resources</h2>
+          <h2 className="font-serif text-[28px] text-[#0E1012]">Business Growth Resources</h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STARTUP_RESOURCES.map((res) => (
-              <div key={res.title} className="rounded-2xl border border-[#EAEAEA] bg-white p-5">
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#E87048] uppercase">
+              <div key={res.title} className="rounded-2xl border border-[#DCDCD4] bg-white p-5">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3B49DF] uppercase">
                   <Lightbulb className="h-3.5 w-3.5" /> {res.tag}
                 </span>
-                <h3 className="mt-2 text-[15px] font-semibold text-[#16140F]">{res.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#737373]">{res.description}</p>
+                <h3 className="mt-2 text-[15px] font-semibold text-[#0E1012]">{res.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5258]">{res.description}</p>
               </div>
             ))}
           </div>
@@ -914,14 +914,14 @@ export function FounderPage({
       {/* 9. Startup Registration Form */}
       <section id="founder-registration" className="bg-[#FFFFFF] py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#EAEAEA] bg-white p-6 shadow-sm sm:p-8">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#E87048] uppercase">
+          <div className="rounded-2xl border border-[#DCDCD4] bg-white p-6 shadow-sm sm:p-8">
+            <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
               Founder Onboarding
             </span>
-            <h2 className="mt-2 font-serif text-[28px] text-[#000000] sm:text-[32px]">
+            <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[32px]">
               Register Your Startup on STUDYLF
             </h2>
-            <p className="mt-1.5 text-sm text-[#737373]">
+            <p className="mt-1.5 text-sm text-[#4E5258]">
               Submit your venture details, pitch deck, and logo to get discovered by Indian angels,
               VCs, and mentors.
             </p>
@@ -936,7 +936,7 @@ export function FounderPage({
                     value={form.startupName}
                     onChange={(e) => setForm((p) => ({ ...p, startupName: e.target.value }))}
                     placeholder="VaaniStack AI"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -947,7 +947,7 @@ export function FounderPage({
                     value={form.fullName}
                     onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
                     placeholder="Aarav Kulkarni"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -958,7 +958,7 @@ export function FounderPage({
                     value={form.email}
                     onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                     placeholder="aarav@vaanistack.in"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -968,7 +968,7 @@ export function FounderPage({
                     value={form.phone}
                     onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
                     placeholder="+91 98450 00000"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -980,7 +980,7 @@ export function FounderPage({
                     value={form.password}
                     onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
                     placeholder="Minimum 6 characters"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -990,7 +990,7 @@ export function FounderPage({
                     value={form.website}
                     onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))}
                     placeholder="https://vaanistack.in"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -998,7 +998,7 @@ export function FounderPage({
                   <select
                     value={form.industry}
                     onChange={(e) => setForm((p) => ({ ...p, industry: e.target.value }))}
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   >
                     {STARTUP_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -1016,7 +1016,7 @@ export function FounderPage({
                       value={form.headquarters}
                       onChange={(e) => setForm((p) => ({ ...p, headquarters: e.target.value }))}
                       placeholder="Bengaluru"
-                      className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                      className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                     />
                   </div>
                   <div>
@@ -1024,7 +1024,7 @@ export function FounderPage({
                     <select
                       value={form.stateId}
                       onChange={(e) => setForm((p) => ({ ...p, stateId: e.target.value }))}
-                      className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                      className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                     >
                       {INDIAN_STATES.map((st) => (
                         <option key={st.id} value={st.id}>
@@ -1042,7 +1042,7 @@ export function FounderPage({
                     max="2027"
                     value={form.foundingYear}
                     onChange={(e) => setForm((p) => ({ ...p, foundingYear: e.target.value }))}
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -1050,7 +1050,7 @@ export function FounderPage({
                   <select
                     value={form.fundingStage}
                     onChange={(e) => setForm((p) => ({ ...p, fundingStage: e.target.value }))}
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   >
                     {STAGE_OPTIONS.slice(0, 4).map((s) => (
                       <option key={s} value={s}>
@@ -1068,7 +1068,7 @@ export function FounderPage({
                       setForm((p) => ({ ...p, fundingRequirements: e.target.value }))
                     }
                     placeholder="e.g., ₹2 Cr Seed"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -1078,7 +1078,7 @@ export function FounderPage({
                     value={form.traction}
                     onChange={(e) => setForm((p) => ({ ...p, traction: e.target.value }))}
                     placeholder="e.g., ₹18L ARR, 14 enterprise pilots"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -1088,7 +1088,7 @@ export function FounderPage({
                     value={form.businessModel}
                     onChange={(e) => setForm((p) => ({ ...p, businessModel: e.target.value }))}
                     placeholder="B2B SaaS / Usage-based"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
                 <div>
@@ -1098,7 +1098,7 @@ export function FounderPage({
                     value={form.teamSize}
                     onChange={(e) => setForm((p) => ({ ...p, teamSize: e.target.value }))}
                     placeholder="e.g., 8 full-time"
-                    className="h-10 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 text-sm"
+                    className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
                   />
                 </div>
               </div>
@@ -1111,7 +1111,7 @@ export function FounderPage({
                   value={form.startupDescription}
                   onChange={(e) => setForm((p) => ({ ...p, startupDescription: e.target.value }))}
                   placeholder="Concise summary of what your startup builds and for whom."
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-sm"
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-sm"
                 />
               </div>
 
@@ -1123,7 +1123,7 @@ export function FounderPage({
                     value={form.problemStatement}
                     onChange={(e) => setForm((p) => ({ ...p, problemStatement: e.target.value }))}
                     placeholder="Core customer pain point you are solving."
-                    className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-sm"
+                    className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-sm"
                   />
                 </div>
                 <div>
@@ -1133,16 +1133,16 @@ export function FounderPage({
                     value={form.solutionUvp}
                     onChange={(e) => setForm((p) => ({ ...p, solutionUvp: e.target.value }))}
                     placeholder="How your product solves it 10x better."
-                    className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-sm"
+                    className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-sm"
                   />
                 </div>
               </div>
 
               {/* Pitch Deck & Logo Uploads */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-[#D8D8D2] bg-[#FAFAF8] px-4 py-3 text-xs hover:border-[#E87048]">
-                  <span className="flex items-center gap-2 font-medium text-[#16140F]">
-                    <FileUp className="h-4 w-4 text-[#E87048]" />
+                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-[#DCDCD4] bg-[#F4F4F0] px-4 py-3 text-xs hover:border-[#3B49DF]">
+                  <span className="flex items-center gap-2 font-medium text-[#0E1012]">
+                    <FileUp className="h-4 w-4 text-[#3B49DF]" />
                     {uploadingField === 'pitchDeck'
                       ? 'Uploading pitch deck...'
                       : pitchDeckName || 'Upload Pitch Deck (PDF)'}
@@ -1155,9 +1155,9 @@ export function FounderPage({
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-[#D8D8D2] bg-[#FAFAF8] px-4 py-3 text-xs hover:border-[#E87048]">
-                  <span className="flex items-center gap-2 font-medium text-[#16140F]">
-                    <ImagePlus className="h-4 w-4 text-[#281058]" />
+                <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-[#DCDCD4] bg-[#F4F4F0] px-4 py-3 text-xs hover:border-[#3B49DF]">
+                  <span className="flex items-center gap-2 font-medium text-[#0E1012]">
+                    <ImagePlus className="h-4 w-4 text-[#2F3CC8]" />
                     {uploadingField === 'logo'
                       ? 'Uploading logo...'
                       : logoName || 'Upload Startup Logo (PNG/SVG)'}
@@ -1172,12 +1172,12 @@ export function FounderPage({
               </div>
 
               {regError && (
-                <div className="rounded-lg border border-[#E84050]/30 bg-[#FFF2F3] px-3.5 py-2.5 text-xs font-medium text-[#C82838]">
+                <div className="rounded-lg border border-[#4E5258]/30 bg-[#EAEAE4] px-3.5 py-2.5 text-xs font-medium text-[#0E1012]">
                   {regError}
                 </div>
               )}
               {regSuccess && (
-                <div className="rounded-lg border border-[#138808]/30 bg-[#F2FBF2] px-3.5 py-2.5 text-xs font-medium text-[#138808]">
+                <div className="rounded-lg border border-[#2F3CC8]/30 bg-[#EEF0FC] px-3.5 py-2.5 text-xs font-medium text-[#2F3CC8]">
                   {regSuccess}
                 </div>
               )}
@@ -1185,7 +1185,7 @@ export function FounderPage({
               <button
                 type="submit"
                 disabled={regSubmitting}
-                className="w-full rounded-lg bg-[#E87048] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D85C34] disabled:opacity-60"
+                className="w-full rounded-lg bg-[#3B49DF] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2F3CC8] disabled:opacity-60"
               >
                 {regSubmitting ? 'Submitting Startup Profile...' : 'Register Startup Profile'}
               </button>

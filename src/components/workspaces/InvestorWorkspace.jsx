@@ -302,12 +302,12 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
   );
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#16140F]">
-      <header className="sticky top-0 z-30 border-b border-[#EAEAEA] bg-white px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E1012]">
+      <header className="sticky top-0 z-30 border-b border-[#DCDCD4] bg-white px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <BrandLogo />
-            <span className="hidden rounded-full border border-[#138808]/25 bg-[#138808]/10 px-2.5 py-0.5 text-xs font-semibold text-[#0f6806] sm:inline-block">
+            <span className="hidden rounded-full border border-[#2F3CC8]/25 bg-[#2F3CC8]/10 px-2.5 py-0.5 text-xs font-semibold text-[#2530A8] sm:inline-block">
               Investor Workspace
             </span>
           </div>
@@ -315,7 +315,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
             <button
               type="button"
               onClick={onCloseWorkspace}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Public Platform</span>
@@ -323,7 +323,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#737373] hover:text-[#D83290]"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4E5258] hover:text-[#3B49DF]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -334,10 +334,10 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
         <aside className="lg:col-span-3">
-          <div className="rounded-xl border border-[#EAEAEA] bg-white p-3">
-            <div className="mb-3 border-b border-[#EAEAEA] px-3 pb-3">
-              <p className="text-sm font-bold text-[#16140F]">{user.full_name}</p>
-              <p className="text-xs text-[#737373]">
+          <div className="rounded-xl border border-[#DCDCD4] bg-white p-3">
+            <div className="mb-3 border-b border-[#DCDCD4] px-3 pb-3">
+              <p className="text-sm font-bold text-[#0E1012]">{user.full_name}</p>
+              <p className="text-xs text-[#4E5258]">
                 {workspace?.profile?.organization || 'Investor Account'}
               </p>
             </div>
@@ -351,10 +351,10 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                     type="button"
                     onClick={() => setActiveTab(item.id)}
                     className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors sm:text-sm ${
-                      active ? 'bg-[#281058] text-white' : 'text-[#16140F]/80 hover:bg-[#F5F1FA]'
+                      active ? 'bg-[#2F3CC8] text-white' : 'text-[#0E1012]/80 hover:bg-[#EEF0FC]'
                     }`}
                   >
-                    <Icon className={`h-4 w-4 ${active ? 'text-[#E87048]' : 'text-[#737373]'}`} />
+                    <Icon className={`h-4 w-4 ${active ? 'text-[#3B49DF]' : 'text-[#4E5258]'}`} />
                     <span>{item.label}</span>
                   </button>
                 );
@@ -365,7 +365,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
         <main className="space-y-5 lg:col-span-9">
           {feedback && (
-            <div className="flex items-center gap-2 rounded-xl border border-[#138808]/30 bg-[#138808]/8 p-3.5 text-sm font-medium text-[#0f6806]">
+            <div className="flex items-center gap-2 rounded-xl border border-[#2F3CC8]/30 bg-[#2F3CC8]/8 p-3.5 text-sm font-medium text-[#2530A8]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{feedback}</span>
             </div>
@@ -391,10 +391,10 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[1, 2, 3, 4].map((n) => (
-                  <div key={n} className="h-24 animate-pulse rounded-xl border border-[#EAEAEA] bg-white" />
+                  <div key={n} className="h-24 animate-pulse rounded-xl border border-[#DCDCD4] bg-white" />
                 ))}
               </div>
-              <div className="h-48 animate-pulse rounded-xl border border-[#EAEAEA] bg-white" />
+              <div className="h-48 animate-pulse rounded-xl border border-[#DCDCD4] bg-white" />
             </div>
           ) : (
             <>
@@ -402,10 +402,10 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
               {activeTab === 'overview' && (
                 <div className="space-y-5">
                   <div>
-                    <h1 className="font-serif text-2xl text-[#000000] sm:text-3xl">
+                    <h1 className="font-serif text-2xl text-[#0E1012] sm:text-3xl">
                       Investor Overview
                     </h1>
-                    <p className="mt-1 text-sm text-[#737373]">
+                    <p className="mt-1 text-sm text-[#4E5258]">
                       Live metrics calculated from applications, shortlists, meetings, and offers
                       belonging to your investor account.
                     </p>
@@ -421,11 +421,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       { label: 'Offers Accepted', value: overview.offersAccepted ?? 0 },
                       { label: 'Pending Founder Replies', value: overview.pendingFounderResponses ?? 0 },
                     ].map((kpi) => (
-                      <div key={kpi.label} className="rounded-xl border border-[#EAEAEA] bg-white p-4">
-                        <p className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+                      <div key={kpi.label} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
+                        <p className="text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
                           {kpi.label}
                         </p>
-                        <p className="mt-1 font-sans text-2xl font-bold text-[#16140F] tabular-nums">
+                        <p className="mt-1 font-sans text-2xl font-bold text-[#0E1012] tabular-nums">
                           {kpi.value}
                         </p>
                       </div>
@@ -433,32 +433,32 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
-                        <h3 className="text-sm font-bold text-[#16140F]">Recent Applications</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3">
+                        <h3 className="text-sm font-bold text-[#0E1012]">Recent Applications</h3>
                         <button
                           type="button"
                           onClick={() => setActiveTab('applications')}
-                          className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                          className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                         >
                           Open Pipeline
                         </button>
                       </div>
                       {applications.length === 0 ? (
-                        <p className="mt-3 text-sm text-[#737373]">
+                        <p className="mt-3 text-sm text-[#4E5258]">
                           No applications submitted to your fund yet.
                         </p>
                       ) : (
-                        <ul className="mt-3 divide-y divide-[#EAEAEA] text-sm">
+                        <ul className="mt-3 divide-y divide-[#DCDCD4] text-sm">
                           {applications.slice(0, 4).map((a) => (
                             <li key={a.id} className="flex items-center justify-between py-2.5">
                               <div>
-                                <p className="font-semibold text-[#16140F]">{a.startup_name}</p>
-                                <p className="text-xs text-[#737373]">
+                                <p className="font-semibold text-[#0E1012]">{a.startup_name}</p>
+                                <p className="text-xs text-[#4E5258]">
                                   {a.startup_industry} · {a.startup_hq}
                                 </p>
                               </div>
-                              <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-xs font-semibold">
+                              <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-xs font-semibold">
                                 {a.status}
                               </span>
                             </li>
@@ -467,25 +467,25 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       )}
                     </div>
 
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
-                        <h3 className="text-sm font-bold text-[#16140F]">Upcoming Meetings</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3">
+                        <h3 className="text-sm font-bold text-[#0E1012]">Upcoming Meetings</h3>
                         <button
                           type="button"
                           onClick={() => setActiveTab('meetings')}
-                          className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                          className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                         >
                           Manage
                         </button>
                       </div>
                       {upcomingMeetings.length === 0 ? (
-                        <p className="mt-3 text-sm text-[#737373]">No upcoming meetings scheduled.</p>
+                        <p className="mt-3 text-sm text-[#4E5258]">No upcoming meetings scheduled.</p>
                       ) : (
-                        <ul className="mt-3 divide-y divide-[#EAEAEA] text-sm">
+                        <ul className="mt-3 divide-y divide-[#DCDCD4] text-sm">
                           {upcomingMeetings.slice(0, 4).map((m) => (
                             <li key={m.id} className="py-2.5">
-                              <p className="font-semibold text-[#16140F]">{m.title}</p>
-                              <p className="text-xs text-[#737373]">
+                              <p className="font-semibold text-[#0E1012]">{m.title}</p>
+                              <p className="text-xs text-[#4E5258]">
                                 {m.startup_name} · {m.scheduled_at} ({m.status})
                               </p>
                             </li>
@@ -497,54 +497,54 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
                   {/* Integration Status + Activity + Notifications */}
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <div className="flex items-center gap-2 border-b border-[#EAEAEA] pb-3">
-                        <Bell className="h-4 w-4 text-[#D83290]" />
-                        <h3 className="text-sm font-bold text-[#16140F]">Notifications</h3>
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <div className="flex items-center gap-2 border-b border-[#DCDCD4] pb-3">
+                        <Bell className="h-4 w-4 text-[#3B49DF]" />
+                        <h3 className="text-sm font-bold text-[#0E1012]">Notifications</h3>
                       </div>
                       {notifications.length === 0 ? (
-                        <p className="mt-3 text-sm text-[#737373]">No notifications yet.</p>
+                        <p className="mt-3 text-sm text-[#4E5258]">No notifications yet.</p>
                       ) : (
-                        <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+                        <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
                           {notifications.slice(0, 5).map((n) => (
                             <li key={n.id} className="py-2.5">
-                              <p className="font-semibold text-[#16140F]">{n.title}</p>
-                              <p className="text-[#737373]">{n.body}</p>
+                              <p className="font-semibold text-[#0E1012]">{n.title}</p>
+                              <p className="text-[#4E5258]">{n.body}</p>
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
 
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <h3 className="border-b border-[#EAEAEA] pb-3 text-sm font-bold text-[#16140F]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <h3 className="border-b border-[#DCDCD4] pb-3 text-sm font-bold text-[#0E1012]">
                         Recent Activity &amp; Integrations
                       </h3>
-                      <div className="mt-3 space-y-2 text-xs text-[#737373]">
+                      <div className="mt-3 space-y-2 text-xs text-[#4E5258]">
                         <p>
-                          <strong className="text-[#16140F]">Email Provider:</strong>{' '}
+                          <strong className="text-[#0E1012]">Email Provider:</strong>{' '}
                           {workspace?.emailConfig?.configured
                             ? `Configured (${workspace.emailConfig.provider})`
                             : 'Not configured (SMTP / Resend API key required)'}
                         </p>
                         <p>
-                          <strong className="text-[#16140F]">STUDYLF AI:</strong>{' '}
+                          <strong className="text-[#0E1012]">STUDYLF AI:</strong>{' '}
                           {workspace?.aiConfig?.configured
                             ? `Connected (${workspace.aiConfig.provider})`
                             : 'Not configured (GEMINI_API_KEY / OPENAI_API_KEY required)'}
                         </p>
                         <p>
-                          <strong className="text-[#16140F]">Google Calendar:</strong>{' '}
+                          <strong className="text-[#0E1012]">Google Calendar:</strong>{' '}
                           {workspace?.calendarConfig?.configured
                             ? 'Authorized'
                             : 'Not configured'}
                         </p>
                       </div>
                       {recentActivity.length > 0 && (
-                        <ul className="mt-3 space-y-1.5 border-t border-[#EAEAEA] pt-3 text-xs text-[#737373]">
+                        <ul className="mt-3 space-y-1.5 border-t border-[#DCDCD4] pt-3 text-xs text-[#4E5258]">
                           {recentActivity.slice(0, 4).map((act) => (
                             <li key={act.id}>
-                              <strong className="text-[#16140F]">{act.action}:</strong> {act.details}
+                              <strong className="text-[#0E1012]">{act.action}:</strong> {act.details}
                             </li>
                           ))}
                         </ul>
@@ -559,7 +559,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                   <div className="space-y-2.5 lg:col-span-5">
                     {applications.length === 0 ? (
-                      <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 text-sm text-[#737373]">
+                      <div className="rounded-xl border border-[#DCDCD4] bg-white p-6 text-sm text-[#4E5258]">
                         No startup applications have been submitted to your account yet.
                       </div>
                     ) : (
@@ -570,17 +570,17 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           onClick={() => setSelectedAppId(appItem.id)}
                           className={`w-full rounded-xl border p-4 text-left transition-colors ${
                             activeApp?.id === appItem.id
-                              ? 'border-[#D83290] bg-[#FDF2F8]/45 shadow-xs'
-                              : 'border-[#EAEAEA] bg-white hover:border-[#281058]/30'
+                              ? 'border-[#3B49DF] bg-[#EEF0FC]/45 shadow-xs'
+                              : 'border-[#DCDCD4] bg-white hover:border-[#2F3CC8]/30'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <p className="font-bold text-[#16140F]">{appItem.startup_name}</p>
-                            <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-[11px] font-semibold">
+                            <p className="font-bold text-[#0E1012]">{appItem.startup_name}</p>
+                            <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-[11px] font-semibold">
                               {appItem.status}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#737373]">
+                          <p className="mt-1 text-xs text-[#4E5258]">
                             {appItem.startup_industry} · {appItem.startup_hq} · {appItem.founder_name}
                           </p>
                         </button>
@@ -589,17 +589,17 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   </div>
 
                   {activeApp && (
-                    <div className="space-y-4 rounded-xl border border-[#EAEAEA] bg-white p-5 sm:p-6 lg:col-span-7">
-                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EAEAEA] pb-4">
+                    <div className="space-y-4 rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6 lg:col-span-7">
+                      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCDCD4] pb-4">
                         <div>
-                          <h2 className="font-serif text-2xl text-[#000000]">
+                          <h2 className="font-serif text-2xl text-[#0E1012]">
                             {activeApp.startup_name}
                           </h2>
-                          <p className="text-xs font-medium text-[#737373]">
+                          <p className="text-xs font-medium text-[#4E5258]">
                             Founder: {activeApp.founder_name} ({activeApp.founder_email}
                             {activeApp.founder_phone ? ` · ${activeApp.founder_phone}` : ''})
                           </p>
-                          <p className="mt-0.5 text-xs text-[#737373]">
+                          <p className="mt-0.5 text-xs text-[#4E5258]">
                             {activeApp.startup_industry}
                             {activeApp.startup_sub_industry ? ` (${activeApp.startup_sub_industry})` : ''} ·{' '}
                             {activeApp.startup_hq}, {activeApp.startup_state} · {activeApp.startup_stage}
@@ -609,7 +609,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           <button
                             type="button"
                             onClick={() => handleToggleShortlistPrimary(activeApp.startup_id)}
-                            className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F]"
+                            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012]"
                           >
                             {savedStartupIds.includes(activeApp.startup_id)
                               ? 'Remove from Watchlist'
@@ -622,14 +622,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                               setMtgTitle(`Diligence Call — ${activeApp.startup_name}`);
                               setActiveTab('meetings');
                             }}
-                            className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F]"
+                            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012]"
                           >
                             Schedule Meeting
                           </button>
                           <button
                             type="button"
                             onClick={() => setActiveTab('ai')}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#FDF2F8] px-3 py-1.5 text-xs font-semibold text-[#D83290] hover:bg-[#D83290]/15"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#EEF0FC] px-3 py-1.5 text-xs font-semibold text-[#3B49DF] hover:bg-[#3B49DF]/15"
                           >
                             <Sparkles className="h-3.5 w-3.5" />
                             <span>AI Analysis</span>
@@ -637,11 +637,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         </div>
                       </div>
 
-                      <p className="text-sm leading-relaxed text-[#16140F]/85">
+                      <p className="text-sm leading-relaxed text-[#0E1012]/85">
                         {activeApp.startup_description}
                       </p>
 
-                      <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-4 text-xs sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4 text-xs sm:grid-cols-2">
                         <p>
                           <strong>Business Model:</strong> {activeApp.startup_business_model || 'Not disclosed'}
                         </p>
@@ -659,13 +659,13 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       </div>
 
                       {activeApp.pitch_note && (
-                        <div className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3 text-xs">
+                        <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-xs">
                           <strong>Founder Pitch Message:</strong> {activeApp.pitch_note}
                         </div>
                       )}
 
                       {activeApp.founder_response_message && (
-                        <div className="rounded-lg border border-[#138808]/30 bg-[#138808]/8 p-3 text-xs text-[#0f6806]">
+                        <div className="rounded-lg border border-[#2F3CC8]/30 bg-[#2F3CC8]/8 p-3 text-xs text-[#2530A8]">
                           <strong>Founder Reply to Info Request:</strong>{' '}
                           {activeApp.founder_response_message}
                         </div>
@@ -679,7 +679,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             )}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                            className="inline-flex items-center gap-1 font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             <span>Review Pitch Deck</span>
@@ -690,7 +690,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             href={api.getDocumentUrl(activeApp.startup_financial_doc_id)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-[#138808] hover:underline"
+                            className="inline-flex items-center gap-1 font-semibold text-[#2F3CC8] hover:underline"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             <span>Review Financials</span>
@@ -700,12 +700,12 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
                       {/* Tags */}
                       <div>
-                        <p className="text-xs font-semibold text-[#737373] uppercase">Review Tags</p>
+                        <p className="text-xs font-semibold text-[#4E5258] uppercase">Review Tags</p>
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {(activeApp.tags || []).map((t) => (
                             <span
                               key={t.id}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-0.5 text-xs font-medium"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-0.5 text-xs font-medium"
                             >
                               <span>{t.tag}</span>
                               <button
@@ -714,7 +714,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                   await api.deleteTag(t.id);
                                   await loadWorkspace();
                                 }}
-                                className="text-[#737373] hover:text-[#D83290]"
+                                className="text-[#4E5258] hover:text-[#3B49DF]"
                               >
                                 ×
                               </button>
@@ -742,11 +742,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             value={newTagInput}
                             onChange={(e) => setNewTagInput(e.target.value)}
                             placeholder="Add tag..."
-                            className="flex-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs"
+                            className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs"
                           />
                           <button
                             type="submit"
-                            className="rounded-lg bg-[#16140F] px-3 py-1.5 text-xs font-semibold text-white"
+                            className="rounded-lg bg-[#0E1012] px-3 py-1.5 text-xs font-semibold text-white"
                           >
                             Add Tag
                           </button>
@@ -754,8 +754,8 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       </div>
 
                       {/* Request Additional Information */}
-                      <form onSubmit={handleRequestInfo} className="space-y-2 border-t border-[#EAEAEA] pt-4">
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <form onSubmit={handleRequestInfo} className="space-y-2 border-t border-[#DCDCD4] pt-4">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Request Additional Information from Founder
                         </label>
                         <div className="flex gap-2">
@@ -764,11 +764,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             value={infoRequestMsg}
                             onChange={(e) => setInfoRequestMsg(e.target.value)}
                             placeholder="Ask for updated cohort retention, cap table, or compliance docs..."
-                            className="flex-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs"
+                            className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
                           />
                           <button
                             type="submit"
-                            className="rounded-lg border border-[#16140F] px-3 py-2 text-xs font-semibold text-[#16140F]"
+                            className="rounded-lg border border-[#0E1012] px-3 py-2 text-xs font-semibold text-[#0E1012]"
                           >
                             Send Request
                           </button>
@@ -776,16 +776,16 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       </form>
 
                       {/* Status & Decision Form */}
-                      <form onSubmit={handleSaveAppReview} className="space-y-3 border-t border-[#EAEAEA] pt-4">
+                      <form onSubmit={handleSaveAppReview} className="space-y-3 border-t border-[#DCDCD4] pt-4">
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-semibold text-[#737373] uppercase">
+                            <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                               Application Status
                             </label>
                             <select
                               value={appStatusInput}
                               onChange={(e) => setAppStatusInput(e.target.value)}
-                              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm font-medium"
+                              className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm font-medium"
                             >
                               {APP_STATUSES.map((st) => (
                                 <option key={st} value={st}>
@@ -795,31 +795,31 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             </select>
                           </div>
                           <div>
-                            <label className="block text-xs font-semibold text-[#737373] uppercase">
+                            <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                               Decision Reason (Required for Accept/Reject)
                             </label>
                             <input
                               type="text"
                               value={decisionReason}
                               onChange={(e) => setDecisionReason(e.target.value)}
-                              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                              className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-[#737373] uppercase">
+                          <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                             Private Internal Notes
                           </label>
                           <textarea
                             rows={2}
                             value={internalNotes}
                             onChange={(e) => setInternalNotes(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                           />
                         </div>
                         <button
                           type="submit"
-                          className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                          className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                         >
                           Save Status &amp; Notes
                         </button>
@@ -827,14 +827,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
                       {/* Application History */}
                       {activeApp.history?.length > 0 && (
-                        <div className="border-t border-[#EAEAEA] pt-4">
-                          <h4 className="text-xs font-semibold text-[#737373] uppercase">
+                        <div className="border-t border-[#DCDCD4] pt-4">
+                          <h4 className="text-xs font-semibold text-[#4E5258] uppercase">
                             Application History
                           </h4>
-                          <ul className="mt-2 space-y-1.5 text-xs text-[#737373]">
+                          <ul className="mt-2 space-y-1.5 text-xs text-[#4E5258]">
                             {activeApp.history.map((h) => (
                               <li key={h.id}>
-                                <strong className="text-[#16140F]">{h.action}</strong> ({h.created_at.slice(0, 16)}):{' '}
+                                <strong className="text-[#0E1012]">{h.action}</strong> ({h.created_at.slice(0, 16)}):{' '}
                                 {h.details}
                               </li>
                             ))}
@@ -856,23 +856,23 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       setDiscFilters(next);
                       runDiscoveryQuery(next);
                     }}
-                    className="space-y-3 rounded-xl border border-[#EAEAEA] bg-white p-5"
+                    className="space-y-3 rounded-xl border border-[#DCDCD4] bg-white p-5"
                   >
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <div className="relative sm:col-span-2">
-                        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#737373]" />
+                        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4E5258]" />
                         <input
                           type="text"
                           value={discFilters.q}
                           onChange={(e) => setDiscFilters((f) => ({ ...f, q: e.target.value }))}
                           placeholder="Keywords, startup name, founder, or sector..."
-                          className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] py-2 pr-3 pl-9 text-sm"
+                          className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] py-2 pr-3 pl-9 text-sm"
                         />
                       </div>
                       <select
                         value={discFilters.industry}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, industry: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option value="All">All Industries</option>
                         {STARTUP_CATEGORIES.map((c) => (
@@ -887,7 +887,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <select
                         value={discFilters.stateId}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, stateId: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       >
                         <option value="">All States</option>
                         {indiaMap.locations
@@ -904,12 +904,12 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         value={discFilters.city}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, city: e.target.value }))}
                         placeholder="City"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       />
                       <select
                         value={discFilters.stage}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, stage: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       >
                         {['All Stages', 'Pre-Seed', 'Seed', 'Series A', 'Growth / Public'].map((s) => (
                           <option key={s} value={s}>
@@ -920,7 +920,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <select
                         value={discFilters.b2bB2c}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, b2bB2c: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       >
                         <option value="">B2B / B2C</option>
                         <option value="B2B">B2B</option>
@@ -932,26 +932,26 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         value={discFilters.subIndustry}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, subIndustry: e.target.value }))}
                         placeholder="Sub-industry"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       />
                       <input
                         type="text"
                         value={discFilters.businessModel}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, businessModel: e.target.value }))}
                         placeholder="Business model"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       />
                       <input
                         type="number"
                         value={discFilters.foundedYear}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, foundedYear: e.target.value }))}
                         placeholder="Founded year"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       />
                       <select
                         value={discFilters.dpiit}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, dpiit: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-2 text-xs"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-2 text-xs"
                       >
                         <option value="">DPIIT Status (Any)</option>
                         <option value="true">DPIIT Recognized Only</option>
@@ -962,7 +962,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <select
                         value={discFilters.sort}
                         onChange={(e) => setDiscFilters((f) => ({ ...f, sort: e.target.value }))}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-medium"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-medium"
                       >
                         <option value="popular">Sort: Prominence</option>
                         <option value="newest">Sort: Recently Added</option>
@@ -970,7 +970,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       </select>
                       <button
                         type="submit"
-                        className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                        className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                       >
                         {discLoading ? 'Filtering...' : 'Apply Filters'}
                       </button>
@@ -978,9 +978,9 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   </form>
 
                   {discResults.startups.length === 0 ? (
-                    <div className="rounded-xl border border-[#EAEAEA] bg-white p-10 text-center">
-                      <p className="font-serif text-xl text-[#16140F]">No verified records match</p>
-                      <p className="mt-1 text-sm text-[#737373]">
+                    <div className="rounded-xl border border-[#DCDCD4] bg-white p-10 text-center">
+                      <p className="font-serif text-xl text-[#0E1012]">No verified records match</p>
+                      <p className="mt-1 text-sm text-[#4E5258]">
                         Adjust your filters or clear search keywords.
                       </p>
                     </div>
@@ -989,15 +989,15 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       {discResults.startups.map((st) => (
                         <div
                           key={st.id}
-                          className="flex flex-col justify-between rounded-xl border border-[#EAEAEA] bg-white p-5"
+                          className="flex flex-col justify-between rounded-xl border border-[#DCDCD4] bg-white p-5"
                         >
                           <div>
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex items-center gap-3">
                                 <StartupLogo startup={st} size="sm" />
                                 <div>
-                                  <h3 className="font-bold text-[#16140F]">{st.name}</h3>
-                                  <p className="text-xs text-[#737373]">
+                                  <h3 className="font-bold text-[#0E1012]">{st.name}</h3>
+                                  <p className="text-xs text-[#4E5258]">
                                     {st.industry} · {st.location} · {st.fundingStage || 'N/A'}
                                   </p>
                                 </div>
@@ -1005,8 +1005,8 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
                                   st.isVerified
-                                    ? 'bg-[#138808]/10 text-[#0f6806]'
-                                    : 'bg-[#F5F5F0] text-[#737373]'
+                                    ? 'bg-[#2F3CC8]/10 text-[#2530A8]'
+                                    : 'bg-[#F4F4F0] text-[#4E5258]'
                                 }`}
                               >
                                 <ShieldCheck className="h-3 w-3" />
@@ -1014,31 +1014,31 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                               </span>
                             </div>
 
-                            <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#737373]">
+                            <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-[#4E5258]">
                               {st.shortDescription}
                             </p>
 
-                            <div className="mt-3 space-y-1 text-[11px] text-[#737373]">
+                            <div className="mt-3 space-y-1 text-[11px] text-[#4E5258]">
                               {st.fundingRequirements && (
                                 <p>
-                                  <strong className="text-[#16140F]">Funding Ask:</strong>{' '}
+                                  <strong className="text-[#0E1012]">Funding Ask:</strong>{' '}
                                   {st.fundingRequirements}
                                 </p>
                               )}
                               <p>
-                                <strong className="text-[#16140F]">Source:</strong> {st.sourceName}
+                                <strong className="text-[#0E1012]">Source:</strong> {st.sourceName}
                                 {st.lastVerifiedAt ? ` · Verified ${st.lastVerifiedAt}` : ''}
                               </p>
                             </div>
                           </div>
 
-                          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EAEAEA] pt-3">
+                          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DCDCD4] pt-3">
                             {st.website && (
                               <a
                                 href={st.website}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-xs font-medium text-[#737373] hover:text-[#281058]"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[#4E5258] hover:text-[#2F3CC8]"
                               >
                                 <ExternalLink className="h-3 w-3" />
                                 <span>Website</span>
@@ -1048,14 +1048,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                               <button
                                 type="button"
                                 onClick={() => handleToggleShortlistPrimary(st.id)}
-                                className="rounded-lg border border-[#EAEAEA] px-2.5 py-1 text-xs font-semibold text-[#16140F] hover:border-[#281058] hover:text-[#281058]"
+                                className="rounded-lg border border-[#DCDCD4] px-2.5 py-1 text-xs font-semibold text-[#0E1012] hover:border-[#2F3CC8] hover:text-[#2F3CC8]"
                               >
                                 {savedStartupIds.includes(st.id) ? 'Shortlisted' : '+ Shortlist'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => onViewStartup(st)}
-                                className="rounded-lg bg-[#16140F] px-2.5 py-1 text-xs font-semibold text-white"
+                                className="rounded-lg bg-[#0E1012] px-2.5 py-1 text-xs font-semibold text-white"
                               >
                                 Profile
                               </button>
@@ -1067,7 +1067,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   )}
 
                   {discResults.total > 12 && (
-                    <div className="flex items-center justify-between pt-2 text-xs text-[#737373]">
+                    <div className="flex items-center justify-between pt-2 text-xs text-[#4E5258]">
                       <span>
                         Page {discFilters.page} of {Math.ceil(discResults.total / 12)} ({discResults.total}{' '}
                         total)
@@ -1077,7 +1077,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           type="button"
                           disabled={discFilters.page <= 1}
                           onClick={() => setDiscFilters((f) => ({ ...f, page: f.page - 1 }))}
-                          className="rounded border border-[#EAEAEA] bg-white px-3 py-1 disabled:opacity-40"
+                          className="rounded border border-[#DCDCD4] bg-white px-3 py-1 disabled:opacity-40"
                         >
                           Prev
                         </button>
@@ -1085,7 +1085,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           type="button"
                           disabled={discFilters.page >= Math.ceil(discResults.total / 12)}
                           onClick={() => setDiscFilters((f) => ({ ...f, page: f.page + 1 }))}
-                          className="rounded border border-[#EAEAEA] bg-white px-3 py-1 disabled:opacity-40"
+                          className="rounded border border-[#DCDCD4] bg-white px-3 py-1 disabled:opacity-40"
                         >
                           Next
                         </button>
@@ -1098,7 +1098,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
               {/* D. SHORTLISTS */}
               {activeTab === 'shortlists' && (
                 <div className="space-y-5">
-                  <div className="flex flex-col gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4 sm:flex-row">
+                  <div className="flex flex-col gap-3 rounded-xl border border-[#DCDCD4] bg-white p-4 sm:flex-row">
                     <form
                       onSubmit={async (e) => {
                         e.preventDefault();
@@ -1114,11 +1114,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         value={newShortlistName}
                         onChange={(e) => setNewShortlistName(e.target.value)}
                         placeholder="Create named shortlist (e.g., Q4 DeepTech Cohort)..."
-                        className="flex-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#16140F] px-3.5 py-2 text-xs font-semibold text-white"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#0E1012] px-3.5 py-2 text-xs font-semibold text-white"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>Create</span>
@@ -1129,12 +1129,12 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       value={shortlistFilter}
                       onChange={(e) => setShortlistFilter(e.target.value)}
                       placeholder="Filter shortlisted..."
-                      className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs"
+                      className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
                     />
                     <select
                       value={shortlistSort}
                       onChange={(e) => setShortlistSort(e.target.value)}
-                      className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-xs"
+                      className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
                     >
                       <option value="added">Sort: Recently Added</option>
                       <option value="name">Sort: Name A–Z</option>
@@ -1156,24 +1156,24 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       );
 
                     return (
-                      <div key={sl.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAEAEA] pb-3">
+                      <div key={sl.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCD4] pb-3">
                           <div>
-                            <h3 className="font-serif text-xl text-[#16140F]">{sl.name}</h3>
-                            <p className="text-xs text-[#737373]">{items.length} startups</p>
+                            <h3 className="font-serif text-xl text-[#0E1012]">{sl.name}</h3>
+                            <p className="text-xs text-[#4E5258]">{items.length} startups</p>
                           </div>
                           <div className="flex gap-2">
                             <button
                               type="button"
                               onClick={() => setActiveTab('ai')}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#FDF2F8] px-3 py-1.5 text-xs font-semibold text-[#D83290]"
+                              className="inline-flex items-center gap-1 rounded-lg bg-[#EEF0FC] px-3 py-1.5 text-xs font-semibold text-[#3B49DF]"
                             >
                               <Sparkles className="h-3.5 w-3.5" />
                               <span>AI Analyse</span>
                             </button>
                             <a
                               href={api.getShortlistExportUrl(sl.id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F]"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012]"
                             >
                               <Download className="h-3.5 w-3.5" />
                               <span>Export CSV</span>
@@ -1182,17 +1182,17 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         </div>
 
                         {items.length === 0 ? (
-                          <p className="mt-3 text-sm text-[#737373]">No startups in this shortlist.</p>
+                          <p className="mt-3 text-sm text-[#4E5258]">No startups in this shortlist.</p>
                         ) : (
                           <div className="mt-3 space-y-3">
                             {items.map((item) => (
                               <div
                                 key={item.id}
-                                className="flex flex-col justify-between gap-3 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-3.5 sm:flex-row sm:items-center"
+                                className="flex flex-col justify-between gap-3 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3.5 sm:flex-row sm:items-center"
                               >
                                 <div className="flex-1">
-                                  <p className="font-bold text-[#16140F]">{item.name}</p>
-                                  <p className="text-xs text-[#737373]">
+                                  <p className="font-bold text-[#0E1012]">{item.name}</p>
+                                  <p className="text-xs text-[#4E5258]">
                                     {item.industry} · {item.headquarters} · {item.stage}
                                   </p>
                                   <input
@@ -1202,14 +1202,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                       api.updateShortlistNote(sl.id, item.id, e.target.value)
                                     }
                                     placeholder="Private investor note (auto-saved)..."
-                                    className="mt-2 w-full rounded border border-[#EAEAEA] bg-white px-2.5 py-1 text-xs sm:w-80"
+                                    className="mt-2 w-full rounded border border-[#DCDCD4] bg-white px-2.5 py-1 text-xs sm:w-80"
                                   />
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() => onViewStartup(item)}
-                                    className="rounded-lg border border-[#EAEAEA] bg-white px-2.5 py-1 text-xs font-semibold"
+                                    className="rounded-lg border border-[#DCDCD4] bg-white px-2.5 py-1 text-xs font-semibold"
                                   >
                                     Profile
                                   </button>
@@ -1224,8 +1224,8 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                     }
                                     className={`rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                                       compareIds.includes(item.id)
-                                        ? 'border-[#D83290] bg-[#FDF2F8] text-[#D83290]'
-                                        : 'border-[#EAEAEA] bg-white text-[#16140F]'
+                                        ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
+                                        : 'border-[#DCDCD4] bg-white text-[#0E1012]'
                                     }`}
                                   >
                                     {compareIds.includes(item.id) ? 'Comparing' : 'Compare'}
@@ -1236,7 +1236,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                       await api.removeShortlistItem(sl.id, item.id);
                                       await loadWorkspace();
                                     }}
-                                    className="rounded p-1 text-[#737373] hover:text-red-600"
+                                    className="rounded p-1 text-[#4E5258] hover:text-red-600"
                                     aria-label="Remove from shortlist"
                                   >
                                     <Trash2 className="h-4 w-4" />
@@ -1251,13 +1251,13 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   })}
 
                   {compareIds.length >= 2 && (
-                    <div className="overflow-x-auto rounded-xl border border-[#EAEAEA] bg-white p-5">
-                      <h3 className="mb-3 font-serif text-xl text-[#16140F]">
+                    <div className="overflow-x-auto rounded-xl border border-[#DCDCD4] bg-white p-5">
+                      <h3 className="mb-3 font-serif text-xl text-[#0E1012]">
                         Shortlisted Startup Comparison
                       </h3>
                       <table className="w-full text-left text-xs">
                         <thead>
-                          <tr className="border-b border-[#EAEAEA] text-[#737373]">
+                          <tr className="border-b border-[#DCDCD4] text-[#4E5258]">
                             <th className="py-2">Startup</th>
                             <th className="py-2">Industry</th>
                             <th className="py-2">Location</th>
@@ -1269,7 +1269,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           {allShortlistStartups
                             .filter((s) => compareIds.includes(s.id))
                             .map((s) => (
-                              <tr key={s.id} className="border-b border-[#EAEAEA]/60">
+                              <tr key={s.id} className="border-b border-[#DCDCD4]/60">
                                 <td className="py-2 font-bold">{s.name}</td>
                                 <td className="py-2">{s.industry}</td>
                                 <td className="py-2">{s.location}</td>
@@ -1287,18 +1287,18 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
               {/* E. OFFER LETTERS */}
               {activeTab === 'offers' && (
                 <div className="space-y-5">
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-5 sm:p-6">
-                    <h2 className="font-serif text-2xl text-[#000000]">
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6">
+                    <h2 className="font-serif text-2xl text-[#0E1012]">
                       Proposed Investment Offer Builder
                     </h2>
-                    <p className="mt-1 text-xs text-[#737373]">
+                    <p className="mt-1 text-xs text-[#4E5258]">
                       Generates a non-binding investment offer PDF for review. It is not a legally
                       binding agreement until definitive documents are executed by both parties.
                     </p>
 
                     <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Application *
                         </label>
                         <select
@@ -1308,7 +1308,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             const found = applications.find((a) => a.id === e.target.value);
                             if (found) setRecipientEmailOverride(found.founder_email);
                           }}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         >
                           {applications.map((a) => (
                             <option key={a.id} value={a.id}>
@@ -1318,32 +1318,32 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Confirm Recipient Email *
                         </label>
                         <input
                           type="email"
                           value={recipientEmailOverride}
                           onChange={(e) => setRecipientEmailOverride(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div className="flex gap-2">
                         <div className="w-24">
-                          <label className="block text-xs font-semibold text-[#737373] uppercase">
+                          <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                             Currency
                           </label>
                           <select
                             value={currency}
                             onChange={(e) => setCurrency(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-2 py-2 text-sm"
+                            className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-2 py-2 text-sm"
                           >
                             <option value="INR">INR</option>
                             <option value="USD">USD</option>
                           </select>
                         </div>
                         <div className="flex-1">
-                          <label className="block text-xs font-semibold text-[#737373] uppercase">
+                          <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                             Investment Amount *
                           </label>
                           <input
@@ -1351,18 +1351,18 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             value={proposedAmount}
                             onChange={(e) => setProposedAmount(e.target.value)}
                             placeholder="e.g., 2,50,00,000"
-                            className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Instrument Type
                         </label>
                         <select
                           value={instrumentType}
                           onChange={(e) => setInstrumentType(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         >
                           <option value="CCPS">CCPS</option>
                           <option value="iSAFE / SAFE">iSAFE / SAFE</option>
@@ -1371,7 +1371,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Valuation / Cap
                         </label>
                         <input
@@ -1379,11 +1379,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           value={valuation}
                           onChange={(e) => setValuation(e.target.value)}
                           placeholder="e.g., ₹25 Cr Pre-Money"
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Equity / Ownership Terms
                         </label>
                         <input
@@ -1391,70 +1391,70 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           value={equityTerms}
                           onChange={(e) => setEquityTerms(e.target.value)}
                           placeholder="e.g., 10% post-money, pro-rata rights"
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Investor Legal Entity Details
                         </label>
                         <input
                           type="text"
                           value={investorLegalDetails}
                           onChange={(e) => setInvestorLegalDetails(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Startup Legal Entity Details
                         </label>
                         <input
                           type="text"
                           value={startupLegalDetails}
                           onChange={(e) => setStartupLegalDetails(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                     </div>
 
                     <div className="mt-3.5">
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Proposed Terms &amp; Conditions *
                       </label>
                       <textarea
                         rows={3}
                         value={terms}
                         onChange={(e) => setTerms(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
 
                     <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Offer Expiry Date *
                         </label>
                         <input
                           type="date"
                           value={expiryDate}
                           onChange={(e) => setExpiryDate(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Authorized Signature *
                         </label>
                         <input
                           type="text"
                           value={signatureName}
                           onChange={(e) => setSignatureName(e.target.value)}
-                          className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#737373] uppercase">
+                        <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                           Supporting Attachment
                         </label>
                         <input
@@ -1465,24 +1465,24 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             const up = await api.uploadDocument(f, 'offer_attachment');
                             setOfferAttachmentId(up.id);
                           }}
-                          className="mt-1 w-full text-xs text-[#737373]"
+                          className="mt-1 w-full text-xs text-[#4E5258]"
                         />
                       </div>
                     </div>
 
                     <div className="mt-3.5">
-                      <label className="block text-xs font-semibold text-[#737373] uppercase">
+                      <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                         Additional Conditions &amp; Closing Due Dates
                       </label>
                       <input
                         type="text"
                         value={additionalConditions}
                         onChange={(e) => setAdditionalConditions(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
 
-                    <label className="mt-4 flex items-center gap-2 text-xs font-medium text-[#16140F]">
+                    <label className="mt-4 flex items-center gap-2 text-xs font-medium text-[#0E1012]">
                       <input
                         type="checkbox"
                         checked={confirmOfferSend}
@@ -1498,14 +1498,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <button
                         type="button"
                         onClick={() => setShowOfferPreview((p) => !p)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-4 py-2 text-xs font-semibold text-[#16140F]"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-4 py-2 text-xs font-semibold text-[#0E1012]"
                       >
                         {showOfferPreview ? 'Hide Preview' : 'Preview Offer'}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleCreateOffer(false)}
-                        className="rounded-lg border border-[#16140F] bg-white px-4 py-2 text-xs font-semibold text-[#16140F]"
+                        className="rounded-lg border border-[#0E1012] bg-white px-4 py-2 text-xs font-semibold text-[#0E1012]"
                       >
                         Save Draft &amp; Generate PDF
                       </button>
@@ -1521,8 +1521,8 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                     </div>
 
                     {showOfferPreview && (
-                      <div className="mt-4 rounded-xl border border-[#EAEAEA] bg-[#FAFAF8] p-5 text-xs">
-                        <p className="font-bold text-[#281058] uppercase">
+                      <div className="mt-4 rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-5 text-xs">
+                        <p className="font-bold text-[#2F3CC8] uppercase">
                           Non-Binding Proposed Investment Offer Preview
                         </p>
                         <p className="mt-2">
@@ -1540,28 +1540,28 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                   </div>
 
                   {/* Offer History */}
-                  <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-                    <h3 className="font-serif text-xl text-[#16140F]">Offer History &amp; Status</h3>
+                  <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+                    <h3 className="font-serif text-xl text-[#0E1012]">Offer History &amp; Status</h3>
                     {offers.length === 0 ? (
-                      <p className="mt-2 text-sm text-[#737373]">No offers created yet.</p>
+                      <p className="mt-2 text-sm text-[#4E5258]">No offers created yet.</p>
                     ) : (
                       <div className="mt-3 space-y-3">
                         {offers.map((o) => (
-                          <div key={o.id} className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
+                          <div key={o.id} className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                               <div>
-                                <p className="font-bold text-[#16140F]">
+                                <p className="font-bold text-[#0E1012]">
                                   {o.startup_name} — {o.currency} {o.proposed_amount} ({o.instrument_type})
                                 </p>
-                                <p className="text-xs text-[#737373]">
-                                  Status: <strong className="text-[#16140F]">{o.status}</strong> ·
+                                <p className="text-xs text-[#4E5258]">
+                                  Status: <strong className="text-[#0E1012]">{o.status}</strong> ·
                                   Expires {o.expiry_date} · Recipient: {o.founder_email}
                                 </p>
                                 {o.email_error && (
                                   <p className="mt-1 text-[11px] text-amber-700">{o.email_error}</p>
                                 )}
                                 {o.founder_response_note && (
-                                  <p className="mt-1 text-xs text-[#138808]">
+                                  <p className="mt-1 text-xs text-[#2F3CC8]">
                                     Founder Note: {o.founder_response_note}
                                   </p>
                                 )}
@@ -1571,9 +1571,9 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                   href={api.getOfferPdfUrl(o.id)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-lg border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-semibold text-[#16140F]"
+                                  className="inline-flex items-center gap-1 rounded-lg border border-[#DCDCD4] bg-white px-3 py-1.5 text-xs font-semibold text-[#0E1012]"
                                 >
-                                  <FileText className="h-3.5 w-3.5 text-[#281058]" />
+                                  <FileText className="h-3.5 w-3.5 text-[#2F3CC8]" />
                                   <span>Download PDF</span>
                                 </a>
                                 {!['Accepted', 'Declined', 'Withdrawn'].includes(o.status) && (
@@ -1583,7 +1583,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                       await api.withdrawOffer(o.id, 'Withdrawn by investor');
                                       await loadWorkspace();
                                     }}
-                                    className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#737373] hover:text-red-600"
+                                    className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#4E5258] hover:text-red-600"
                                   >
                                     Withdraw
                                   </button>
@@ -1591,7 +1591,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                               </div>
                             </div>
                             {o.history?.length > 0 && (
-                              <div className="mt-2 border-t border-[#EAEAEA] pt-2 text-[11px] text-[#737373]">
+                              <div className="mt-2 border-t border-[#DCDCD4] pt-2 text-[11px] text-[#4E5258]">
                                 {o.history.map((h) => `${h.status} (${h.created_at.slice(0, 10)})`).join(' → ')}
                               </div>
                             )}
@@ -1631,14 +1631,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         setError(err.message);
                       }
                     }}
-                    className="space-y-3 rounded-xl border border-[#EAEAEA] bg-white p-5"
+                    className="space-y-3 rounded-xl border border-[#DCDCD4] bg-white p-5"
                   >
-                    <h2 className="font-serif text-xl text-[#16140F]">Assign Diligence Task</h2>
+                    <h2 className="font-serif text-xl text-[#0E1012]">Assign Diligence Task</h2>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <select
                         value={asgAppId}
                         onChange={(e) => setAsgAppId(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         {applications.map((a) => (
                           <option key={a.id} value={a.id}>
@@ -1649,7 +1649,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <select
                         value={asgPriority}
                         onChange={(e) => setAsgPriority(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option value="High">Priority: High</option>
                         <option value="Medium">Priority: Medium</option>
@@ -1660,7 +1660,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         required
                         value={asgDueDate}
                         onChange={(e) => setAsgDueDate(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <input
@@ -1669,7 +1669,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       value={asgTitle}
                       onChange={(e) => setAsgTitle(e.target.value)}
                       placeholder="Assignment title *"
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                     <textarea
                       rows={2}
@@ -1677,7 +1677,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       value={asgDesc}
                       onChange={(e) => setAsgDesc(e.target.value)}
                       placeholder="Description *"
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <input
@@ -1685,14 +1685,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         value={asgInstructions}
                         onChange={(e) => setAsgInstructions(e.target.value)}
                         placeholder="Instructions (optional)"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <input
                         type="text"
                         value={asgRequirements}
                         onChange={(e) => setAsgRequirements(e.target.value)}
                         placeholder="Submission requirements (e.g., PDF + Excel)"
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1704,11 +1704,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                           const up = await api.uploadDocument(f, 'assignment_attachment');
                           setAsgAttachId(up.id);
                         }}
-                        className="text-xs text-[#737373]"
+                        className="text-xs text-[#4E5258]"
                       />
                       <button
                         type="submit"
-                        className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                        className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                       >
                         Create Assignment
                       </button>
@@ -1717,13 +1717,13 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
                   <div className="space-y-3">
                     {assignments.map((asg) => (
-                      <div key={asg.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={asg.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <p className="font-bold text-[#16140F]">{asg.title}</p>
-                            <p className="text-xs text-[#737373]">
+                            <p className="font-bold text-[#0E1012]">{asg.title}</p>
+                            <p className="text-xs text-[#4E5258]">
                               {asg.startup_name} · Priority: {asg.priority} · Due {asg.due_date} ·
-                              Status: <strong className="text-[#D83290]">{asg.status}</strong>
+                              Status: <strong className="text-[#3B49DF]">{asg.status}</strong>
                             </p>
                           </div>
                           <div className="flex gap-2">
@@ -1736,7 +1736,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                 });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#16140F]"
+                              className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#0E1012]"
                             >
                               Request Revisions
                             </button>
@@ -1749,28 +1749,28 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                 });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg bg-[#138808] px-3 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
                             >
                               Mark Completed
                             </button>
                           </div>
                         </div>
 
-                        <p className="mt-2 text-sm text-[#737373]">{asg.description}</p>
+                        <p className="mt-2 text-sm text-[#4E5258]">{asg.description}</p>
                         {asg.instructions && (
-                          <p className="mt-1 text-xs text-[#737373]">
+                          <p className="mt-1 text-xs text-[#4E5258]">
                             <strong>Instructions:</strong> {asg.instructions}
                           </p>
                         )}
                         {asg.submission_notes && (
-                          <div className="mt-3 rounded-lg bg-[#FAFAF8] p-3 text-xs">
+                          <div className="mt-3 rounded-lg bg-[#F4F4F0] p-3 text-xs">
                             <strong>Founder Submission:</strong> {asg.submission_notes}
                             {asg.submission_doc_id && (
                               <a
                                 href={api.getDocumentUrl(asg.submission_doc_id)}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="ml-2 font-semibold text-[#281058] underline"
+                                className="ml-2 font-semibold text-[#2F3CC8] underline"
                               >
                                 View Attachment
                               </a>
@@ -1785,14 +1785,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             setReviewCommentsMap((prev) => ({ ...prev, [asg.id]: e.target.value }))
                           }
                           placeholder="Review comments..."
-                          className="mt-3 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs"
+                          className="mt-3 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs"
                         />
 
                         {/* Discussion comments */}
-                        <div className="mt-3 border-t border-[#EAEAEA] pt-3">
+                        <div className="mt-3 border-t border-[#DCDCD4] pt-3">
                           {(asg.comments || []).map((c) => (
-                            <p key={c.id} className="mb-1 text-xs text-[#737373]">
-                              <strong className="text-[#16140F]">{c.author_name}:</strong> {c.comment}
+                            <p key={c.id} className="mb-1 text-xs text-[#4E5258]">
+                              <strong className="text-[#0E1012]">{c.author_name}:</strong> {c.comment}
                             </p>
                           ))}
                           <form
@@ -1813,11 +1813,11 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                 setCommentInputMap((prev) => ({ ...prev, [asg.id]: e.target.value }))
                               }
                               placeholder="Add comment or question..."
-                              className="flex-1 rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 text-xs"
+                              className="flex-1 rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 text-xs"
                             />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1 rounded bg-[#16140F] px-2.5 py-1 text-xs font-semibold text-white"
+                              className="inline-flex items-center gap-1 rounded bg-[#0E1012] px-2.5 py-1 text-xs font-semibold text-white"
                             >
                               <MessageSquare className="h-3 w-3" />
                               <span>Post</span>
@@ -1862,14 +1862,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         setError(err.message);
                       }
                     }}
-                    className="space-y-3 rounded-xl border border-[#EAEAEA] bg-white p-5"
+                    className="space-y-3 rounded-xl border border-[#DCDCD4] bg-white p-5"
                   >
-                    <h2 className="font-serif text-xl text-[#16140F]">Schedule Meeting</h2>
+                    <h2 className="font-serif text-xl text-[#0E1012]">Schedule Meeting</h2>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <select
                         value={mtgAppId}
                         onChange={(e) => setMtgAppId(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         {applications.map((a) => (
                           <option key={a.id} value={a.id}>
@@ -1882,12 +1882,12 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         required
                         value={mtgScheduledAt}
                         onChange={(e) => setMtgScheduledAt(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       />
                       <select
                         value={mtgTimezone}
                         onChange={(e) => setMtgTimezone(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option>Asia/Kolkata (IST)</option>
                         <option>UTC</option>
@@ -1897,7 +1897,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       <select
                         value={mtgDuration}
                         onChange={(e) => setMtgDuration(e.target.value)}
-                        className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                        className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                       >
                         <option value="15">15 minutes</option>
                         <option value="30">30 minutes</option>
@@ -1911,21 +1911,21 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                       value={mtgTitle}
                       onChange={(e) => setMtgTitle(e.target.value)}
                       placeholder="Meeting title *"
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                     <input
                       type="text"
                       value={mtgAgenda}
                       onChange={(e) => setMtgAgenda(e.target.value)}
                       placeholder="Agenda / key discussion topics"
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                     <input
                       type="url"
                       value={mtgLink}
                       onChange={(e) => setMtgLink(e.target.value)}
                       placeholder="Online meeting URL (paste your Zoom / Google Meet link)"
-                      className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm"
                     />
                     {workspace?.calendarConfig?.configured ? (
                       <label className="flex items-center gap-2 text-xs">
@@ -1937,14 +1937,14 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                         <span>Sync event to Google Calendar</span>
                       </label>
                     ) : (
-                      <p className="text-[11px] text-[#737373]">
+                      <p className="text-[11px] text-[#4E5258]">
                         Google Calendar sync requires GOOGLE_CALENDAR_ACCESS_TOKEN and
                         GOOGLE_CALENDAR_ID in server .env.
                       </p>
                     )}
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#281058] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                      className="rounded-lg bg-[#2F3CC8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                     >
                       Schedule &amp; Notify Founder
                     </button>
@@ -1952,25 +1952,25 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
 
                   {/* Upcoming & Past Meetings */}
                   <div className="space-y-4">
-                    <h3 className="font-serif text-xl text-[#16140F]">
+                    <h3 className="font-serif text-xl text-[#0E1012]">
                       Upcoming Meetings ({upcomingMeetings.length})
                     </h3>
                     {upcomingMeetings.map((m) => (
-                      <div key={m.id} className="rounded-xl border border-[#EAEAEA] bg-white p-5">
+                      <div key={m.id} className="rounded-xl border border-[#DCDCD4] bg-white p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="font-bold text-[#16140F]">{m.title}</p>
-                            <p className="text-xs text-[#737373]">
+                            <p className="font-bold text-[#0E1012]">{m.title}</p>
+                            <p className="text-xs text-[#4E5258]">
                               {m.startup_name} · {m.scheduled_at} ({m.timezone}, {m.duration_minutes}m) ·
                               Status: <strong>{m.status}</strong> · Attendance: {m.attendance_status}
                             </p>
-                            {m.agenda && <p className="mt-1 text-xs text-[#737373]">Agenda: {m.agenda}</p>}
+                            {m.agenda && <p className="mt-1 text-xs text-[#4E5258]">Agenda: {m.agenda}</p>}
                             {m.meeting_link && (
                               <a
                                 href={m.meeting_link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="mt-1 inline-block text-xs font-semibold text-[#281058] underline"
+                                className="mt-1 inline-block text-xs font-semibold text-[#2F3CC8] underline"
                               >
                                 Join Meeting Link
                               </a>
@@ -1987,7 +1987,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                 });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg bg-[#138808] px-3 py-1.5 text-xs font-semibold text-white"
+                              className="rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
                             >
                               Mark Completed
                             </button>
@@ -1997,7 +1997,7 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                                 await api.updateMeetingInvestor(m.id, { status: 'Cancelled' });
                                 await loadWorkspace();
                               }}
-                              className="rounded-lg border border-[#EAEAEA] px-3 py-1.5 text-xs font-semibold text-[#737373]"
+                              className="rounded-lg border border-[#DCDCD4] px-3 py-1.5 text-xs font-semibold text-[#4E5258]"
                             >
                               Cancel
                             </button>
@@ -2013,25 +2013,25 @@ export function InvestorWorkspace({ user, onCloseWorkspace, onSignOut, onViewSta
                             api.updateMeetingInvestor(m.id, { notes: mtgNotesMap[m.id] || '' })
                           }
                           placeholder="Record meeting notes (auto-saves on blur)..."
-                          className="mt-3 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs"
+                          className="mt-3 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs"
                         />
                       </div>
                     ))}
 
                     {pastMeetings.length > 0 && (
                       <>
-                        <h3 className="pt-2 font-serif text-xl text-[#16140F]">
+                        <h3 className="pt-2 font-serif text-xl text-[#0E1012]">
                           Past &amp; Completed Meetings ({pastMeetings.length})
                         </h3>
                         {pastMeetings.map((m) => (
-                          <div key={m.id} className="rounded-xl border border-[#EAEAEA] bg-white p-4 text-xs">
-                            <p className="font-bold text-[#16140F]">
+                          <div key={m.id} className="rounded-xl border border-[#DCDCD4] bg-white p-4 text-xs">
+                            <p className="font-bold text-[#0E1012]">
                               {m.title} ({m.status})
                             </p>
-                            <p className="text-[#737373]">
+                            <p className="text-[#4E5258]">
                               {m.startup_name} · {m.scheduled_at}
                             </p>
-                            {m.notes && <p className="mt-1 text-[#16140F]">Notes: {m.notes}</p>}
+                            {m.notes && <p className="mt-1 text-[#0E1012]">Notes: {m.notes}</p>}
                           </div>
                         ))}
                       </>

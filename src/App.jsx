@@ -10,7 +10,6 @@ import { OpportunitiesNetwork } from './components/OpportunitiesNetwork';
 import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
-import { ScrollDownHint } from './components/ScrollDownHint';
 import { ReelsSection } from './components/ReelsSection';
 import { FounderJourneySection } from './components/FounderJourneySection';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
@@ -427,7 +426,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#4E5258]">
             Loading Investor Workspace...
           </div>
         }
@@ -446,7 +445,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#4E5258]">
             Loading Founder Workspace...
           </div>
         }
@@ -466,7 +465,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#4E5258]">
             Loading {userSession.role === 'mentor' ? 'Mentor' : 'Expert'} Workspace...
           </div>
         }
@@ -484,7 +483,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#F7F6F3] text-sm text-[#545B62]">
+          <div className="flex min-h-screen items-center justify-center bg-[#F4F4F0] text-sm text-[#4E5258]">
             Loading Institutional Workspace...
           </div>
         }
@@ -501,7 +500,7 @@ export default function App() {
     return (
       <Suspense
         fallback={
-          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#4E5258]">
             Loading Admin Operations Workspace...
           </div>
         }
@@ -536,7 +535,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="min-h-screen bg-[var(--bg)] pb-24 text-[var(--text)]">
       {!isHomeRoute && navbarEl}
 
       <main>
@@ -641,7 +640,7 @@ export default function App() {
               element={
                 <Suspense
                   fallback={
-                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
                       Loading Investor Platform...
                     </div>
                   }
@@ -667,7 +666,7 @@ export default function App() {
               element={
                 <Suspense
                   fallback={
-                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
                       Loading Startup Profile...
                     </div>
                   }
@@ -689,7 +688,7 @@ export default function App() {
               element={
                 <Suspense
                   fallback={
-                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
                       Loading Founder Platform...
                     </div>
                   }
@@ -710,9 +709,9 @@ export default function App() {
               path="/workspace/founder"
               element={
                 authChecking ? (
-                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                  <div className="p-8 text-sm text-[#4E5258]">Verifying session...</div>
                 ) : userSession?.role === 'founder' ? (
-                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Founder Workspace...</div>}>
+                  <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Founder Workspace...</div>}>
                     <FounderWorkspace
                       user={userSession}
                       opportunities={opportunities}
@@ -730,9 +729,9 @@ export default function App() {
               path="/workspace/investor"
               element={
                 authChecking ? (
-                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                  <div className="p-8 text-sm text-[#4E5258]">Verifying session...</div>
                 ) : userSession?.role === 'investor' ? (
-                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Investor Workspace...</div>}>
+                  <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Investor Workspace...</div>}>
                     <InvestorWorkspace
                       user={userSession}
                       onCloseWorkspace={() => navigate('/')}
@@ -749,9 +748,9 @@ export default function App() {
               path="/workspace/institution"
               element={
                 authChecking ? (
-                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                  <div className="p-8 text-sm text-[#4E5258]">Verifying session...</div>
                 ) : userSession?.role === 'institution' ? (
-                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Institutional Workspace...</div>}>
+                  <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Institutional Workspace...</div>}>
                     <InstitutionWorkspace userSession={userSession} onClose={() => navigate('/')} />
                   </Suspense>
                 ) : (
@@ -763,9 +762,9 @@ export default function App() {
               path="/workspace/admin"
               element={
                 authChecking ? (
-                  <div className="p-8 text-sm text-[#545B62]">Verifying session...</div>
+                  <div className="p-8 text-sm text-[#4E5258]">Verifying session...</div>
                 ) : userSession?.role === 'admin' ? (
-                  <Suspense fallback={<div className="p-8 text-sm text-[#545B62]">Loading Admin Workspace...</div>}>
+                  <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Admin Workspace...</div>}>
                     <AdminWorkspace user={userSession} onCloseWorkspace={() => navigate('/')} onSignOut={handleSignOut} />
                   </Suspense>
                 ) : (
@@ -783,8 +782,6 @@ export default function App() {
         onOpenInfo={(type) => setLegalModalType(type)}
         onNavigateSection={handleNavigateSection}
       />
-
-      {isHomeRoute && <ScrollDownHint />}
 
       {/* Modals */}
       <StartupDetailModal

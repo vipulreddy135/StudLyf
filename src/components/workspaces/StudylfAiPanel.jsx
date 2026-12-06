@@ -118,24 +118,24 @@ export function StudylfAiPanel({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#EAEAEA] bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EAEAEA] pb-4">
+      <div className="rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCDCD4] pb-4">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#D83290]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#3B49DF]" />
               <span className="studylf-gradient-text font-bold">STUDYLF AI</span>
             </div>
-            <h2 className="mt-1 font-serif text-2xl text-[#000000]">
+            <h2 className="mt-1 font-serif text-2xl text-[#0E1012]">
               Startup &amp; Diligence Intelligence Assistant
             </h2>
-            <p className="mt-1 text-xs text-[#737373]">
+            <p className="mt-1 text-xs text-[#4E5258]">
               Operates strictly on authorized workspace database records. Supports human decisions
               and never auto-approves or auto-rejects investments.
             </p>
           </div>
           <span
             className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${isConfigured
-              ? 'border-[#138808]/30 bg-[#138808]/10 text-[#0f6806]'
+              ? 'border-[#2F3CC8]/30 bg-[#2F3CC8]/10 text-[#2530A8]'
               : 'border-amber-300 bg-amber-50 text-amber-800'
               }`}
           >
@@ -164,13 +164,13 @@ export function StudylfAiPanel({
         {/* Context Selectors */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label className="block text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+            <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
               Startup Context
             </label>
             <select
               value={selectedStartupId}
               onChange={(e) => setSelectedStartupId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm text-[#16140F]"
+              className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
             >
               <option value="">All Authorized Startups</option>
               {startups.map((st) => (
@@ -183,13 +183,13 @@ export function StudylfAiPanel({
 
           {applications.length > 0 && (
             <div>
-              <label className="block text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+              <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
                 Application Context
               </label>
               <select
                 value={selectedAppId}
                 onChange={(e) => setSelectedAppId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm text-[#16140F]"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
               >
                 <option value="">None selected</option>
                 {applications.map((a) => (
@@ -203,13 +203,13 @@ export function StudylfAiPanel({
 
           {shortlists.length > 0 && (
             <div>
-              <label className="block text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+              <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
                 Shortlist Context
               </label>
               <select
                 value={selectedShortlistId}
                 onChange={(e) => setSelectedShortlistId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-2 text-sm text-[#16140F]"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
               >
                 <option value="">Create New Shortlist</option>
                 {shortlists.map((sl) => (
@@ -228,7 +228,7 @@ export function StudylfAiPanel({
             type="button"
             disabled={loading || !selectedStartupId}
             onClick={() => runTask('startup_analysis', 'Analyze startup profile, business model, market opportunity, and risks.')}
-            className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F] disabled:opacity-40"
+            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
           >
             Startup Analysis
           </button>
@@ -236,7 +236,7 @@ export function StudylfAiPanel({
             type="button"
             disabled={loading || !selectedStartupId}
             onClick={() => runTask('auto_tag', 'Generate relevant classification tags for human review.')}
-            className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F] disabled:opacity-40"
+            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
           >
             Auto-Tagging
           </button>
@@ -245,7 +245,7 @@ export function StudylfAiPanel({
               type="button"
               disabled={loading || !selectedAppId}
               onClick={() => runTask('application_analysis', 'Summarize application, missing data, and due diligence questions.')}
-              className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F] disabled:opacity-40"
+              className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
             >
               Application Summary &amp; Diligence
             </button>
@@ -255,7 +255,7 @@ export function StudylfAiPanel({
               type="button"
               disabled={loading || !selectedStartupId}
               onClick={() => runTask('draft_offer', 'Draft proposed non-binding offer letter terms for human review.')}
-              className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1.5 text-xs font-semibold text-[#16140F] hover:border-[#16140F] disabled:opacity-40"
+              className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
             >
               Draft Offer Terms
             </button>
@@ -280,7 +280,7 @@ export function StudylfAiPanel({
                 ? 'Ask STUDYLF AI (e.g., "Compare the startups in my shortlist")...'
                 : 'Ask STUDYLF AI (e.g., "What information is missing from my investor application?")...'
             }
-            className="flex-1 rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#16140F] focus:border-[#16140F] focus:bg-white focus:outline-none"
+            className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3.5 py-2.5 text-sm text-[#0E1012] focus:border-[#0E1012] focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
@@ -302,7 +302,7 @@ export function StudylfAiPanel({
                 setPrompt(s);
                 runTask('prompt_query', s);
               }}
-              className="rounded-full border border-[#EAEAEA] bg-[#FAFAF8] px-3 py-1 text-[11.5px] text-[#737373] hover:border-[#D83290] hover:text-[#281058]"
+              className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1 text-[11.5px] text-[#4E5258] hover:border-[#3B49DF] hover:text-[#2F3CC8]"
             >
               {s}
             </button>
@@ -317,31 +317,31 @@ export function StudylfAiPanel({
       )}
 
       {result && (
-        <div className="space-y-4 rounded-xl border border-[#EAEAEA] bg-white p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAEAEA] pb-3">
-            <h3 className="font-serif text-2xl text-[#000000]">{result.headline}</h3>
-            <span className="rounded-full bg-[#F5F5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#16140F]">
+        <div className="space-y-4 rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCD4] pb-3">
+            <h3 className="font-serif text-2xl text-[#0E1012]">{result.headline}</h3>
+            <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E1012]">
               {result.aiMode}
             </span>
           </div>
-          <p className="text-sm leading-relaxed text-[#737373]">{result.summary}</p>
+          <p className="text-sm leading-relaxed text-[#4E5258]">{result.summary}</p>
 
           {[
-            { label: 'Verified Sourced Facts', items: result.sourcedFacts, color: '#138808' },
-            { label: 'User-Provided Information', items: result.userProvidedInfo, color: '#16140F' },
-            { label: 'AI Suggestions (Advisory)', items: result.aiSuggestions, color: '#D83290' },
-            { label: 'Missing Information', items: result.missingInformation, color: '#b91c1c' },
+            { label: 'Verified Sourced Facts', items: result.sourcedFacts, color: '#2F3CC8' },
+            { label: 'User-Provided Information', items: result.userProvidedInfo, color: '#0E1012' },
+            { label: 'AI Suggestions (Advisory)', items: result.aiSuggestions, color: '#3B49DF' },
+            { label: 'Missing Information', items: result.missingInformation, color: '#0E1012' },
           ].map(
             (group) =>
               group.items?.length > 0 && (
-                <div key={group.label} className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
+                <div key={group.label} className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
                   <h4
                     className="text-xs font-semibold tracking-wider uppercase"
                     style={{ color: group.color }}
                   >
                     {group.label}
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#16140F]/85">
+                  <ul className="mt-2 space-y-1.5 text-sm text-[#0E1012]/85">
                     {group.items.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span
@@ -357,11 +357,11 @@ export function StudylfAiPanel({
           )}
 
           {result.sections?.map((sec) => (
-            <div key={sec.title} className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
-              <h4 className="text-xs font-semibold tracking-wider text-[#16140F] uppercase">
+            <div key={sec.title} className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
+              <h4 className="text-xs font-semibold tracking-wider text-[#0E1012] uppercase">
                 {sec.title}
               </h4>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#16140F]/85">
+              <ul className="mt-2 space-y-1.5 text-sm text-[#0E1012]/85">
                 {sec.items?.map((item, idx) => (
                   <li key={idx}>• {item}</li>
                 ))}
@@ -370,17 +370,17 @@ export function StudylfAiPanel({
           ))}
 
           {approvedTags.length > 0 && (
-            <div className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
+            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#16140F] uppercase">
-                  <Tag className="h-3.5 w-3.5 text-[#D83290]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#0E1012] uppercase">
+                  <Tag className="h-3.5 w-3.5 text-[#3B49DF]" />
                   <span>Suggested Tags (Edit &amp; Approve)</span>
                 </span>
                 <button
                   type="button"
                   disabled={savingTag}
                   onClick={handleSaveApprovedTags}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#138808] px-3 py-1.5 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>Approve &amp; Save Tags</span>
@@ -390,13 +390,13 @@ export function StudylfAiPanel({
                 {approvedTags.map((t) => (
                   <span
                     key={t}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#EAEAEA] bg-white px-3 py-1 text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDCD4] bg-white px-3 py-1 text-xs font-semibold"
                   >
                     <span>{t}</span>
                     <button
                       type="button"
                       onClick={() => setApprovedTags((prev) => prev.filter((x) => x !== t))}
-                      className="text-[#737373] hover:text-[#D83290]"
+                      className="text-[#4E5258] hover:text-[#3B49DF]"
                     >
                       ×
                     </button>
@@ -407,24 +407,24 @@ export function StudylfAiPanel({
           )}
 
           {result.matchedStartups?.length > 0 && userRole === 'investor' && (
-            <div className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
+            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#16140F]">
+                <p className="text-xs font-semibold text-[#0E1012]">
                   Matched Database Records ({result.matchedStartups.length})
                 </p>
                 <button
                   type="button"
                   onClick={handleSaveMatchedToShortlist}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#281058] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#D83290]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F3CC8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
                 >
                   <BookmarkPlus className="h-3.5 w-3.5" />
                   <span>Save Matches to Shortlist</span>
                 </button>
               </div>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#737373]">
+              <ul className="mt-2.5 space-y-1.5 text-xs text-[#4E5258]">
                 {result.matchedStartups.map((m) => (
                   <li key={m.id}>
-                    <strong className="text-[#16140F]">{m.name}:</strong> {m.reason}
+                    <strong className="text-[#0E1012]">{m.name}:</strong> {m.reason}
                   </li>
                 ))}
               </ul>
@@ -432,33 +432,33 @@ export function StudylfAiPanel({
           )}
 
           {result.draftText && onUseDraftText && (
-            <div className="rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] p-4">
-              <p className="text-xs font-semibold text-[#737373] uppercase">Draft Proposal Text</p>
-              <p className="mt-1.5 text-sm text-[#16140F]">{result.draftText}</p>
+            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
+              <p className="text-xs font-semibold text-[#4E5258] uppercase">Draft Proposal Text</p>
+              <p className="mt-1.5 text-sm text-[#0E1012]">{result.draftText}</p>
               <button
                 type="button"
                 onClick={() => onUseDraftText(result.draftText)}
-                className="mt-3 rounded-lg bg-[#16140F] px-3 py-1.5 text-xs font-semibold text-white"
+                className="mt-3 rounded-lg bg-[#0E1012] px-3 py-1.5 text-xs font-semibold text-white"
               >
                 Copy Draft to Offer Builder
               </button>
             </div>
           )}
 
-          {statusMsg && <p className="text-xs font-semibold text-[#138808]">{statusMsg}</p>}
+          {statusMsg && <p className="text-xs font-semibold text-[#2F3CC8]">{statusMsg}</p>}
         </div>
       )}
 
       {conversations.length > 0 && (
-        <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-          <h3 className="text-xs font-semibold tracking-wider text-[#737373] uppercase">
+        <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+          <h3 className="text-xs font-semibold tracking-wider text-[#4E5258] uppercase">
             Recent AI Session History
           </h3>
-          <ul className="mt-3 divide-y divide-[#EAEAEA] text-xs">
+          <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
             {conversations.slice(0, 5).map((c) => (
               <li key={c.id} className="py-2">
-                <p className="font-semibold text-[#16140F]">{c.prompt}</p>
-                <p className="text-[#737373]">
+                <p className="font-semibold text-[#0E1012]">{c.prompt}</p>
+                <p className="text-[#4E5258]">
                   {c.model_used} · {c.created_at.slice(0, 16)}
                 </p>
               </li>

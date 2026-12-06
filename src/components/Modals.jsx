@@ -27,21 +27,21 @@ function ModalShell({ open, onClose, title, maxWidth = 'max-w-2xl', children }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#16140F]/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className={`relative max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-[#EAEAEA] bg-[#FAFAF8] p-6 shadow-xl sm:p-8`}
+        className={`relative max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-6 shadow-xl sm:p-8`}
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#EAEAEA] bg-white text-[#737373] transition-colors hover:border-[#16140F] hover:text-[#16140F]"
+          className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCDCD4] bg-white text-[#4E5258] transition-colors hover:border-[#0E1012] hover:text-[#0E1012]"
         >
           <X className="h-4.5 w-4.5" />
         </button>
@@ -77,17 +77,17 @@ export function StartupDetailModal({
         <div className="flex flex-wrap items-center gap-3.5">
           <StartupLogo startup={startup} size="lg" />
           <div>
-            <h3 className="font-serif text-2xl text-[#000000] sm:text-3xl">{startup.name}</h3>
-            <p className="mt-0.5 text-sm font-medium text-[#737373]">
+            <h3 className="font-serif text-2xl text-[#0E1012] sm:text-3xl">{startup.name}</h3>
+            <p className="mt-0.5 text-sm font-medium text-[#4E5258]">
               {startup.category} · {startup.stage} · {startup.location}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-[#EAEAEA] bg-white p-4 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-[#DCDCD4] bg-white p-4 sm:grid-cols-3">
         <div>
-          <span className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
             Official Website
           </span>
           {startup.website ? (
@@ -95,57 +95,57 @@ export function StartupDetailModal({
               href={startup.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#16140F] hover:text-[#281058] hover:underline"
+              className="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E1012] hover:text-[#2F3CC8] hover:underline"
             >
-              <Globe className="h-3.5 w-3.5 text-[#138808]" />
+              <Globe className="h-3.5 w-3.5 text-[#2F3CC8]" />
               <span>{startup.website.replace(/^https?:\/\/(www\.)?/, '')}</span>
             </a>
           ) : (
-            <p className="mt-0.5 text-sm font-semibold text-[#16140F]">Not provided</p>
+            <p className="mt-0.5 text-sm font-semibold text-[#0E1012]">Not provided</p>
           )}
         </div>
         <div>
-          <span className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
             Founders
           </span>
-          <p className="mt-0.5 text-sm font-semibold text-[#16140F]">{startup.founders}</p>
+          <p className="mt-0.5 text-sm font-semibold text-[#0E1012]">{startup.founders}</p>
         </div>
         <div>
-          <span className="text-[11px] font-semibold tracking-wider text-[#737373] uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
             Headquarters
           </span>
-          <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#16140F]">
-            <MapPin className="h-3.5 w-3.5 text-[#D83290]" />
+          <p className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-[#0E1012]">
+            <MapPin className="h-3.5 w-3.5 text-[#3B49DF]" />
             {startup.location}
           </p>
         </div>
       </div>
 
       <div className="mt-6 space-y-4">
-        <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-          <h4 className="text-xs font-semibold tracking-wider text-[#737373] uppercase">
+        <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+          <h4 className="text-xs font-semibold tracking-wider text-[#4E5258] uppercase">
             Overview
           </h4>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-[#16140F]">
+          <p className="mt-1.5 text-[15px] leading-relaxed text-[#0E1012]">
             {startup.shortDescription}
           </p>
         </div>
 
         {(startup.businessModel || startup.fundingRequirements) && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-              <h4 className="text-xs font-semibold tracking-wider text-[#281058] uppercase">
+            <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+              <h4 className="text-xs font-semibold tracking-wider text-[#2F3CC8] uppercase">
                 Business Model
               </h4>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#4E5258]">
                 {startup.businessModel || 'Platform & Enterprise Operations'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#EAEAEA] bg-white p-5">
-              <h4 className="text-xs font-semibold tracking-wider text-[#138808] uppercase">
+            <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
+              <h4 className="text-xs font-semibold tracking-wider text-[#2F3CC8] uppercase">
                 Funding Stage &amp; Requirements
               </h4>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#737373]">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#4E5258]">
                 {startup.stage}
                 {startup.fundingRequirements ? ` — ${startup.fundingRequirements}` : ''}
               </p>
@@ -155,14 +155,14 @@ export function StartupDetailModal({
       </div>
 
       {showConnectForm ? (
-        <div className="mt-6 rounded-xl border border-[#EAEAEA] bg-white p-5">
+        <div className="mt-6 rounded-xl border border-[#DCDCD4] bg-white p-5">
           {connectSent ? (
             <div className="py-3 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[#138808]" />
-              <h4 className="mt-2 font-serif text-xl text-[#16140F]">
+              <CheckCircle2 className="mx-auto h-8 w-8 text-[#2F3CC8]" />
+              <h4 className="mt-2 font-serif text-xl text-[#0E1012]">
                 Added to Shortlist &amp; Workspace
               </h4>
-              <p className="mt-1 text-sm text-[#737373]">
+              <p className="mt-1 text-sm text-[#4E5258]">
                 Use your Investor Workspace to manage shortlists, assignments, meetings, and offer
                 letters.
               </p>
@@ -176,7 +176,7 @@ export function StartupDetailModal({
               }}
               className="space-y-3"
             >
-              <h4 className="text-sm font-bold text-[#16140F]">
+              <h4 className="text-sm font-bold text-[#0E1012]">
                 Save &amp; Record Note for {startup.name}
               </h4>
               <textarea
@@ -185,7 +185,7 @@ export function StartupDetailModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={`Record thesis notes or outreach focus for ${startup.name}...`}
-                className="w-full rounded-lg border border-[#EAEAEA] bg-[#FAFAF8] px-3.5 py-2 text-sm text-[#16140F]"
+                className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3.5 py-2 text-sm text-[#0E1012]"
               />
               <button
                 type="submit"
@@ -198,17 +198,17 @@ export function StartupDetailModal({
           )}
         </div>
       ) : (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAEAEA] pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCDCD4] pt-5">
           <button
             type="button"
             onClick={() => onToggleSave(startup.id)}
             className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
               isSaved
-                ? 'border-[#D83290]/40 bg-[#FDF2F8] text-[#D83290]'
-                : 'border-[#EAEAEA] bg-white text-[#16140F] hover:border-[#281058]'
+                ? 'border-[#3B49DF]/40 bg-[#EEF0FC] text-[#3B49DF]'
+                : 'border-[#DCDCD4] bg-white text-[#0E1012] hover:border-[#2F3CC8]'
             }`}
           >
-            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#D83290]' : ''}`} />
+            <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-[#3B49DF]' : ''}`} />
             <span>{isSaved ? 'Saved in Shortlist' : 'Save Startup'}</span>
           </button>
 
@@ -216,9 +216,9 @@ export function StartupDetailModal({
             <button
               type="button"
               onClick={() => setShowConnectForm(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#281058] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D83290]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2F3CC8] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3B49DF]"
             >
-              <Send className="h-4 w-4 text-[#E87048]" />
+              <Send className="h-4 w-4 text-[#3B49DF]" />
               <span>Shortlist / Connect</span>
             </button>
           ) : (
@@ -228,7 +228,7 @@ export function StartupDetailModal({
                 onClose();
                 onOpenAuth('investor');
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#16140F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0E1012] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
             >
               <span>Sign In as Investor to Connect</span>
             </button>
@@ -388,10 +388,10 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
       maxWidth="max-w-2xl"
     >
       <div className="pr-8">
-        <span className="text-xs font-semibold tracking-[0.14em] text-[#D83290] uppercase">
+        <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
           STUDYLF Platform Access
         </span>
-        <h3 className="mt-1 font-serif text-3xl text-[#000000]">
+        <h3 className="mt-1 font-serif text-3xl text-[#0E1012]">
           {activeTab === 'signin'
             ? 'Sign In to Your Workspace'
             : activeTab === 'investor'
@@ -403,7 +403,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
       </div>
 
       {/* Role Tabs */}
-      <div className="mt-5 grid grid-cols-4 gap-1.5 rounded-xl border border-[#EAEAEA] bg-white p-1">
+      <div className="mt-5 grid grid-cols-4 gap-1.5 rounded-xl border border-[#DCDCD4] bg-white p-1">
         {[
           { id: 'founder', label: 'Founder' },
           { id: 'investor', label: 'Investor' },
@@ -418,8 +418,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               setError('');
             }}
             className={`rounded-lg py-2 text-xs font-semibold transition-colors sm:text-[13px] ${activeTab === tab.id
-              ? 'bg-[#16140F] text-white'
-              : 'text-[#737373] hover:text-[#16140F]'
+              ? 'bg-[#0E1012] text-white'
+              : 'text-[#4E5258] hover:text-[#0E1012]'
               }`}
           >
             {tab.label}
@@ -433,7 +433,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
         </div>
       )}
       {successMsg && (
-        <div className="mt-4 rounded-lg border border-[#138808]/30 bg-[#138808]/10 p-3 text-xs font-medium text-[#0f6806]">
+        <div className="mt-4 rounded-lg border border-[#2F3CC8]/30 bg-[#2F3CC8]/10 p-3 text-xs font-medium text-[#2530A8]">
           {successMsg}
         </div>
       )}
@@ -463,7 +463,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 }}
                 className="space-y-3"
               >
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-[#4E5258]">
                   Enter your account email. Requires configured SMTP or Resend delivery on the
                   server to dispatch reset tokens.
                 </p>
@@ -473,20 +473,20 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Account email"
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
                 />
                 <div className="flex gap-2">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 rounded-lg bg-[#16140F] py-2.5 text-sm font-semibold text-white"
+                    className="flex-1 rounded-lg bg-[#0E1012] py-2.5 text-sm font-semibold text-white"
                   >
                     {submitting ? 'Sending...' : 'Send Reset Token'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setResetMode('reset')}
-                    className="rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-xs font-semibold"
+                    className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-xs font-semibold"
                   >
                     Have Token?
                   </button>
@@ -523,7 +523,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Account email"
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2 text-sm"
                 />
                 <input
                   type="text"
@@ -531,7 +531,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   value={resetToken}
                   onChange={(e) => setResetToken(e.target.value)}
                   placeholder="Reset token from email"
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2 text-sm"
                 />
                 <input
                   type="password"
@@ -539,12 +539,12 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   value={newResetPassword}
                   onChange={(e) => setNewResetPassword(e.target.value)}
                   placeholder="New password (min 6 chars)"
-                  className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg bg-[#16140F] py-2.5 text-sm font-semibold text-white"
+                  className="w-full rounded-lg bg-[#0E1012] py-2.5 text-sm font-semibold text-white"
                 >
                   {submitting ? 'Updating...' : 'Reset Password'}
                 </button>
@@ -556,15 +556,15 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 setResetMode('none');
                 setError('');
               }}
-              className="text-xs font-semibold text-[#281058] hover:text-[#D83290]"
+              className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF]"
             >
               Back to Sign In
             </button>
           </div>
         ) : (
           <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
-            <div className="rounded-lg border border-[#EAEAEA] bg-white p-3.5 text-xs text-[#737373]">
-              <p className="font-semibold text-[#16140F]">Demo Evaluation Accounts:</p>
+            <div className="rounded-lg border border-[#DCDCD4] bg-white p-3.5 text-xs text-[#4E5258]">
+              <p className="font-semibold text-[#0E1012]">Demo Evaluation Accounts:</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button
                   type="button"
@@ -572,7 +572,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     setEmail('investor@studylf.in');
                     setPassword('Studylf@2026');
                   }}
-                  className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#281058]"
+                  className="rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 font-medium text-[#0E1012] hover:border-[#2F3CC8]"
                 >
                   Fill Investor (investor@studylf.in)
                 </button>
@@ -582,7 +582,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     setEmail('founder@studylf.in');
                     setPassword('Studylf@2026');
                   }}
-                  className="rounded border border-[#EAEAEA] bg-[#FAFAF8] px-2.5 py-1 font-medium text-[#16140F] hover:border-[#281058]"
+                  className="rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 font-medium text-[#0E1012] hover:border-[#2F3CC8]"
                 >
                   Fill Founder (founder@studylf.in)
                 </button>
@@ -590,7 +590,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#737373] uppercase">
+              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Email *
               </label>
               <input
@@ -598,12 +598,12 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Password *
                 </label>
                 <button
@@ -613,7 +613,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     setError('');
                     setSuccessMsg('');
                   }}
-                  className="text-xs font-semibold text-[#281058] hover:text-[#D83290] hover:underline"
+                  className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -623,13 +623,13 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg bg-[#16140F] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
+              className="w-full rounded-lg bg-[#0E1012] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
             >
               {submitting ? 'Signing In...' : 'Sign In'}
             </button>
@@ -645,8 +645,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   type="button"
                   onClick={() => setNetworkRole(r)}
                   className={`flex-1 rounded-lg border py-2 text-xs font-semibold capitalize ${networkRole === r
-                    ? 'border-[#16140F] bg-[#16140F] text-white'
-                    : 'border-[#EAEAEA] bg-white text-[#16140F]'
+                    ? 'border-[#0E1012] bg-[#0E1012] text-white'
+                    : 'border-[#DCDCD4] bg-white text-[#0E1012]'
                     }`}
                 >
                   Register as {r}
@@ -658,7 +658,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
           {/* Core Auth Fields */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-[#737373] uppercase">
+              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Full Name *
               </label>
               <input
@@ -666,11 +666,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#737373] uppercase">
+              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Email *
               </label>
               <input
@@ -678,11 +678,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#737373] uppercase">
+              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Phone Number {activeTab !== 'mentor' ? '*' : ''}
               </label>
               <input
@@ -691,11 +691,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91"
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#737373] uppercase">
+              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Password (min 6 chars) *
               </label>
               <input
@@ -704,7 +704,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -713,7 +713,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             <>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Startup Name *
                   </label>
                   <input
@@ -721,11 +721,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     required
                     value={startupName}
                     onChange={(e) => setStartupName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Website
                   </label>
                   <input
@@ -733,17 +733,17 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     placeholder="https://yourstartup.in"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Industry *
                   </label>
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   >
                     {STARTUP_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -753,13 +753,13 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     State *
                   </label>
                   <select
                     value={stateId}
                     onChange={(e) => setStateId(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   >
                     {indiaMap.locations
                       .slice()
@@ -772,7 +772,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Headquarters City *
                   </label>
                   <input
@@ -781,11 +781,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={headquarters}
                     onChange={(e) => setHeadquarters(e.target.value)}
                     placeholder="e.g., Bengaluru"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Founding Year *
                   </label>
                   <input
@@ -793,17 +793,17 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     required
                     value={foundingYear}
                     onChange={(e) => setFoundingYear(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Funding Stage *
                   </label>
                   <select
                     value={fundingStage}
                     onChange={(e) => setFundingStage(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   >
                     <option value="Pre-Seed">Pre-Seed</option>
                     <option value="Seed">Seed</option>
@@ -811,7 +811,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Funding Requirements *
                   </label>
                   <input
@@ -820,13 +820,13 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={fundingRequirements}
                     onChange={(e) => setFundingRequirements(e.target.value)}
                     placeholder="e.g., Pre-Seed capital for MVP & pilots"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Startup Description *
                 </label>
                 <textarea
@@ -834,16 +834,16 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   required
                   value={startupDescription}
                   onChange={(e) => setStartupDescription(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Pitch Deck Upload (PDF)
                 </label>
-                <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#EAEAEA] bg-white px-3.5 py-2.5 text-xs text-[#737373] hover:border-[#281058]">
-                  <Upload className="h-4 w-4 text-[#D83290]" />
+                <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[#DCDCD4] bg-white px-3.5 py-2.5 text-xs text-[#4E5258] hover:border-[#2F3CC8]">
+                  <Upload className="h-4 w-4 text-[#3B49DF]" />
                   <span>{pitchDeckName || 'Select PDF pitch deck (max 10 MB)'}</span>
                   <input
                     type="file"
@@ -870,7 +870,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             <>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Organization / Fund Name *
                   </label>
                   <input
@@ -878,17 +878,17 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     required
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Investor Type *
                   </label>
                   <select
                     value={investorType}
                     onChange={(e) => setInvestorType(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   >
                     <option>Angel Investor</option>
                     <option>Venture Capital</option>
@@ -897,18 +897,18 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Website
                   </label>
                   <input
                     type="text"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Location *
                   </label>
                   <input
@@ -917,11 +917,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={investorLocation}
                     onChange={(e) => setInvestorLocation(e.target.value)}
                     placeholder="Mumbai, Maharashtra"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Investment Range
                   </label>
                   <input
@@ -929,24 +929,24 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={investmentRange}
                     onChange={(e) => setInvestmentRange(e.target.value)}
                     placeholder="e.g., Pre-Seed to Seed"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Portfolio Info
                   </label>
                   <input
                     type="text"
                     value={portfolioInfo}
                     onChange={(e) => setPortfolioInfo(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Preferred Industries
                 </label>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -956,8 +956,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                       type="button"
                       onClick={() => toggleArr(preferredIndustries, setPreferredIndustries, c)}
                       className={`rounded-full px-2.5 py-1 text-xs font-medium ${preferredIndustries.includes(c)
-                        ? 'bg-[#16140F] text-white'
-                        : 'border border-[#EAEAEA] bg-white text-[#16140F]'
+                        ? 'bg-[#0E1012] text-white'
+                        : 'border border-[#DCDCD4] bg-white text-[#0E1012]'
                         }`}
                     >
                       {c}
@@ -967,7 +967,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Investment Stages
                 </label>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -979,7 +979,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                       className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                         investmentStages.includes(st)
                           ? 'studylf-gradient-bg text-white'
-                          : 'border border-[#EAEAEA] bg-white text-[#16140F]'
+                          : 'border border-[#DCDCD4] bg-white text-[#0E1012]'
                       }`}
                     >
                       {st}
@@ -989,7 +989,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Investment Preferences *
                 </label>
                 <textarea
@@ -997,7 +997,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   required
                   value={investmentPreferences}
                   onChange={(e) => setInvestmentPreferences(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                 />
               </div>
             </>
@@ -1007,7 +1007,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             <>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Professional Experience *
                   </label>
                   <input
@@ -1016,11 +1016,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={experienceYears}
                     onChange={(e) => setExperienceYears(e.target.value)}
                     placeholder="e.g., 12 years"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Organization *
                   </label>
                   <input
@@ -1028,11 +1028,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     required
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Expertise *
                   </label>
                   <input
@@ -1040,18 +1040,18 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     required
                     value={expertise}
                     onChange={(e) => setExpertise(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     {networkRole === 'expert' ? 'Expert Category *' : 'Industry *'}
                   </label>
                   {networkRole === 'expert' ? (
                     <select
                       value={expertCategory}
                       onChange={(e) => setExpertCategory(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                     >
                       {[
                         'Legal',
@@ -1070,7 +1070,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     <select
                       value={industry}
                       onChange={(e) => setIndustry(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                     >
                       {STARTUP_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -1081,7 +1081,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     Availability *
                   </label>
                   <input
@@ -1090,11 +1090,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={availability}
                     onChange={(e) => setAvailability(e.target.value)}
                     placeholder="e.g., Weekdays 5–7 PM IST"
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#737373] uppercase">
+                  <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                     LinkedIn Profile
                   </label>
                   <input
@@ -1102,12 +1102,12 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                     value={linkedin}
                     onChange={(e) => setLinkedin(e.target.value)}
                     placeholder="https://linkedin.com/in/..."
-                    className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#737373] uppercase">
+                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                   Profile Description *
                 </label>
                 <textarea
@@ -1115,7 +1115,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   required
                   value={profileDescription}
                   onChange={(e) => setProfileDescription(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#EAEAEA] bg-white px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-sm"
                 />
               </div>
             </>
@@ -1157,19 +1157,19 @@ export function LegalInfoModal({ infoType, onClose }) {
       maxWidth="max-w-lg"
     >
       <div className="pr-8">
-        <span className="text-xs font-semibold tracking-[0.14em] text-[#737373] uppercase">
+        <span className="text-xs font-semibold tracking-[0.14em] text-[#4E5258] uppercase">
           STUDYLF
         </span>
-        <h3 className="mt-1 font-serif text-2xl text-[#000000]">{titles[infoType]}</h3>
+        <h3 className="mt-1 font-serif text-2xl text-[#0E1012]">{titles[infoType]}</h3>
       </div>
 
       {infoType === 'contact' && (
         <div className="mt-5">
           {contactSent ? (
-            <div className="rounded-xl border border-[#EAEAEA] bg-white p-6 text-center">
-              <CheckCircle2 className="mx-auto h-8 w-8 text-[#138808]" />
-              <p className="mt-2 font-semibold text-[#16140F]">Message Received</p>
-              <p className="mt-1 text-sm text-[#737373]">
+            <div className="rounded-xl border border-[#DCDCD4] bg-white p-6 text-center">
+              <CheckCircle2 className="mx-auto h-8 w-8 text-[#2F3CC8]" />
+              <p className="mt-2 font-semibold text-[#0E1012]">Message Received</p>
+              <p className="mt-1 text-sm text-[#4E5258]">
                 Thank you for reaching out to the STUDYLF ecosystem team.
               </p>
             </div>
@@ -1181,30 +1181,30 @@ export function LegalInfoModal({ infoType, onClose }) {
               }}
               className="space-y-3.5"
             >
-              <p className="text-sm text-[#737373]">
+              <p className="text-sm text-[#4E5258]">
                 Questions about ecosystem partnerships, founder onboarding, or investor verification?
               </p>
               <input
                 type="text"
                 required
                 placeholder="Your Name"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
               <input
                 type="email"
                 required
                 placeholder="Email Address"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
               <textarea
                 rows={3}
                 required
                 placeholder="How can we help?"
-                className="w-full rounded-lg border border-[#EAEAEA] bg-white px-3.5 py-2.5 text-sm"
+                className="w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#16140F] py-2.5 text-sm font-semibold text-white hover:bg-black"
+                className="w-full rounded-lg bg-[#0E1012] py-2.5 text-sm font-semibold text-white hover:bg-black"
               >
                 Send Inquiry
               </button>
@@ -1214,7 +1214,7 @@ export function LegalInfoModal({ infoType, onClose }) {
       )}
 
       {infoType === 'privacy' && (
-        <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#737373]">
+        <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#4E5258]">
           <p>
             STUDYLF protects founder pitch decks, private investor notes, and application materials
             with role-based access controls so private records are visible only to authorized
@@ -1224,7 +1224,7 @@ export function LegalInfoModal({ infoType, onClose }) {
       )}
 
       {infoType === 'terms' && (
-        <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#737373]">
+        <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#4E5258]">
           <p>
             STUDYLF provides discovery, diligence, and workspace tooling for India&apos;s startup
             and investor ecosystem. Offer letters generated on the platform are non-binding

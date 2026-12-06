@@ -25,7 +25,7 @@ export function StartupLogo({ startup, size = 'md' }) {
   if (startup.logo && !imgFailed) {
     return (
       <div
-        className={`flex shrink-0 items-center justify-center overflow-hidden border border-[#EAEAEA] bg-white shadow-2xs ${dims}`}
+        className={`flex shrink-0 items-center justify-center overflow-hidden border border-[#DCDCD4] bg-white shadow-2xs ${dims}`}
       >
         <img
           src={startup.logo}
@@ -41,8 +41,8 @@ export function StartupLogo({ startup, size = 'md' }) {
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center border border-[#EAEAEA] font-sans text-xs font-bold tracking-wider text-white shadow-2xs ${dims}`}
-      style={{ backgroundColor: startup.accent || '#16140F' }}
+      className={`flex shrink-0 items-center justify-center border border-[#DCDCD4] font-sans text-xs font-bold tracking-wider text-white shadow-2xs ${dims}`}
+      style={{ backgroundColor: startup.accent || '#0E1012' }}
       aria-label={`${startup.name} mark`}
     >
       {monogramText}

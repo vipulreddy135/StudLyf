@@ -34,36 +34,48 @@
 }
 
 :root {
-  /* Wix Reference Palette + StudLyf Orange Highlight */
-  --bg: #FAF8F1;
+  /* Light Band Tokens (Althor Stone + Mind Wave Clarity) */
+  --bg: #F4F4F0;
   --surface: #FFFFFF;
-  --bg-dark: #380D16;
-  --text: #380D16;
-  --text-ink: #20080D;
-  --text-muted: #5C464B;
-  --text-on-dark: #FAF8F1;
-  --text-muted-on-dark: #E8DDE0;
-  --accent: #E87048;
-  --accent-deep: #C85A32;
-  --border: #E3DED2;
-  --border-strong: #20080D;
-  --font-heading: "Cormorant Garamond", "Source Serif 4", Georgia, serif;
-  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --surface-muted: #EAEAE4;
+  --text: #0E1012;
+  --text-muted: #4E5258;
+  --border: #DCDCD4;
+
+  /* Dark Band Tokens (Astrox Obsidian) */
+  --bg-dark: #141518;
+  --text-on-dark: #F4F4F0;
+  --muted-on-dark: #B6B9BF;
+  --border-on-dark: rgba(244, 244, 240, 0.16);
+
+  /* Single Accent (Cobalt-Indigo — Zero Red/Orange/Coral/Maroon) */
+  --accent: #3B49DF;
+  --accent-text: #2F3CC8;
+  --accent-deep: #2530A8;
+  --accent-on-dark: #818CF8;
+  --ink: #0A0A0A;
+  --text-ink: var(--ink);
+  --border-strong: var(--ink);
+  --text-muted-on-dark: var(--muted-on-dark);
+
+  /* Typography */
+  --font-heading: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Alias tokens for existing components */
+  /* Aliases for existing components */
   --bg-paper: var(--bg);
   --bg-surface: var(--surface);
   --ink-primary: var(--text);
   --ink-secondary: var(--text-muted);
   --accent-forest: var(--bg-dark);
-  --accent-brass: var(--accent-deep);
+  --accent-brass: var(--accent-text);
   --accent-oxblood: var(--bg-dark);
   --border-line: var(--border);
   --studylf-orange: var(--accent);
-  --studylf-orange-deep: var(--accent-deep);
+  --studylf-orange-deep: var(--accent-text);
   --studylf-navy: var(--bg-dark);
-  --studylf-gradient: linear-gradient(100deg, var(--accent) 0%, var(--accent-deep) 100%);
+  --studylf-gradient: var(--bg-dark);
   --navbar-height: 73px;
 }
 
@@ -98,20 +110,31 @@
     font-family: var(--font-heading);
     letter-spacing: -0.015em;
   }
+
+  ::selection {
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
   .studylf-section {
     border-bottom: 1px solid var(--border);
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
+    background-color: var(--bg);
+    color: var(--text);
+    padding-block: clamp(64px, 10vw, 140px);
   }
 
-  @media (min-width: 640px) {
-    .studylf-section {
-      padding-top: 6rem;
-      padding-bottom: 6rem;
-    }
+  .studylf-section-dark {
+    border-bottom: 1px solid var(--border-on-dark);
+    background-color: var(--bg-dark);
+    color: var(--text-on-dark);
+    padding-block: clamp(64px, 10vw, 140px);
   }
 
   .studylf-container {
@@ -248,22 +271,69 @@
     outline-offset: 2px;
   }
 
-  .studylf-btn-secondary {
-    background-color: #FFFFFF;
-    border: 1px solid #16140F;
-    color: #16140F;
+  .studylf-btn-dark {
+    background-color: var(--bg);
+    border: 1px solid var(--bg);
+    color: var(--ink);
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
 
-  .studylf-btn-secondary:hover:not(:disabled) {
-    background-color: #FFF5F0;
-    border-color: #E87048;
-    color: #E87048;
+  .studylf-btn-dark:hover:not(:disabled) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
   }
 
-  .studylf-btn-secondary:focus-visible {
-    outline: 2px solid #E87048;
-    outline-offset: 2px;
+  .studylf-btn-dark-outline {
+    background-color: transparent;
+    border: 1px solid var(--border-on-dark);
+    color: var(--text-on-dark);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .studylf-btn-dark-outline:hover:not(:disabled) {
+    background-color: var(--text-on-dark);
+    border-color: var(--text-on-dark);
+    color: var(--ink);
+  }
+
+  .studylf-btn-accent {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .studylf-btn-accent:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow: 0 10px 24px -10px rgba(232, 112, 72, 0.45);
+  }
+
+  .studylf-input {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    border-radius: 0.75rem;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .studylf-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232, 112, 72, 0.18);
+  }
+
+  .studylf-photo {
+    object-fit: cover;
+    filter: sepia(0.06) contrast(1.02) saturate(0.96);
+  }
+
+  .studylf-stat {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .studylf-reels-wheel {
@@ -315,14 +385,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8D8D2;
+  background: var(--border);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8B8B0;
+  background: var(--text-muted);
 }
