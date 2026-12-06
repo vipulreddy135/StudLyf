@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "DM Serif Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Official STUDYLF Logo Brand Palette */
+  --color-brand-purple: #281058;
+  --color-brand-deep-purple: #281050;
+  --color-brand-violet: #7920A5;
+  --color-brand-magenta: #D83290;
+  --color-brand-pink: #E84050;
+  --color-brand-coral: #E87048;
+  --color-brand-tint: #F5F1FA;
+  --color-brand-tint-magenta: #FDF2F8;
+
+  --color-canvas: #FFFFFF;
+  --color-subtle: #F5F5F5;
+  --color-ink: #16140F;
+  --color-ink-black: #000000;
+  --color-muted: #737373;
+  --color-hairline: #EAEAEA;
+  --color-india-green: #138808;
+}
+
+:root {
+  --studylf-orange: #E87048;
+  --studylf-orange-deep: #D85C34;
+  --studylf-navy: #0B0F1A;
+  --studylf-gradient: linear-gradient(100deg, #F26522 0%, #E87048 55%, #D85C34 100%);
+  --navbar-height: 73px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #16140F;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .studylf-gradient-bg {
+    background-image: var(--studylf-gradient);
+  }
+
+  .studylf-gradient-line {
+    background-image: var(--studylf-gradient);
+  }
+
+  .studylf-gradient-text {
+    background-image: var(--studylf-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .studylf-section-anchor {
+    scroll-margin-top: calc(var(--navbar-height) + 32px);
+  }
+
+  .studylf-btn-primary {
+    background-image: var(--studylf-gradient);
+    color: #FFFFFF;
+    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .studylf-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 10px 24px -10px rgba(232, 112, 72, 0.45);
+  }
+
+  .studylf-btn-primary:focus-visible {
+    outline: 2px solid #E87048;
+    outline-offset: 2px;
+  }
+
+  .studylf-btn-secondary {
+    background-color: #FFFFFF;
+    border: 1px solid #16140F;
+    color: #16140F;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .studylf-btn-secondary:hover:not(:disabled) {
+    background-color: #FFF5F0;
+    border-color: #E87048;
+    color: #E87048;
+  }
+
+  .studylf-btn-secondary:focus-visible {
+    outline: 2px solid #E87048;
+    outline-offset: 2px;
+  }
+
+  .studylf-reels-wheel {
+    animation: studylf-wheel-spin 30s linear infinite;
+  }
+
+  .studylf-reels-counter-spin {
+    animation: studylf-wheel-counter-spin 30s linear infinite;
+  }
+}
+
+@keyframes studylf-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes studylf-wheel-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .studylf-reels-wheel,
+  .studylf-reels-counter-spin {
+    animation: none !important;
+  }
+}
+
+/* Crisp tabular numbers for stats and funding figures */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D8D2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B8B0;
+}

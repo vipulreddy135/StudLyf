@@ -1,0 +1,705 @@
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { SAMPLE_STARTUPS } from './data/ecosystemData';
+import { api, getStoredToken, setStoredToken } from './services/api';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { InvestorsSection } from './components/InvestorsSection';
+import { FoundersSection } from './components/FoundersSection';
+import { OpportunitiesNetwork } from './components/OpportunitiesNetwork';
+import { AboutSection } from './components/AboutSection';
+import { Footer } from './components/Footer';
+import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
+import { ScrollDownHint } from './components/ScrollDownHint';
+import { ReelsSection } from './components/ReelsSection';
+import { FounderJourneySection } from './components/FounderJourneySection';
+import { EcosystemVideoSection } from './components/EcosystemVideoSection';
+import { EcosystemSection } from './components/EcosystemSection';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
+const InvestorPage = lazy(() =>
+  import('./pages/InvestorPage').then((m) => ({
+    default: m.InvestorPage,
+  }))
+);
+const FounderPage = lazy(() =>
+  import('./pages/FounderPage').then((m) => ({
+    default: m.FounderPage,
+  }))
+);
+const StartupProfilePage = lazy(() =>
+  import('./pages/StartupProfilePage').then((m) => ({
+    default: m.StartupProfilePage,
+  }))
+);
+
+const InvestorWorkspace = lazy(() =>
+  import('./components/workspaces/InvestorWorkspace').then((m) => ({
+    default: m.InvestorWorkspace,
+  }))
+);
+const FounderWorkspace = lazy(() =>
+  import('./components/workspaces/FounderWorkspace').then((m) => ({
+    default: m.FounderWorkspace,
+  }))
+);
+const MentorExpertWorkspace = lazy(() =>
+  import('./components/workspaces/MentorExpertWorkspace').then((m) => ({
+    default: m.MentorExpertWorkspace,
+  }))
+);
+const AdminWorkspace = lazy(() =>
+  import('./components/workspaces/AdminWorkspace').then((m) => ({
+    default: m.AdminWorkspace,
+  }))
+);
+
+const NAV_SECTION_IDS = ['ecosystem', 'investors', 'founders', 'opportunities', 'reels', 'about'];
+
+export default function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomeRoute = location.pathname === '/';
+  const isInvestorsRoute = location.pathname === '/investors';
+  const isFoundersRoute = location.pathname === '/founders';
+
+  const [startups, setStartups] = useState(SAMPLE_STARTUPS);
+  const [loadingStartups, setLoadingStartups] = useState(true);
+  const [opportunities, setOpportunities] = useState({
+    grants: [],
+    investors: [],
+    mentors: [],
+    experts: [],
+  });
+  const [savedIds, setSavedIds] = useState(['razorpay']);
+  const [viewCounts, setViewCounts] = useState({});
+  const [selectedStartup, setSelectedStartup] = useState(null);
+  const [authModalMode, setAuthModalMode] = useState(null);
+  const [legalModalType, setLegalModalType] = useState(null);
+  const [userSession, setUserSession] = useState(null);
+  const [workspaceOpen, setWorkspaceOpenState] = useState(false);
+
+  const setWorkspaceOpen = useCallback((open) => {
+    try {
+      localStorage.setItem('studylf_workspace_open', open ? '1' : '0');
+    } catch {
+      // Ignore storage failures
+    }
+    setWorkspaceOpenState(open);
+  }, []);
+
+  // Scroll-triggered navigation: hidden at top while India Map Hero fills 100svh
+  const heroRef = useRef(null);
+  const cleanupScrollCorrectionRef = useRef(null);
+  const [navVisible, setNavVisible] = useState(false);
+  const [activeSection, setActiveSection] = useState('about');
+
+  const savedStartups = useMemo(
+    () => startups.filter((s) => savedIds.includes(s.id)),
+    [startups, savedIds]
+  );
+
+  // Hydrate startups, opportunities, and existing JWT session from backend
+  const refreshPublicData = useCallback(async () => {
+    try {
+      const [stpRes, oppRes] = await Promise.all([
+        api.getStartups({ limit: 100 }),
+        api.getOpportunities(),
+      ]);
+      if (stpRes?.startups?.length > 0) setStartups(stpRes.startups);
+      if (oppRes) setOpportunities(oppRes);
+    } catch {
+      // Static build fallback when backend isn't running
+    } finally {
+      setLoadingStartups(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPublicData();
+    const token = getStoredToken();
+    if (token) {
+      api
+        .me()
+        .then((res) => {
+          if (res?.user) {
+            setUserSession(res.user);
+            if (localStorage.getItem('studylf_workspace_open') === '1') {
+              setWorkspaceOpenState(true);
+            }
+          }
+        })
+        .catch(() => {
+          setStoredToken('');
+          localStorage.removeItem('studylf_workspace_open');
+        });
+    }
+  }, [refreshPublicData]);
+
+  // Scroll to top when entering /investors or /founders directly
+  useEffect(() => {
+    if (!isHomeRoute) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [isHomeRoute, location.pathname]);
+
+  // Reveal sticky navigation only after visitor scrolls past both Hero and FounderJourneySection
+  useEffect(() => {
+    if (workspaceOpen || !isHomeRoute) return;
+    const heroEl = heroRef.current;
+    const journeyEl = document.getElementById('founder-journey');
+    if (!heroEl) return;
+
+    let heroInView = true;
+    let journeyInView = false;
+
+    const syncVisibility = () => {
+      setNavVisible(!heroInView && !journeyInView);
+    };
+
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        heroInView = entry.isIntersecting;
+        syncVisibility();
+      },
+      { threshold: 0.08 }
+    );
+    heroObserver.observe(heroEl);
+
+    let journeyObserver = null;
+    if (journeyEl) {
+      journeyObserver = new IntersectionObserver(
+        ([entry]) => {
+          journeyInView = entry.isIntersecting;
+          syncVisibility();
+        },
+        { rootMargin: '-12% 0px -12% 0px', threshold: 0 }
+      );
+      journeyObserver.observe(journeyEl);
+    }
+
+    return () => {
+      heroObserver.disconnect();
+      journeyObserver?.disconnect();
+    };
+  }, [workspaceOpen, isHomeRoute]);
+
+  // Active section highlight
+  useEffect(() => {
+    if (workspaceOpen || !isHomeRoute) return;
+    const observedIds = ['ecosystem', 'investors', 'founders', 'opportunities', 'reels', 'about'];
+    const sectionEls = observedIds
+      .map((id) => document.querySelector(`[data-nav-section="${id}"]`))
+      .filter(Boolean);
+    if (sectionEls.length === 0) return;
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+        if (visibleEntries.length === 0) return;
+
+        visibleEntries.sort(
+          (a, b) => Math.abs(a.boundingClientRect.top - 105) - Math.abs(b.boundingClientRect.top - 105)
+        );
+        const topId = visibleEntries[0].target.getAttribute('data-nav-section');
+        if (NAV_SECTION_IDS.includes(topId)) {
+          setActiveSection(topId);
+        }
+      },
+      {
+        rootMargin: '-110px 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    sectionEls.forEach((el) => sectionObserver.observe(el));
+
+    const handleBottomCheck = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        setActiveSection('about');
+      }
+    };
+    window.addEventListener('scroll', handleBottomCheck, { passive: true });
+
+    return () => {
+      sectionObserver.disconnect();
+      window.removeEventListener('scroll', handleBottomCheck);
+    };
+  }, [workspaceOpen]);
+
+  const scrollToSection = useCallback((sectionId, { behavior = 'smooth', updateHistory = true } = {}) => {
+    const rawId = (sectionId || 'top').replace(/^#/, '');
+    const cleanId = rawId === 'map-story' ? 'ecosystem' : rawId;
+    const target = document.getElementById(cleanId);
+    if (!target) return;
+
+    const targetHash = cleanId === 'top' ? '' : `#${cleanId}`;
+    if (updateHistory && window.location.hash !== targetHash) {
+      const nextUrl = targetHash || window.location.pathname + window.location.search;
+      window.history.pushState({ sectionId: cleanId }, '', nextUrl);
+    }
+
+    if (NAV_SECTION_IDS.includes(cleanId)) {
+      setActiveSection(cleanId);
+    } else if (cleanId === 'opportunities') {
+      setActiveSection('founders');
+    }
+
+    cleanupScrollCorrectionRef.current?.();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const effectiveBehavior = prefersReduced ? 'auto' : behavior;
+    let settled = effectiveBehavior === 'auto';
+    let userInterrupted = false;
+
+    const cancelAll = () => {
+      userInterrupted = true;
+      ro.disconnect();
+      window.removeEventListener('wheel', cancelAll);
+      window.removeEventListener('touchstart', cancelAll);
+      window.removeEventListener('keydown', onKeyInterrupt);
+      window.removeEventListener('scrollend', onScrollEnd);
+      window.removeEventListener('scroll', onScrollDebounce);
+      clearTimeout(scrollDebounceTimer);
+      clearTimeout(idleDisconnectTimer);
+    };
+
+    const onKeyInterrupt = (e) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+        cancelAll();
+      }
+    };
+
+    let scrollDebounceTimer = null;
+    let idleDisconnectTimer = null;
+
+    const getExpectedTop = () => {
+      if (cleanId === 'top') return 0;
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--navbar-height');
+      const navH = Number.parseFloat(raw) || 73;
+      return navH + 32;
+    };
+
+    const realignIfShifted = () => {
+      if (userInterrupted || !settled) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const expectedTop = getExpectedTop();
+      const diff = target.getBoundingClientRect().top - expectedTop;
+      const currentY = window.scrollY;
+      // Skip adjustment if section is near page bottom and already clamped at maxScroll
+      const atBottomClamp = diff > 0 && currentY >= maxScroll - 2;
+      if (Math.abs(diff) > 3 && !atBottomClamp) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    };
+
+    const onScrollEnd = () => {
+      settled = true;
+      realignIfShifted();
+    };
+
+    const onScrollDebounce = () => {
+      if (settled) return;
+      clearTimeout(scrollDebounceTimer);
+      scrollDebounceTimer = setTimeout(() => {
+        settled = true;
+        realignIfShifted();
+      }, 140);
+    };
+
+    const mainEl = document.querySelector('main') || document.body;
+    const ro = new ResizeObserver(() => {
+      if (userInterrupted) return;
+      realignIfShifted();
+      clearTimeout(idleDisconnectTimer);
+      idleDisconnectTimer = setTimeout(cancelAll, 500);
+    });
+    ro.observe(mainEl);
+
+    window.addEventListener('wheel', cancelAll, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelAll, { passive: true, once: true });
+    window.addEventListener('keydown', onKeyInterrupt, { passive: true });
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    window.addEventListener('scroll', onScrollDebounce, { passive: true });
+    idleDisconnectTimer = setTimeout(cancelAll, 1800);
+
+    cleanupScrollCorrectionRef.current = cancelAll;
+
+    target.scrollIntoView({ behavior: effectiveBehavior, block: 'start' });
+    if (effectiveBehavior === 'auto') {
+      requestAnimationFrame(() => realignIfShifted());
+    }
+  }, []);
+
+  const handleNavigateSection = useCallback(
+    (sectionId) => {
+      const cleanId = (sectionId || 'top').replace(/^#/, '');
+      if (cleanId === 'investors') {
+        navigate('/investors');
+        return;
+      }
+      if (cleanId === 'founders') {
+        navigate('/founders');
+        return;
+      }
+      if (!isHomeRoute) {
+        navigate(cleanId === 'top' ? '/' : `/#${cleanId}`);
+        return;
+      }
+      scrollToSection(cleanId, { behavior: 'smooth', updateHistory: true });
+    },
+    [isHomeRoute, navigate, scrollToSection]
+  );
+
+  // Sync direct #hash URL on load/refresh, workspace exit, and browser Back/Forward
+  useEffect(() => {
+    if (workspaceOpen || !isHomeRoute) return;
+
+    const syncFromHash = (behavior = 'auto') => {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId) {
+        requestAnimationFrame(() => {
+          scrollToSection(hashId, { behavior, updateHistory: false });
+        });
+      }
+    };
+
+    syncFromHash('auto');
+
+    const onHistoryChange = () => {
+      if (window.location.pathname !== '/') return;
+      const hashId = window.location.hash.replace(/^#/, '') || 'top';
+      scrollToSection(hashId, { behavior: 'smooth', updateHistory: false });
+    };
+
+    window.addEventListener('hashchange', onHistoryChange);
+    window.addEventListener('popstate', onHistoryChange);
+    return () => {
+      window.removeEventListener('hashchange', onHistoryChange);
+      window.removeEventListener('popstate', onHistoryChange);
+      cleanupScrollCorrectionRef.current?.();
+    };
+  }, [workspaceOpen, isHomeRoute, location.hash, scrollToSection]);
+
+  const handleViewDetails = useCallback((startup) => {
+    setSelectedStartup(startup);
+    setViewCounts((prev) => ({
+      ...prev,
+      [startup.id]: (prev[startup.id] || 0) + 1,
+    }));
+  }, []);
+
+  const handleToggleSave = (startupId) => {
+    setSavedIds((prev) =>
+      prev.includes(startupId) ? prev.filter((id) => id !== startupId) : [...prev, startupId]
+    );
+  };
+
+  const handleAuthSuccess = (token, user) => {
+    setStoredToken(token);
+    setUserSession(user);
+    refreshPublicData();
+    if (['investor', 'founder', 'mentor', 'expert', 'admin'].includes(user.role)) {
+      setWorkspaceOpen(true);
+    }
+  };
+
+  const handleSignOut = () => {
+    setStoredToken('');
+    setUserSession(null);
+    setWorkspaceOpen(false);
+  };
+
+  // Render dedicated SaaS Workspace when open
+  if (workspaceOpen && userSession?.role === 'investor') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+            Loading Investor Workspace...
+          </div>
+        }
+      >
+        <InvestorWorkspace
+          user={userSession}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+          onViewStartup={handleViewDetails}
+        />
+      </Suspense>
+    );
+  }
+
+  if (workspaceOpen && userSession?.role === 'founder') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+            Loading Founder Workspace...
+          </div>
+        }
+      >
+        <FounderWorkspace
+          user={userSession}
+          opportunities={opportunities}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+          onStartupUpdated={refreshPublicData}
+        />
+      </Suspense>
+    );
+  }
+
+  if (workspaceOpen && (userSession?.role === 'mentor' || userSession?.role === 'expert')) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+            Loading {userSession.role === 'mentor' ? 'Mentor' : 'Expert'} Workspace...
+          </div>
+        }
+      >
+        <MentorExpertWorkspace
+          user={userSession}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+        />
+      </Suspense>
+    );
+  }
+
+  if (workspaceOpen && userSession?.role === 'admin') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] text-sm text-[#737373]">
+            Loading Admin Operations Workspace...
+          </div>
+        }
+      >
+        <AdminWorkspace
+          user={userSession}
+          onCloseWorkspace={() => setWorkspaceOpen(false)}
+          onSignOut={handleSignOut}
+          onDataUpdated={refreshPublicData}
+        />
+      </Suspense>
+    );
+  }
+
+  const resolvedActiveNav = isInvestorsRoute
+    ? 'investors'
+    : isFoundersRoute
+      ? 'founders'
+      : activeSection;
+
+  const navbarEl = (
+    <Navbar
+      visible={isHomeRoute ? navVisible : true}
+      activeSection={resolvedActiveNav}
+      showBackHome={!isHomeRoute}
+      onNavigateSection={handleNavigateSection}
+      onOpenAuth={(mode) => setAuthModalMode(mode)}
+      userSession={userSession}
+      onOpenWorkspace={() => setWorkspaceOpen(true)}
+      onSignOut={handleSignOut}
+    />
+  );
+
+  return (
+    <div className="min-h-screen bg-[#FFFFFF] text-[#171717]">
+      {!isHomeRoute && navbarEl}
+
+      <main>
+        <ErrorBoundary>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <>
+                  {/* 1. Initial Viewport: Split-screen Brand Narrative + Interactive Animated Map of India */}
+                  <Hero
+                    ref={heroRef}
+                    startups={startups}
+                    savedIds={savedIds}
+                    viewCounts={viewCounts}
+                    onToggleSave={handleToggleSave}
+                    onViewDetails={handleViewDetails}
+                    onOpenFounderJoin={() => setAuthModalMode('founder')}
+                    isDetailOpen={Boolean(selectedStartup)}
+                  />
+
+                  {/* White-glass pill Navbar placed in normal document flow immediately AFTER Hero */}
+                  {navbarEl}
+
+                  {/* 2. Interactive Scroll-Driven Founder Journey */}
+                  <FounderJourneySection
+                    startups={startups}
+                    savedIds={savedIds}
+                    onToggleSave={handleToggleSave}
+                    opportunities={opportunities}
+                    onViewDetails={handleViewDetails}
+                    onNavigateSection={handleNavigateSection}
+                    onOpenFounderJoin={() => setAuthModalMode('founder')}
+                  />
+
+                  {/* 3. Who We Are / What We Do Cinematic Video */}
+                  <EcosystemVideoSection />
+
+                  {/* 4. Everything Around Your Startup – Ecosystem Section */}
+                  <EcosystemSection onNavigateSection={handleNavigateSection} />
+
+                  {/* 4. For Investors */}
+                  <InvestorsSection
+                    savedStartups={savedStartups}
+                    onViewDetails={handleViewDetails}
+                    onJoinInvestor={() =>
+                      userSession?.role === 'investor'
+                        ? setWorkspaceOpen(true)
+                        : setAuthModalMode('investor')
+                    }
+                  />
+
+                  {/* 4. For Founders */}
+                  <FoundersSection
+                    onBringStartup={() =>
+                      userSession?.role === 'founder'
+                        ? setWorkspaceOpen(true)
+                        : setAuthModalMode('founder')
+                    }
+                  />
+
+                  {/* 5. Unified Opportunities & Network (Grants, Investors, Mentors, Experts) */}
+                  <OpportunitiesNetwork
+                    opportunities={opportunities}
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                    onApplyGrant={() => {
+                      if (userSession?.role === 'founder') setWorkspaceOpen(true);
+                      else setAuthModalMode('founder');
+                    }}
+                    onApplyInvestor={() => {
+                      if (userSession?.role === 'founder') setWorkspaceOpen(true);
+                      else setAuthModalMode('founder');
+                    }}
+                    onRequestNetwork={() => {
+                      if (userSession) setWorkspaceOpen(true);
+                      else setAuthModalMode('founder');
+                    }}
+                  />
+
+                  {/* 6. Curated 9:16 Reels */}
+                  <ReelsSection />
+
+                  {/* 7. About STUDYLF */}
+                  <AboutSection
+                    onJoinFounder={() => setAuthModalMode('founder')}
+                    onJoinInvestor={() => setAuthModalMode('investor')}
+                  />
+                </>
+              }
+            />
+
+            <Route
+              path="/investors"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                      Loading Investor Platform...
+                    </div>
+                  }
+                >
+                  <InvestorPage
+                    startups={startups}
+                    opportunities={opportunities}
+                    loadingStartups={loadingStartups}
+                    savedIds={savedIds}
+                    viewCounts={viewCounts}
+                    onToggleSave={handleToggleSave}
+                    userSession={userSession}
+                    onAuthSuccess={handleAuthSuccess}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/startups/:startupId"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                      Loading Startup Profile...
+                    </div>
+                  }
+                >
+                  <StartupProfilePage
+                    startups={startups}
+                    savedIds={savedIds}
+                    onToggleSave={handleToggleSave}
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/founders"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#737373]">
+                      Loading Founder Platform...
+                    </div>
+                  }
+                >
+                  <FounderPage
+                    opportunities={opportunities}
+                    userSession={userSession}
+                    onAuthSuccess={handleAuthSuccess}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                    onStartupCreated={refreshPublicData}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ErrorBoundary>
+      </main>
+
+      <Footer
+        onOpenInfo={(type) => setLegalModalType(type)}
+        onNavigateSection={handleNavigateSection}
+      />
+
+      {isHomeRoute && <ScrollDownHint />}
+
+      {/* Modals */}
+      <StartupDetailModal
+        startup={selectedStartup}
+        isSaved={selectedStartup ? savedIds.includes(selectedStartup.id) : false}
+        onToggleSave={handleToggleSave}
+        onClose={() => setSelectedStartup(null)}
+        userSession={userSession}
+        onOpenAuth={(mode) => setAuthModalMode(mode)}
+      />
+
+      <AuthJoinModal
+        mode={authModalMode}
+        onClose={() => setAuthModalMode(null)}
+        onAuthSuccess={handleAuthSuccess}
+      />
+
+      <LegalInfoModal infoType={legalModalType} onClose={() => setLegalModalType(null)} />
+    </div>
+  );
+}
