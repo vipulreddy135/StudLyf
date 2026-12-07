@@ -16,6 +16,7 @@ import { EcosystemVideoSection } from './components/EcosystemVideoSection';
 import { EcosystemSection } from './components/EcosystemSection';
 import { EditorialBanner } from './components/EditorialBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { SubpageHeader } from './components/SubpageHeader';
 
 const InvestorPage = lazy(() =>
   import('./pages/InvestorPage').then((m) => ({
@@ -25,6 +26,21 @@ const InvestorPage = lazy(() =>
 const FounderPage = lazy(() =>
   import('./pages/FounderPage').then((m) => ({
     default: m.FounderPage,
+  }))
+);
+const MentorPage = lazy(() =>
+  import('./pages/MentorPage').then((m) => ({
+    default: m.MentorPage,
+  }))
+);
+const OpportunitiesPage = lazy(() =>
+  import('./pages/OpportunitiesPage').then((m) => ({
+    default: m.OpportunitiesPage,
+  }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({
+    default: m.AboutPage,
   }))
 );
 const StartupProfilePage = lazy(() =>
@@ -67,6 +83,9 @@ export default function App() {
   const isHomeRoute = location.pathname === '/';
   const isInvestorsRoute = location.pathname === '/investors';
   const isFoundersRoute = location.pathname === '/founders';
+  const isMentorsRoute = location.pathname === '/mentors';
+  const isOpportunitiesRoute = location.pathname === '/opportunities';
+  const isAboutRoute = location.pathname === '/about';
 
   const [startups, setStartups] = useState(SAMPLE_STARTUPS);
   const [loadingStartups, setLoadingStartups] = useState(true);
@@ -344,6 +363,10 @@ export default function App() {
 
   const handleNavigateSection = useCallback(
     (sectionId) => {
+      if (typeof sectionId === 'string' && sectionId.startsWith('/')) {
+        navigate(sectionId);
+        return;
+      }
       const cleanId = (sectionId || 'top').replace(/^#/, '');
       if (cleanId === 'investors') {
         navigate('/investors');
@@ -351,6 +374,10 @@ export default function App() {
       }
       if (cleanId === 'founders') {
         navigate('/founders');
+        return;
+      }
+      if (cleanId === 'mentors') {
+        navigate('/mentors');
         return;
       }
       if (!isHomeRoute) {
@@ -519,7 +546,13 @@ export default function App() {
     ? 'investors'
     : isFoundersRoute
       ? 'founders'
-      : activeSection;
+      : isMentorsRoute
+        ? 'mentors'
+        : isOpportunitiesRoute
+          ? 'opportunities'
+          : isAboutRoute
+            ? 'about'
+            : activeSection;
 
   const navbarEl = (
     <Navbar
@@ -527,6 +560,7 @@ export default function App() {
       activeSection={resolvedActiveNav}
       showBackHome={!isHomeRoute}
       onNavigateSection={handleNavigateSection}
+      onNavigateRoute={(path) => navigate(path)}
       onOpenAuth={(mode) => setAuthModalMode(mode)}
       userSession={userSession}
       onOpenWorkspace={() => setWorkspaceOpen(true)}
@@ -536,6 +570,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] pb-24 text-[var(--text)]">
+      {!isHomeRoute && (
+        <SubpageHeader
+          userSession={userSession}
+          onOpenAuth={(mode) => setAuthModalMode(mode)}
+          onOpenWorkspace={() => setWorkspaceOpen(true)}
+        />
+      )}
       {!isHomeRoute && navbarEl}
 
       <main>
@@ -695,11 +736,72 @@ export default function App() {
                 >
                   <FounderPage
                     opportunities={opportunities}
+                    startups={startups}
                     userSession={userSession}
                     onAuthSuccess={handleAuthSuccess}
                     onOpenAuth={(mode) => setAuthModalMode(mode)}
                     onOpenWorkspace={() => setWorkspaceOpen(true)}
                     onStartupCreated={refreshPublicData}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/mentors"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
+                      Loading Mentor Network...
+                    </div>
+                  }
+                >
+                  <MentorPage
+                    startups={startups}
+                    opportunities={opportunities}
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/opportunities"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
+                      Loading Opportunities Workspace...
+                    </div>
+                  }
+                >
+                  <OpportunitiesPage
+                    opportunities={opportunities}
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
+                  />
+                </Suspense>
+              }
+            />
+
+            <Route
+              path="/about"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
+                      Loading About STUDYLF...
+                    </div>
+                  }
+                >
+                  <AboutPage
+                    userSession={userSession}
+                    onOpenAuth={(mode) => setAuthModalMode(mode)}
+                    onOpenWorkspace={() => setWorkspaceOpen(true)}
                   />
                 </Suspense>
               }

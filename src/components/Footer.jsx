@@ -75,7 +75,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               <li>
                 <a
                   href="/investors"
-                  onClick={(e) => handleAnchor(e, 'investors')}
+                  onClick={(e) => handleAnchor(e, '/investors')}
                   className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   For Investors
@@ -84,7 +84,7 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               <li>
                 <a
                   href="/founders"
-                  onClick={(e) => handleAnchor(e, 'founders')}
+                  onClick={(e) => handleAnchor(e, '/founders')}
                   className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   For Founders
@@ -92,17 +92,26 @@ export function Footer({ onOpenInfo, onNavigateSection }) {
               </li>
               <li>
                 <a
-                  href="#opportunities"
-                  onClick={(e) => handleAnchor(e, 'opportunities')}
+                  href="/mentors"
+                  onClick={(e) => handleAnchor(e, '/mentors')}
                   className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
-                  Opportunities &amp; Network
+                  For Mentors
                 </a>
               </li>
               <li>
                 <a
-                  href="#about"
-                  onClick={(e) => handleAnchor(e, 'about')}
+                  href="/opportunities"
+                  onClick={(e) => handleAnchor(e, '/opportunities')}
+                  className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
+                >
+                  Opportunities
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/about"
+                  onClick={(e) => handleAnchor(e, '/about')}
                   className="text-[var(--text-on-dark)]/85 transition-colors hover:text-[var(--accent)]"
                 >
                   About Us

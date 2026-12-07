@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
@@ -9,16 +9,22 @@ import {
   Bot,
   Calendar,
   CheckCircle2,
+  Clock,
   Compass,
   ExternalLink,
+  FileText,
   Filter,
   GitCompare,
+  Handshake,
   Layers,
+  MapPin,
   Search,
   ShieldCheck,
   Sparkles,
   TrendingUp,
+  UserCheck,
   Users,
+  Video,
   X,
 } from 'lucide-react';
 import { STARTUP_CATEGORIES } from '../data/ecosystemData';
@@ -42,6 +48,41 @@ const PORTAL_INVESTOR_CATEGORIES = [
   'Institutional Investor',
 ];
 
+const INVESTOR_JOURNEY = [
+  {
+    id: 'discover',
+    code: '01',
+    label: 'DISCOVER',
+    title: 'Thesis-filtered pan-India deal flow',
+    detail: 'Screen verified & founder-submitted startups across 10+ hubs and 8 sectors.',
+    icon: Compass,
+  },
+  {
+    id: 'evaluate',
+    code: '02',
+    label: 'EVALUATE',
+    title: 'Structured decks, metrics & AI diligence',
+    detail: 'Inspect problem statements, unit economics, and side-by-side startup comparisons.',
+    icon: FileText,
+  },
+  {
+    id: 'connect',
+    code: '03',
+    label: 'CONNECT',
+    title: 'Direct founder intros & calendar scheduling',
+    detail: 'Request locked data rooms and book 30-minute partner diligence calls in one click.',
+    icon: Handshake,
+  },
+  {
+    id: 'invest',
+    code: '04',
+    label: 'INVEST',
+    title: 'Track pipeline from shortlist to term sheet',
+    detail: 'Manage watchlists, diligence notes, and active investment stages in your workspace.',
+    icon: TrendingUp,
+  },
+];
+
 const AI_ANALYSIS_MODES = [
   'Business Analysis',
   'Revenue Analysis',
@@ -52,6 +93,13 @@ const AI_ANALYSIS_MODES = [
   'Startup Comparison',
   'Pitch Deck Summary',
   'Due Diligence Questions',
+];
+
+const MEETING_SLOTS = [
+  { id: 'slot-1', day: 'Thu, 14 Dec', time: '11:00 AM IST', format: 'Google Meet · 30 min' },
+  { id: 'slot-2', day: 'Fri, 15 Dec', time: '03:30 PM IST', format: 'Zoom Diligence · 30 min' },
+  { id: 'slot-3', day: 'Mon, 18 Dec', time: '10:30 AM IST', format: 'Partner Briefing · 45 min' },
+  { id: 'slot-4', day: 'Tue, 19 Dec', time: '05:00 PM IST', format: 'Google Meet · 30 min' },
 ];
 
 function parseFundingScore(reqText = '') {
@@ -81,11 +129,17 @@ function buildDeterministicAnalysis(startup, mode) {
         : `Clear ${stage} positioning.`,
     ],
     weaknesses: [
-      !hasRevenue ? 'Detailed monthly/annual revenue breakdown not publicly disclosed.' : 'Revenue durability requires cohort verification.',
-      !startup.pitchDeckDocId ? 'Supporting pitch deck authorization not yet requested.' : 'Independent financial audit pending partner review.',
+      !hasRevenue
+        ? 'Detailed monthly/annual revenue breakdown not publicly disclosed.'
+        : 'Revenue durability requires cohort verification.',
+      !startup.pitchDeckDocId
+        ? 'Supporting pitch deck authorization not yet requested.'
+        : 'Independent financial audit pending partner review.',
     ],
     growthIndicators: [
-      hasTraction ? startup.traction : `Ecosystem engagement score: ${startup.popularityScore || 60}/100.`,
+      hasTraction
+        ? startup.traction
+        : `Ecosystem engagement score: ${startup.popularityScore || 60}/100.`,
       `Target market focus: ${startup.targetCustomers || startup.b2bB2c || 'India market'}.`,
     ],
     potentialRisks: [
@@ -122,6 +176,22 @@ export function InvestorPage({
   onOpenWorkspace,
 }) {
   const shouldReduceMotion = useReducedMotion();
+
+  // Animated Hero Deal Discovery state
+  const [heroDealIdx, setHeroDealIdx] = useState(0);
+  const [activeJourneyId, setActiveJourneyId] = useState('discover');
+
+  // Interactive Pitch Deck & Founder Preview modal state
+  const [deckPreviewStartup, setDeckPreviewStartup] = useState(null);
+  const [deckSlideIdx, setDeckSlideIdx] = useState(0);
+
+  // Interactive Connect & Meeting Scheduler state
+  const [scheduleStartupId, setScheduleStartupId] = useState(() => startups[0]?.id || '');
+  const [selectedSlotId, setSelectedSlotId] = useState(MEETING_SLOTS[0].id);
+  const [meetingAgenda, setMeetingAgenda] = useState(
+    'Review product roadmap, unit economics & current round allocation'
+  );
+  const [meetingSentFor, setMeetingSentFor] = useState('');
 
   // Discovery filters & sorting
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,7 +249,10 @@ export function InvestorPage({
     if (!aiStartupId && startups[0]?.id) {
       setAiStartupId(startups[0].id);
     }
-  }, [startups, aiStartupId]);
+    if (!scheduleStartupId && startups[0]?.id) {
+      setScheduleStartupId(startups[0].id);
+    }
+  }, [startups, aiStartupId, scheduleStartupId]);
 
   useEffect(() => {
     if (userSession?.role !== 'investor') {
@@ -204,6 +277,22 @@ export function InvestorPage({
       })
       .catch(() => {});
   }, [userSession]);
+
+  const heroRadarStartups = useMemo(
+    () =>
+      [...startups]
+        .sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0))
+        .slice(0, 4),
+    [startups]
+  );
+
+  useEffect(() => {
+    if (shouldReduceMotion || heroRadarStartups.length < 2) return undefined;
+    const timer = setInterval(() => {
+      setHeroDealIdx((prev) => (prev + 1) % heroRadarStartups.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [heroRadarStartups.length, shouldReduceMotion]);
 
   const locations = useMemo(() => {
     const set = new Set(startups.map((s) => s.stateName).filter(Boolean));
@@ -245,7 +334,10 @@ export function InvestorPage({
 
     list = [...list];
     if (sortBy === 'funding') {
-      list.sort((a, b) => parseFundingScore(b.fundingRequirements) - parseFundingScore(a.fundingRequirements));
+      list.sort(
+        (a, b) =>
+          parseFundingScore(b.fundingRequirements) - parseFundingScore(a.fundingRequirements)
+      );
     } else if (sortBy === 'traction') {
       list.sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0));
     } else if (sortBy === 'industry') {
@@ -265,17 +357,11 @@ export function InvestorPage({
     sortBy,
   ]);
 
-  // Only list confirmed/verified or explicit funding opportunities cleanly
   const confirmedOpportunities = useMemo(() => {
     return startups
       .filter((s) => Boolean(s.fundingRequirements) || s.isVerified)
       .slice(0, 6);
   }, [startups]);
-
-  const featuredStartups = useMemo(
-    () => [...startups].sort((a, b) => (b.popularityScore || 0) - (a.popularityScore || 0)).slice(0, 3),
-    [startups]
-  );
 
   const sectorBreakdown = useMemo(() => {
     const counts = {};
@@ -296,6 +382,11 @@ export function InvestorPage({
   const selectedAiStartup = useMemo(
     () => startups.find((s) => s.id === aiStartupId) || startups[0] || null,
     [startups, aiStartupId]
+  );
+
+  const scheduledStartup = useMemo(
+    () => startups.find((s) => s.id === scheduleStartupId) || startups[0] || null,
+    [startups, scheduleStartupId]
   );
 
   const aiAnalysis = useMemo(() => {
@@ -326,7 +417,9 @@ export function InvestorPage({
     setAiLiveNote('');
     if (!userSession) {
       setAiLiveOutput(null);
-      setAiLiveNote('Showing structured baseline analysis. Sign in as an Investor for live AI runs.');
+      setAiLiveNote(
+        'Showing structured baseline analysis. Sign in as an Investor for live AI runs.'
+      );
       return;
     }
     setAiLoading(true);
@@ -341,7 +434,9 @@ export function InvestorPage({
       }
     } catch (err) {
       setAiLiveOutput(null);
-      setAiLiveNote(err?.message || 'Using structured analytical preview (AI model key not configured).');
+      setAiLiveNote(
+        err?.message || 'Using structured analytical preview (AI model key not configured).'
+      );
     } finally {
       setAiLoading(false);
     }
@@ -407,202 +502,389 @@ export function InvestorPage({
   };
 
   const scrollToEl = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: shouldReduceMotion ? 'auto' : 'smooth' });
   };
 
-  const maxSectorCount = Math.max(1, sectorBreakdown[0]?.count || 1);
+  const openPitchDeckPreview = (startup) => {
+    setDeckPreviewStartup(startup);
+    setDeckSlideIdx(0);
+  };
+
+  const openConnectScheduler = (startup) => {
+    setScheduleStartupId(startup.id);
+    setMeetingSentFor('');
+    scrollToEl('investor-connect-scheduler');
+  };
+
+  const handleConfirmMeeting = () => {
+    if (!scheduledStartup) return;
+    if (userSession?.role === 'investor') {
+      onOpenWorkspace?.();
+      return;
+    }
+    const slot = MEETING_SLOTS.find((s) => s.id === selectedSlotId) || MEETING_SLOTS[0];
+    setMeetingSentFor(
+      `Diligence call slot (${slot.day} · ${slot.time}) staged for ${scheduledStartup.name}. Sign in or register below to send the live founder invite.`
+    );
+  };
+
   const viewedCount = Object.keys(viewCounts || {}).length;
   const registeredInvestorCount = opportunities?.investors?.length || 0;
+  const activeRadarStartup = heroRadarStartups[heroDealIdx] || startups[0];
+
+  const deckSlides = useMemo(() => {
+    if (!deckPreviewStartup) return [];
+    return [
+      {
+        title: '01 · Problem Statement',
+        heading: `Why ${deckPreviewStartup.name} Exists`,
+        body:
+          deckPreviewStartup.problemStatement ||
+          deckPreviewStartup.shortDescription ||
+          'Addressing high-friction workflow and infrastructure gaps in the Indian market.',
+        highlight: `${deckPreviewStartup.industry} · ${deckPreviewStartup.headquarters}, ${deckPreviewStartup.stateName}`,
+      },
+      {
+        title: '02 · Solution & Differentiation',
+        heading: 'Product Architecture & Edge',
+        body:
+          deckPreviewStartup.solutionUvp ||
+          deckPreviewStartup.productInfo ||
+          deckPreviewStartup.description ||
+          'Modular, high-retention product engineered for India-first and global enterprise scale.',
+        highlight: `Model: ${deckPreviewStartup.businessModel || 'B2B / Platform'}`,
+      },
+      {
+        title: '03 · Traction & Capital Ask',
+        heading: 'Round Structure & Momentum',
+        body:
+          deckPreviewStartup.traction ||
+          `Ecosystem signal score ${deckPreviewStartup.popularityScore || 75}/100 with verified founder leadership (${deckPreviewStartup.founders || 'Core Team'}).`,
+        highlight: `Target Raise: ${deckPreviewStartup.fundingRequirements || 'On Founder Request'} (${deckPreviewStartup.stage || 'Seed'})`,
+      },
+    ];
+  }, [deckPreviewStartup]);
 
   return (
     <motion.div
       initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.28 }}
-      className="bg-[var(--bg)] pb-24 text-[var(--text)]"
+      className="bg-[var(--bg)] pb-16 text-[var(--text)]"
     >
-      {/* 2. Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#DCDCD4] bg-[#FFFFFF] py-16 sm:py-22">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      {/* 1. Investor-Focused Obsidian Hero + Animated Startup Discovery Interface */}
+      <section className="relative overflow-hidden border-b border-[var(--border-on-dark)] bg-[var(--bg-dark)] py-14 text-[var(--text-on-dark)] sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 left-1/3 h-96 w-96 rounded-full bg-[#3B49DF]/20 blur-3xl"
+        />
+        <div className="studylf-container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B49DF]/30 bg-[#EEF0FC] px-3 py-1 text-xs font-semibold tracking-[0.08em] text-[#3B49DF] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.16em] text-[#818CF8] uppercase">
               <Sparkles className="h-3.5 w-3.5" />
-              Investor-Only Discovery Portal
+              Investor Deal-Flow Portal
             </span>
-            <h1 className="mt-4 font-serif text-[34px] leading-[1.12] text-[#0E1012] sm:text-[42px]">
-              Discover India&apos;s Next Generation of Startups.
+
+            {/* Core Journey Pill */}
+            <div className="mt-4 flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#B6B9BF] uppercase">
+              {INVESTOR_JOURNEY.map((step, i) => (
+                <React.Fragment key={step.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveJourneyId(step.id);
+                      scrollToEl('investor-journey-strip');
+                    }}
+                    className={`rounded-md px-2 py-0.5 transition-colors ${
+                      i === 0 ? 'bg-[#3B49DF] font-semibold text-white' : 'hover:text-white'
+                    }`}
+                  >
+                    {step.label}
+                  </button>
+                  {i < INVESTOR_JOURNEY.length - 1 && <span className="text-white/25">→</span>}
+                </React.Fragment>
+              ))}
+            </div>
+
+            <h1 className="mt-5 font-serif text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.04] tracking-[-0.02em] text-white">
+              Evaluate India&apos;s Highest-Signal{' '}
+              <span className="italic text-[#818CF8]">Ventures</span> Early.
             </h1>
-            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[#4E5258]">
-              Explore promising startups, evaluate business performance, discover investment
-              opportunities, and connect with ambitious entrepreneurs.
+            <p className="mt-4 max-w-xl text-[16px] leading-[1.68] text-[var(--muted-on-dark)]">
+              Screen startups by sector, stage, and funding ask—preview problem statements, pitch
+              decks, and founder profiles, then schedule partner calls directly.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollToEl('investor-search')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-sm transition-all hover:bg-[#2F3CC8]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#2F3CC8]"
               >
-                <span>Explore Startups</span>
+                <span>Screen Startups</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
-                onClick={() => scrollToEl('investor-opportunities')}
-                className="studylf-btn-secondary inline-flex items-center gap-2 rounded-lg px-4.5 py-2.5 text-[14.5px] font-semibold"
+                onClick={() => scrollToEl('investor-connect-scheduler')}
+                className="studylf-btn-dark-outline inline-flex items-center gap-2 rounded-lg px-5 py-3 text-[14px] font-semibold"
               >
-                Investment Opportunities
+                <Calendar className="h-4 w-4 text-[#818CF8]" />
+                <span>Schedule Preview</span>
               </button>
               <button
                 type="button"
-                onClick={() => scrollToEl('investor-dashboard')}
-                className="rounded-lg border border-[#DCDCD4] bg-white px-4.5 py-2.5 text-[14.5px] font-medium text-[#0E1012] transition-colors hover:border-[#3B49DF] hover:text-[#2F3CC8]"
+                onClick={() => scrollToEl('investor-ai')}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13.5px] font-semibold text-[#818CF8] hover:underline"
               >
-                Investor Dashboard
+                <span>AI Diligence</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
+          {/* Animated Startup Discovery Interface */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-[0_18px_48px_-22px_rgba(59,73,223,0.18)] sm:p-6">
-              <div className="flex items-center justify-between border-b border-[#DCDCD4] pb-3.5">
-                <div>
-                  <p className="text-xs font-semibold tracking-[0.1em] text-[#4E5258] uppercase">
-                    Ecosystem Deal Pulse
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#0E1012]">
-                    {startups.length} Startups Across {locations.length - 1} States
-                  </p>
+            <div className="rounded-2xl border border-white/15 bg-[#1B1D23] p-5 shadow-2xl sm:p-6">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#818CF8]" />
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#B6B9BF] uppercase">
+                    Live Startup Discovery Radar
+                  </span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FC] px-2.5 py-1 text-[11px] font-semibold text-[#2F3CC8]">
-                  <TrendingUp className="h-3.5 w-3.5 text-[#3B49DF]" />
-                  Investor Portal
+                <span className="rounded-full bg-[#3B49DF]/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#818CF8]">
+                  {startups.length} Listed
                 </span>
               </div>
 
-              <div className="mt-4 space-y-2.5">
-                {sectorBreakdown.slice(0, 4).map((item, idx) => {
-                  const pct = Math.max(12, Math.round((item.count / maxSectorCount) * 100));
-                  return (
-                    <div key={item.category}>
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-[#0E1012]">{item.category}</span>
-                        <span className="tabular-nums text-[#4E5258]">{item.count} startups</span>
+              {/* Startup switcher pills */}
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {heroRadarStartups.map((st, idx) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setHeroDealIdx(idx)}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                      heroDealIdx === idx
+                        ? 'bg-white text-[#0E1012]'
+                        : 'bg-white/5 text-[#B6B9BF] hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {st.name}
+                  </button>
+                ))}
+              </div>
+
+              {activeRadarStartup && (
+                <div className="mt-4 min-h-[215px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeRadarStartup.id}
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+                      transition={{ duration: 0.25 }}
+                      className="rounded-xl border border-white/10 bg-[#141518] p-4 sm:p-5"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <StartupLogo startup={activeRadarStartup} size="sm" />
+                          <div>
+                            <h2 className="text-base font-bold text-white">
+                              {activeRadarStartup.name}
+                            </h2>
+                            <p className="text-xs text-[#B6B9BF]">
+                              {activeRadarStartup.industry} · {activeRadarStartup.stage} ·{' '}
+                              {activeRadarStartup.headquarters}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-[#3B49DF]/25 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#818CF8]">
+                          {activeRadarStartup.fundingRequirements || 'Raising Seed'}
+                        </span>
                       </div>
-                      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F4F4F0]">
-                        <motion.div
-                          initial={shouldReduceMotion ? { width: `${pct}%` } : { width: 0 }}
-                          animate={{ width: `${pct}%` }}
-                          transition={{ duration: 0.6, delay: idx * 0.08 }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#2F3CC8] via-[#3B49DF] to-[#3B49DF]"
-                        />
+
+                      <div className="mt-3.5 rounded-lg bg-white/5 p-3">
+                        <p className="font-mono text-[10px] tracking-wider text-[#818CF8] uppercase">
+                          Problem &amp; Thesis Preview
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#F4F4F0]/90">
+                          {activeRadarStartup.problemStatement ||
+                            activeRadarStartup.shortDescription ||
+                            activeRadarStartup.description}
+                        </p>
                       </div>
+
+                      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="text-[#B6B9BF]">
+                          Founders:{' '}
+                          <strong className="text-white">
+                            {activeRadarStartup.founders || 'Founding Team'}
+                          </strong>
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openPitchDeckPreview(activeRadarStartup)}
+                            className="rounded-md border border-white/20 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-white/10"
+                          >
+                            Preview Deck
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openConnectScheduler(activeRadarStartup)}
+                            className="rounded-md bg-[#3B49DF] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#2F3CC8]"
+                          >
+                            Schedule Intro
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              )}
+
+              <div className="mt-4 grid grid-cols-3 gap-2.5">
+                {[
+                  { label: 'Verified Startups', value: verifiedStartups.length },
+                  { label: 'Active Raises', value: confirmedOpportunities.length },
+                  { label: 'Registered Investors', value: registeredInvestorCount },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center"
+                  >
+                    <div className="font-serif text-2xl text-white">
+                      <AnimatedCounter value={stat.value} />
                     </div>
-                  );
-                })}
+                    <p className="text-[10.5px] font-medium text-[#B6B9BF]">{stat.label}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Startup Ecosystem Overview */}
-      <section className="border-b border-[#DCDCD4] bg-white py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {[
-              { label: 'Total Startups Listed', value: startups.length, icon: Compass },
-              { label: 'Verified Startups', value: verifiedStartups.length, icon: ShieldCheck },
-              { label: 'Active Opportunities', value: confirmedOpportunities.length, icon: TrendingUp },
-              { label: 'Industries Covered', value: STARTUP_CATEGORIES.length, icon: Filter },
-              { label: 'Funding Opportunities', value: confirmedOpportunities.length, icon: Layers },
-              { label: 'Registered Investors', value: registeredInvestorCount, icon: Users },
-            ].map((stat) => {
-              const Icon = stat.icon;
+      {/* 2. Investor Core Journey Strip: DISCOVER → EVALUATE → CONNECT → INVEST */}
+      <section
+        id="investor-journey-strip"
+        className="border-b border-[var(--border)] bg-[var(--surface)] py-12"
+      >
+        <div className="studylf-container">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {INVESTOR_JOURNEY.map((item) => {
+              const Icon = item.icon;
+              const active = activeJourneyId === item.id;
               return (
-                <div key={stat.label} className="rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-                  <Icon className="h-4 w-4 text-[#3B49DF]" />
-                  <div className="mt-2 font-serif text-2xl text-[#0E1012]">
-                    <AnimatedCounter value={stat.value} />
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveJourneyId(item.id)}
+                  className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition-all ${
+                    active
+                      ? 'border-[#3B49DF] bg-[#EEF0FC]/55 shadow-xs'
+                      : 'border-[var(--border)] bg-[var(--bg)] hover:border-[#3B49DF]/40'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#2F3CC8] uppercase">
+                        {item.code} · {item.label}
+                      </span>
+                      <Icon className="h-4 w-4 text-[#3B49DF]" />
+                    </div>
+                    <h3 className="mt-2.5 text-[15px] font-bold text-[var(--text)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                      {item.detail}
+                    </p>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-[#4E5258]">{stat.label}</p>
-                </div>
+                </button>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. Startup Search and Filters */}
-      <section id="investor-search" className="border-b border-[#DCDCD4] bg-[#FFFFFF] pt-14 pb-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 3. Startup Search and Filters */}
+      <section id="investor-search" className="border-b border-[var(--border)] bg-[var(--bg)] pt-14 pb-8">
+        <div className="studylf-container">
           <SectionReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
-                  Startup Search & Screening
-                </span>
-                <h2 className="mt-2 font-serif text-[28px] leading-tight text-[#0E1012] sm:text-[34px]">
+                <span className="studylf-eyebrow">Startup Search &amp; Screening</span>
+                <h2 className="mt-2 font-serif text-[28px] leading-tight text-[var(--text)] sm:text-[34px]">
                   Screen Indian Ventures by Thesis
                 </h2>
               </div>
-              <p className="text-sm text-[#4E5258]">
-                <span className="font-semibold text-[#0E1012]">{filteredStartups.length}</span> startups
-                match
+              <p className="text-sm text-[var(--text-muted)]">
+                <span className="font-semibold text-[var(--text)]">{filteredStartups.length}</span>{' '}
+                startups match
               </p>
             </div>
           </SectionReveal>
 
-          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-white p-4 shadow-2xs sm:p-5">
+          <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-2xs sm:p-5">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
               <div className="relative md:col-span-4">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4E5258]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search startups, founders, sectors..."
                   aria-label="Search startups"
-                  className="h-10 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] pr-3 pl-10 text-sm"
+                  className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] pr-3 pl-10 text-sm"
                 />
               </div>
               <select
                 value={industryFilter}
                 onChange={(e) => setIndustryFilter(e.target.value)}
                 aria-label="Filter by industry"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm md:col-span-2"
               >
                 <option value="All">All Industries</option>
                 {STARTUP_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
                 ))}
               </select>
               <select
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 aria-label="Filter by location"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm md:col-span-2"
               >
                 {locations.map((loc) => (
-                  <option key={loc} value={loc}>{loc === 'All' ? 'All Locations' : loc}</option>
+                  <option key={loc} value={loc}>
+                    {loc === 'All' ? 'All Locations' : loc}
+                  </option>
                 ))}
               </select>
               <select
                 value={stageFilter}
                 onChange={(e) => setStageFilter(e.target.value)}
                 aria-label="Filter by funding stage"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm md:col-span-2"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm md:col-span-2"
               >
                 <option value="All">All Stages</option>
                 {STAGE_OPTIONS.map((stg) => (
-                  <option key={stg} value={stg}>{stg}</option>
+                  <option key={stg} value={stg}>
+                    {stg}
+                  </option>
                 ))}
               </select>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort startups"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm font-medium md:col-span-2"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-medium md:col-span-2"
               >
                 <option value="recent">Sort: Recently Added</option>
                 <option value="funding">Sort: Highest Funding</option>
@@ -611,12 +893,12 @@ export function InvestorPage({
               </select>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#DCDCD4] pt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
               <select
                 value={requirementFilter}
                 onChange={(e) => setRequirementFilter(e.target.value)}
                 aria-label="Filter by investment requirement"
-                className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
+                className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium"
               >
                 <option value="All">Any Requirement</option>
                 <option value="Under ₹2Cr">Under ₹2Cr</option>
@@ -627,63 +909,65 @@ export function InvestorPage({
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by verification status"
-                className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs font-medium"
+                className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-medium"
               >
                 <option value="All">All Verification Statuses</option>
                 <option value="Verified">Verified</option>
                 <option value="Founder Submitted">Founder Submitted</option>
               </select>
+              {(searchQuery ||
+                industryFilter !== 'All' ||
+                locationFilter !== 'All' ||
+                stageFilter !== 'All' ||
+                requirementFilter !== 'All' ||
+                statusFilter !== 'All') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setIndustryFilter('All');
+                    setLocationFilter('All');
+                    setStageFilter('All');
+                    setRequirementFilter('All');
+                    setStatusFilter('All');
+                  }}
+                  className="ml-auto text-xs font-semibold text-[#2F3CC8] hover:underline"
+                >
+                  Clear Filters
+                </button>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Featured Startups */}
-      <section className="border-b border-[#DCDCD4] bg-white py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[26px] text-[#0E1012]">Featured Startups</h2>
-          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {featuredStartups.map((st) => {
-              const badge = getVerificationBadge(st);
-              return (
-                <div
-                  key={st.id}
-                  className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <StartupLogo startup={st} size="sm" />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#0E1012]">{st.name}</p>
-                      <p className="truncate text-xs text-[#4E5258]">
-                        {st.industry} · {badge.label}
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    to={`/startups/${st.id}`}
-                    className="shrink-0 text-xs font-semibold text-[#3B49DF] hover:underline"
-                  >
-                    View Profile
-                  </Link>
-                </div>
-              );
-            })}
+      {/* 4. Startup Cards with Problem Preview, Funding Requirement, Pitch Deck & Founder Profile Preview */}
+      <section id="investor-discovery" className="border-b border-[var(--border)] bg-[var(--surface)] py-16">
+        <div className="studylf-container">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-serif text-[28px] text-[var(--text)]">
+                Curated Startup Deal Flow
+              </h2>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Inspect problem statements, capital ask, pitch deck highlights, and founder
+                profiles before booking a call.
+              </p>
+            </div>
+            <span className="font-mono text-xs text-[var(--text-muted)]">
+              Showing {Math.min(12, filteredStartups.length)} of {filteredStartups.length}
+            </span>
           </div>
-        </div>
-      </section>
-
-      {/* 6. Explore All Startups */}
-      <section id="investor-discovery" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#0E1012]">Explore All Startups</h2>
 
           <div className="mt-6">
             {loadingStartups ? (
               <CardSkeleton count={6} />
             ) : filteredStartups.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#DCDCD4] bg-white p-10 text-center">
-                <p className="font-semibold text-[#0E1012]">No startups match these filters</p>
-                <p className="mt-1 text-sm text-[#4E5258]">Try adjusting your search criteria.</p>
+              <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--bg)] p-10 text-center">
+                <p className="font-semibold text-[var(--text)]">No startups match these filters</p>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  Try adjusting your search criteria.
+                </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -695,111 +979,122 @@ export function InvestorPage({
                     <motion.article
                       key={st.id}
                       whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                      className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-white p-5 shadow-2xs"
+                      className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xs transition-colors hover:border-[#3B49DF]/45"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
                             <StartupLogo startup={st} size="md" />
                             <div className="min-w-0">
-                              <h3 className="truncate text-[16px] font-semibold text-[#0E1012]">
+                              <h3 className="truncate text-[16px] font-semibold text-[var(--text)]">
                                 {st.name}
                               </h3>
-                              <p className="text-xs font-medium text-[#3B49DF]">{st.industry}</p>
+                              <p className="text-xs font-medium text-[#3B49DF]">
+                                {st.industry} · {st.stage || 'Seed'}
+                              </p>
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => onToggleSave(st.id)}
-                            aria-label={isSaved ? `Remove ${st.name} from shortlist` : `Shortlist ${st.name}`}
+                            aria-label={
+                              isSaved
+                                ? `Remove ${st.name} from shortlist`
+                                : `Shortlist ${st.name}`
+                            }
                             className={`rounded-lg border p-1.5 ${
                               isSaved
                                 ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
-                                : 'border-[#DCDCD4] text-[#4E5258]'
+                                : 'border-[var(--border)] text-[var(--text-muted)]'
                             }`}
                           >
                             <Bookmark className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
                           </button>
                         </div>
 
-                        <div className="mt-2.5 flex flex-wrap gap-1.5">
-                          <span className={`rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${badge.tone}`}>
+                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${badge.tone}`}
+                          >
                             {badge.label}
                           </span>
-                          {st.dpiitRecognized && (
-                            <span className="rounded-full bg-[#EEF0FC] px-2 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
-                              DPIIT
-                            </span>
-                          )}
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10.5px] text-[var(--text-muted)]">
+                            <MapPin className="h-2.5 w-2.5 text-[#3B49DF]" />
+                            {st.headquarters}, {st.stateName}
+                          </span>
                         </div>
 
-                        <p className="mt-2.5 line-clamp-2 text-[13px] text-[#4E5258]">
-                          {st.shortDescription || st.description}
-                        </p>
+                        {/* Startup Problem Statement Preview */}
+                        <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
+                          <p className="font-mono text-[10px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
+                            Problem Statement Preview
+                          </p>
+                          <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-[var(--text)]">
+                            {st.problemStatement || st.shortDescription || st.description}
+                          </p>
+                        </div>
 
-                        <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#DCDCD4] pt-3 text-[11.5px]">
-                          <div>
-                            <dt className="text-[#4E5258]">Location & Year</dt>
-                            <dd className="truncate font-medium text-[#0E1012]">
-                              {st.headquarters}, {st.stateName} ({st.foundingYear || 'N/A'})
-                            </dd>
+                        {/* Funding Requirement + Founder Profile Preview */}
+                        <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+                          <div className="rounded-lg border border-[var(--border)] px-2.5 py-2">
+                            <p className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
+                              Funding Ask
+                            </p>
+                            <p className="mt-0.5 truncate font-semibold text-[#2F3CC8]">
+                              {st.fundingRequirements || 'On Request'}
+                            </p>
                           </div>
-                          <div>
-                            <dt className="text-[#4E5258]">Entity & Model</dt>
-                            <dd className="truncate font-medium text-[#0E1012]">
-                              {st.legalEntityType || 'Startup'} · {st.businessModel || 'B2B'}
-                            </dd>
+                          <div className="rounded-lg border border-[var(--border)] px-2.5 py-2">
+                            <p className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
+                              Founders
+                            </p>
+                            <p className="mt-0.5 truncate font-semibold text-[var(--text)]">
+                              {st.founders || 'Founding Team'}
+                            </p>
                           </div>
-                          <div>
-                            <dt className="text-[#4E5258]">Traction & Revenue</dt>
-                            <dd className="truncate font-medium text-[#0E1012]">
-                              {st.traction || st.revenueRange || `Score ${st.popularityScore || 60}/100`}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt className="text-[#4E5258]">Stage & Target</dt>
-                            <dd className="truncate font-medium text-[#2F3CC8]">
-                              {st.stage || 'Seed'} · {st.fundingRequirements || 'On Request'}
-                            </dd>
-                          </div>
-                        </dl>
-
-                        <p className="mt-2 truncate text-[11.5px] text-[#4E5258]">
-                          Team: <span className="font-medium text-[#0E1012]">{st.founders || 'Founding Team'}</span>
-                        </p>
+                        </div>
                       </div>
 
-                      <div className="mt-4 flex items-center gap-2 border-t border-[#DCDCD4] pt-3.5">
-                        <Link
-                          to={`/startups/${st.id}`}
-                          className="flex-1 rounded-lg bg-[#2F3CC8] px-3 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-[#2530A8]"
-                        >
-                          View Details
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => toggleCompare(st.id)}
-                          aria-pressed={isCompared}
-                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-medium ${
-                            isCompared
-                              ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
-                              : 'border-[#DCDCD4] text-[#0E1012]'
-                          }`}
-                        >
-                          <GitCompare className="h-3.5 w-3.5" />
-                          <span>{isCompared ? 'Added' : 'Compare'}</span>
-                        </button>
-                        {st.website && (
-                          <a
-                            href={st.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Visit ${st.name} website`}
-                            className="rounded-lg border border-[#DCDCD4] p-2 text-[#4E5258] hover:text-[#0E1012]"
+                      <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openPitchDeckPreview(st)}
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2 text-xs font-semibold text-[var(--text)] hover:border-[#3B49DF] hover:text-[#2F3CC8]"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>Deck Preview</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openConnectScheduler(st)}
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#2F3CC8] px-2.5 py-2 text-xs font-semibold text-white hover:bg-[#2530A8]"
+                          >
+                            <Calendar className="h-3.5 w-3.5" />
+                            <span>Connect</span>
+                          </button>
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            to={`/startups/${st.id}`}
+                            className="text-xs font-semibold text-[#2F3CC8] hover:underline"
+                          >
+                            Full Startup Dossier →
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(st.id)}
+                            aria-pressed={isCompared}
+                            className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium ${
+                              isCompared
+                                ? 'bg-[#EEF0FC] text-[#3B49DF]'
+                                : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                            }`}
+                          >
+                            <GitCompare className="h-3 w-3" />
+                            <span>{isCompared ? 'Comparing' : 'Compare'}</span>
+                          </button>
+                        </div>
                       </div>
                     </motion.article>
                   );
@@ -810,130 +1105,192 @@ export function InvestorPage({
         </div>
       </section>
 
-      {/* 7. Investment Opportunities */}
-      <section id="investor-opportunities" className="border-b border-[#DCDCD4] bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
-            Confirmed Capital Raises
-          </span>
-          <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
-            Investment Opportunities
-          </h2>
+      {/* 5. Connect With Founder & Meeting Scheduling UI Preview */}
+      <section
+        id="investor-connect-scheduler"
+        className="border-b border-[var(--border)] bg-[var(--bg)] py-16"
+      >
+        <div className="studylf-container">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="studylf-eyebrow">Direct Founder Access</span>
+              <h2 className="mt-2 font-serif text-[28px] leading-tight text-[var(--text)] sm:text-[34px]">
+                Connect With Founders &amp; Schedule Diligence Calls
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                Select any startup, preview the founder&apos;s leadership profile, choose a 30-minute
+                diligence slot, and initiate a direct intro without cold intermediaries.
+              </p>
 
-          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {confirmedOpportunities.map((st) => (
-              <div
-                key={st.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-5"
-              >
-                <div>
+              {scheduledStartup && (
+                <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <StartupLogo startup={st} size="sm" />
-                      <div>
-                        <h3 className="text-sm font-semibold text-[#0E1012]">{st.name}</h3>
-                        <p className="text-xs text-[#4E5258]">{st.industry}</p>
-                      </div>
-                    </div>
-                    <span className="rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3CC8]">
-                      {st.stage || 'Seed'}
+                    <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[#2F3CC8] uppercase">
+                      Founder Profile Preview
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FC] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#2F3CC8]">
+                      <UserCheck className="h-3 w-3" /> Verified Team
                     </span>
                   </div>
-
-                  <dl className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#DCDCD4] bg-white p-3 text-xs">
-                    <div>
-                      <dt className="text-[#4E5258]">Funding Target</dt>
-                      <dd className="font-semibold text-[#0E1012]">
-                        {st.fundingRequirements || 'On Founder Request'}
-                      </dd>
+                  <div className="mt-4 flex items-center gap-3.5">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg-dark)] font-mono text-sm font-bold text-white">
+                      {(scheduledStartup.founders || scheduledStartup.name || 'FT')
+                        .slice(0, 2)
+                        .toUpperCase()}
                     </div>
                     <div>
-                      <dt className="text-[#4E5258]">Raised / Prior</dt>
-                      <dd className="font-semibold text-[#0E1012]">
-                        {st.previousFunding || 'Bootstrapped'}
-                      </dd>
+                      <h3 className="text-base font-bold text-[var(--text)]">
+                        {scheduledStartup.founders || 'Founding Team'}
+                      </h3>
+                      <p className="text-xs font-medium text-[var(--text-muted)]">
+                        Founders · {scheduledStartup.name} ({scheduledStartup.headquarters})
+                      </p>
                     </div>
-                    <div>
-                      <dt className="text-[#4E5258]">Equity / Valuation</dt>
-                      <dd className="font-semibold text-[#0E1012]">In Deal Room</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#4E5258]">Use of Funds</dt>
-                      <dd className="truncate font-semibold text-[#0E1012]">Product & GTM</dd>
-                    </div>
-                  </dl>
-                  <p className="mt-3 line-clamp-2 text-xs text-[#4E5258]">
-                    {st.traction || st.shortDescription}
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {scheduledStartup.shortDescription || scheduledStartup.description}
                   </p>
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-3 text-xs">
+                    <span className="rounded-md bg-[var(--bg)] px-2.5 py-1 font-medium">
+                      Sector: {scheduledStartup.industry}
+                    </span>
+                    <span className="rounded-md bg-[#EEF0FC] px-2.5 py-1 font-semibold text-[#2F3CC8]">
+                      Ask: {scheduledStartup.fundingRequirements || 'Seed Round'}
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Interactive Meeting Scheduling UI Preview */}
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4.5 w-4.5 text-[#3B49DF]" />
+                    <h3 className="text-base font-bold text-[var(--text)]">
+                      Partner Call Scheduler
+                    </h3>
+                  </div>
+                  <select
+                    value={scheduleStartupId}
+                    onChange={(e) => {
+                      setScheduleStartupId(e.target.value);
+                      setMeetingSentFor('');
+                    }}
+                    aria-label="Choose startup for meeting"
+                    className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-semibold"
+                  >
+                    {startups.slice(0, 15).map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.stage || 'Seed'})
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      userSession?.role === 'investor' ? onOpenWorkspace?.() : onOpenAuth?.('investor')
-                    }
-                    className="flex-1 rounded-lg bg-[#3B49DF] px-3 py-2 text-xs font-semibold text-white hover:bg-[#2F3CC8]"
-                  >
-                    Connect & Request Terms
-                  </button>
-                  <Link
-                    to={`/startups/${st.id}`}
-                    className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-xs font-semibold text-[#0E1012]"
-                  >
-                    Profile
-                  </Link>
+                <div className="mt-4">
+                  <p className="font-mono text-[10.5px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                    Select Diligence Slot (IST)
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {MEETING_SLOTS.map((slot) => {
+                      const active = selectedSlotId === slot.id;
+                      return (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          onClick={() => setSelectedSlotId(slot.id)}
+                          className={`flex items-center justify-between rounded-xl border p-3.5 text-left transition-all ${
+                            active
+                              ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#0E1012]'
+                              : 'border-[var(--border)] bg-[var(--bg)] hover:border-[#3B49DF]/40'
+                          }`}
+                        >
+                          <div>
+                            <p className="text-xs font-bold">{slot.day}</p>
+                            <p className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
+                              <Clock className="h-3 w-3 text-[#3B49DF]" />
+                              {slot.time}
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 font-mono text-[10px] font-semibold text-[#2F3CC8]">
+                            <Video className="h-3 w-3" />
+                            30m
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <label className="block font-mono text-[10.5px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                    Meeting Agenda / Diligence Focus
+                  </label>
+                  <input
+                    type="text"
+                    value={meetingAgenda}
+                    onChange={(e) => setMeetingAgenda(e.target.value)}
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs"
+                  />
+                </div>
+
+                {meetingSentFor && (
+                  <div className="mt-4 rounded-xl border border-[#3B49DF]/30 bg-[#EEF0FC] px-4 py-3 text-xs font-medium text-[#2F3CC8]">
+                    {meetingSentFor}
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                  <span className="text-xs text-[var(--text-muted)]">
+                    Includes NDA-safe data room request option
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleConfirmMeeting}
+                      className="rounded-lg bg-[#3B49DF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2F3CC8]"
+                    >
+                      {userSession?.role === 'investor'
+                        ? 'Book in Investor Workspace'
+                        : 'Request Founder Intro'}
+                    </button>
+                    {!userSession && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenAuth?.('investor')}
+                        className="studylf-btn-secondary rounded-lg px-3.5 py-2 text-xs font-semibold"
+                      >
+                        Investor Sign In
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Industry Explorer */}
-      <section className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#0E1012]">Industry Explorer</h2>
-          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-            {sectorBreakdown.map((item) => (
-              <button
-                key={item.category}
-                type="button"
-                onClick={() => {
-                  setIndustryFilter(item.category);
-                  scrollToEl('investor-search');
-                }}
-                className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-white p-4 text-left hover:border-[#3B49DF]"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-[#0E1012]">{item.category}</p>
-                  <p className="mt-0.5 text-xs text-[#4E5258]">{item.count} startups</p>
-                </div>
-                <ArrowRight className="h-4 w-4 text-[#3B49DF]" />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. AI Investment Analysis */}
-      <section id="investor-ai" className="border-b border-[#DCDCD4] bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 6. AI Investment Analysis */}
+      <section id="investor-ai" className="border-b border-[var(--border)] bg-[var(--surface)] py-16">
+        <div className="studylf-container">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
                 <Bot className="h-4 w-4" /> AI Investment Analysis
               </span>
-              <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
-                Due Diligence & Risk Research Assistant
+              <h2 className="mt-2 font-serif text-[28px] text-[var(--text)] sm:text-[34px]">
+                Due Diligence &amp; Risk Research Assistant
               </h2>
             </div>
-            <span className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1 text-[11px] font-medium text-[#4E5258]">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-[11px] font-medium text-[var(--text-muted)]">
               Informational AI analysis — not verified investment advice
             </span>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-[#F4F4F0] p-5 sm:p-6">
+          <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-3">
               <select
                 value={aiStartupId}
@@ -942,10 +1299,12 @@ export function InvestorPage({
                   setAiLiveOutput(null);
                 }}
                 aria-label="Select startup for AI analysis"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-sm font-medium"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-medium"
               >
                 {startups.slice(0, 20).map((s) => (
-                  <option key={s.id} value={s.id}>{s.name} ({s.industry})</option>
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.industry})
+                  </option>
                 ))}
               </select>
 
@@ -956,10 +1315,12 @@ export function InvestorPage({
                   setAiLiveOutput(null);
                 }}
                 aria-label="Select AI analysis mode"
-                className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-sm"
+                className="h-10 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm"
               >
                 {AI_ANALYSIS_MODES.map((m) => (
-                  <option key={m} value={m}>{m}</option>
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
                 ))}
               </select>
 
@@ -987,9 +1348,12 @@ export function InvestorPage({
                   ['Financial Observations', aiAnalysis.financialObservations],
                   ['Missing Information', aiAnalysis.missingInformation],
                 ].map(([heading, items]) => (
-                  <div key={heading} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
+                  <div
+                    key={heading}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+                  >
                     <h3 className="text-xs font-semibold text-[#2F3CC8] uppercase">{heading}</h3>
-                    <ul className="mt-2 space-y-1.5 text-xs text-[#4E5258]">
+                    <ul className="mt-2 space-y-1.5 text-xs text-[var(--text-muted)]">
                       {(items || []).map((line, i) => (
                         <li key={i} className="flex items-start gap-1.5">
                           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B49DF]" />
@@ -1000,11 +1364,11 @@ export function InvestorPage({
                   </div>
                 ))}
 
-                <div className="rounded-xl border border-[#DCDCD4] bg-white p-4 md:col-span-2 lg:col-span-3">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 md:col-span-2 lg:col-span-3">
                   <h3 className="text-xs font-semibold text-[#3B49DF] uppercase">
                     Suggested Founder Due Diligence Questions
                   </h3>
-                  <ol className="mt-2 list-inside list-decimal space-y-1 text-xs text-[#0E1012]">
+                  <ol className="mt-2 list-inside list-decimal space-y-1 text-xs text-[var(--text)]">
                     {(aiAnalysis.suggestedQuestions || []).map((q, i) => (
                       <li key={i}>{q}</li>
                     ))}
@@ -1016,16 +1380,14 @@ export function InvestorPage({
         </div>
       </section>
 
-      {/* 10. Startup Comparison & Exclusive Investor Dashboard */}
-      <section id="investor-dashboard" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 7. Startup Comparison & Exclusive Investor Dashboard */}
+      <section id="investor-dashboard" className="border-b border-[var(--border)] bg-[var(--bg)] py-16">
+        <div className="studylf-container">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
-                Comparison & Investor Dashboard
-              </span>
-              <h2 className="mt-2 font-serif text-[28px] text-[#0E1012] sm:text-[34px]">
-                Compare Up to 4 Startups & Manage Pipeline
+              <span className="studylf-eyebrow">Comparison &amp; Investor Dashboard</span>
+              <h2 className="mt-2 font-serif text-[28px] text-[var(--text)] sm:text-[34px]">
+                Compare Up to 4 Startups &amp; Manage Pipeline
               </h2>
             </div>
             {userSession?.role === 'investor' ? (
@@ -1047,8 +1409,7 @@ export function InvestorPage({
             )}
           </div>
 
-          {/* Startup Comparison (up to 4) */}
-          <div className="mt-6 rounded-2xl border border-[#DCDCD4] bg-white p-5">
+          <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-base font-semibold">
                 <GitCompare className="h-4 w-4 text-[#3B49DF]" />
@@ -1058,7 +1419,7 @@ export function InvestorPage({
                 <button
                   type="button"
                   onClick={() => setCompareIds([])}
-                  className="text-xs font-medium text-[#4E5258] hover:text-[#0E1012]"
+                  className="text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
                 >
                   Clear all
                 </button>
@@ -1066,7 +1427,7 @@ export function InvestorPage({
             </div>
 
             {comparedStartups.length === 0 ? (
-              <p className="mt-3 text-sm text-[#4E5258]">
+              <p className="mt-3 text-sm text-[var(--text-muted)]">
                 Select &ldquo;Compare&rdquo; on up to 4 startup cards above to compare industry,
                 stage, revenue, growth, customers, team size, business model, funding, valuation,
                 and equity offered.
@@ -1075,10 +1436,10 @@ export function InvestorPage({
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#DCDCD4] text-[#4E5258]">
+                    <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
                       <th className="py-2 pr-4 font-semibold">Dimension</th>
                       {comparedStartups.map((st) => (
-                        <th key={st.id} className="px-3 py-2 font-semibold text-[#0E1012]">
+                        <th key={st.id} className="px-3 py-2 font-semibold text-[var(--text)]">
                           <div className="flex items-center justify-between gap-2">
                             <span>{st.name}</span>
                             <button
@@ -1093,7 +1454,7 @@ export function InvestorPage({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DCDCD4]">
+                  <tbody className="divide-y divide-[var(--border)]">
                     {[
                       ['Industry', (s) => s.industry],
                       ['Funding Stage', (s) => s.stage || 'Seed'],
@@ -1106,9 +1467,11 @@ export function InvestorPage({
                       ['Valuation / Equity', () => 'In Deal Room'],
                     ].map(([label, getter]) => (
                       <tr key={label}>
-                        <td className="py-2.5 pr-4 font-medium text-[#4E5258]">{label}</td>
+                        <td className="py-2.5 pr-4 font-medium text-[var(--text-muted)]">{label}</td>
                         {comparedStartups.map((st) => (
-                          <td key={st.id} className="px-3 py-2.5 text-[#0E1012]">{getter(st)}</td>
+                          <td key={st.id} className="px-3 py-2.5 text-[var(--text)]">
+                            {getter(st)}
+                          </td>
                         ))}
                       </tr>
                     ))}
@@ -1118,7 +1481,7 @@ export function InvestorPage({
             )}
           </div>
 
-          {/* Investor Dashboard Stats & Profile Management */}
+          {/* Stats & Watchlist */}
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {[
               ['Startups Viewed', viewedCount],
@@ -1126,17 +1489,20 @@ export function InvestorPage({
               ['Active Opportunities', confirmedOpportunities.length],
               ['Meeting Requests', workspaceData?.meetings?.length || 0],
             ].map(([label, val]) => (
-              <div key={label} className="rounded-xl border border-[#DCDCD4] bg-white p-4">
-                <p className="font-serif text-2xl text-[#0E1012]">{val}</p>
-                <p className="text-xs text-[#4E5258]">{label}</p>
+              <div
+                key={label}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+              >
+                <p className="font-serif text-2xl text-[var(--text)]">{val}</p>
+                <p className="text-xs text-[var(--text-muted)]">{label}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5 lg:col-span-6">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-6">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-semibold">Shortlist, Activities & Notifications</h3>
+                <h3 className="text-base font-semibold">Shortlist, Activities &amp; Notifications</h3>
                 <Bell className="h-4 w-4 text-[#3B49DF]" />
               </div>
               <div className="mt-3 space-y-2">
@@ -1146,9 +1512,11 @@ export function InvestorPage({
                   .map((st) => (
                     <div
                       key={st.id}
-                      className="flex items-center justify-between rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
                     >
-                      <span className="font-semibold">{st.name} · {st.stage}</span>
+                      <span className="font-semibold">
+                        {st.name} · {st.stage}
+                      </span>
                       <div className="flex items-center gap-3">
                         <Link to={`/startups/${st.id}`} className="font-semibold text-[#2F3CC8]">
                           Inspect
@@ -1156,7 +1524,7 @@ export function InvestorPage({
                         <button
                           type="button"
                           onClick={() => onToggleSave(st.id)}
-                          className="text-[#4E5258] hover:text-[#0E1012]"
+                          className="text-[var(--text-muted)] hover:text-[var(--text)]"
                         >
                           Remove
                         </button>
@@ -1165,7 +1533,7 @@ export function InvestorPage({
                   ))}
               </div>
               {workspaceData?.recentActivity?.length > 0 && (
-                <ul className="mt-4 space-y-1.5 border-t border-[#DCDCD4] pt-3 text-xs text-[#4E5258]">
+                <ul className="mt-4 space-y-1.5 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-muted)]">
                   {workspaceData.recentActivity.slice(0, 3).map((act) => (
                     <li key={act.id} className="flex items-center gap-2">
                       <CheckCircle2 className="h-3.5 w-3.5 text-[#3B49DF]" />
@@ -1178,11 +1546,11 @@ export function InvestorPage({
 
             <form
               onSubmit={handleSaveInvestorProfile}
-              className="rounded-2xl border border-[#DCDCD4] bg-white p-5 lg:col-span-6"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-6"
             >
               <h3 className="text-base font-semibold">Manage Investor Profile</h3>
               {userSession?.role !== 'investor' ? (
-                <p className="mt-2 text-xs text-[#4E5258]">
+                <p className="mt-2 text-xs text-[var(--text-muted)]">
                   Sign in as an Investor or submit the Investor Registration form below to manage
                   your live profile, meeting requests, and connections.
                 </p>
@@ -1191,26 +1559,36 @@ export function InvestorPage({
                   <input
                     type="text"
                     value={profileDraft.organization}
-                    onChange={(e) => setProfileDraft((p) => ({ ...p, organization: e.target.value }))}
+                    onChange={(e) =>
+                      setProfileDraft((p) => ({ ...p, organization: e.target.value }))
+                    }
                     placeholder="Organization / Fund"
-                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs"
                   />
                   <select
                     value={profileDraft.investorType}
-                    onChange={(e) => setProfileDraft((p) => ({ ...p, investorType: e.target.value }))}
-                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
+                    onChange={(e) =>
+                      setProfileDraft((p) => ({ ...p, investorType: e.target.value }))
+                    }
+                    className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs"
                   >
                     {PORTAL_INVESTOR_CATEGORIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
                     ))}
                   </select>
                   <select
                     value={profileDraft.investmentRange}
-                    onChange={(e) => setProfileDraft((p) => ({ ...p, investmentRange: e.target.value }))}
-                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
+                    onChange={(e) =>
+                      setProfileDraft((p) => ({ ...p, investmentRange: e.target.value }))
+                    }
+                    className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs"
                   >
                     {INVESTMENT_RANGES.map((r) => (
-                      <option key={r} value={r}>{r}</option>
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
                     ))}
                   </select>
                   <input
@@ -1218,7 +1596,7 @@ export function InvestorPage({
                     value={profileDraft.location}
                     onChange={(e) => setProfileDraft((p) => ({ ...p, location: e.target.value }))}
                     placeholder="Preferred Location"
-                    className="h-9 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-xs"
+                    className="h-9 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs"
                   />
                   <div className="flex items-center justify-between sm:col-span-2">
                     <button
@@ -1228,7 +1606,9 @@ export function InvestorPage({
                     >
                       {profileSaving ? 'Saving...' : 'Save Investor Profile'}
                     </button>
-                    {profileMessage && <span className="text-xs text-[#2F3CC8]">{profileMessage}</span>}
+                    {profileMessage && (
+                      <span className="text-xs text-[#2F3CC8]">{profileMessage}</span>
+                    )}
                   </div>
                 </div>
               )}
@@ -1237,30 +1617,32 @@ export function InvestorPage({
         </div>
       </section>
 
-      {/* 11. Investor Benefits */}
-      <section className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-[28px] text-[#0E1012]">Investor Benefits</h2>
+      {/* 8. Investor Benefits + Registration */}
+      <section className="border-b border-[var(--border)] bg-[var(--surface)] py-16">
+        <div className="studylf-container">
+          <h2 className="font-serif text-[28px] text-[var(--text)]">Why Investors Use STUDYLF</h2>
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {INVESTOR_BENEFITS.map((item) => (
-              <div key={item.title} className="rounded-2xl border border-[#DCDCD4] bg-white p-5">
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5"
+              >
                 <div className="h-1.5 w-8 rounded-full bg-[#3B49DF]" />
-                <h3 className="mt-3 text-[15px] font-semibold text-[#0E1012]">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E5258]">{item.description}</p>
+                <h3 className="mt-3 text-[15px] font-semibold text-[var(--text)]">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 12. Investor Registration */}
-      <section id="investor-registration" className="border-b border-[#DCDCD4] bg-[#FFFFFF] py-16">
+      <section id="investor-registration" className="border-b border-[var(--border)] bg-[var(--bg)] py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#DCDCD4] bg-white p-6 shadow-sm sm:p-8">
-            <span className="text-xs font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
-              Investor Registration
-            </span>
-            <h2 className="mt-2 font-serif text-[28px] text-[#0E1012]">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm sm:p-8">
+            <span className="studylf-eyebrow">Investor Registration</span>
+            <h2 className="mt-2 font-serif text-[28px] text-[var(--text)]">
               Create Investor Profile
             </h2>
             <form onSubmit={handleRegisterSubmit} className="mt-6 space-y-4">
@@ -1271,7 +1653,7 @@ export function InvestorPage({
                   value={regForm.fullName}
                   onChange={(e) => setRegForm((p) => ({ ...p, fullName: e.target.value }))}
                   placeholder="Full Name *"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <input
                   type="email"
@@ -1279,14 +1661,14 @@ export function InvestorPage({
                   value={regForm.email}
                   onChange={(e) => setRegForm((p) => ({ ...p, email: e.target.value }))}
                   placeholder="Work Email *"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <input
                   type="tel"
                   value={regForm.phone}
                   onChange={(e) => setRegForm((p) => ({ ...p, phone: e.target.value }))}
                   placeholder="Phone Number"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <input
                   type="password"
@@ -1295,7 +1677,7 @@ export function InvestorPage({
                   value={regForm.password}
                   onChange={(e) => setRegForm((p) => ({ ...p, password: e.target.value }))}
                   placeholder="Password (min 6 chars) *"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <input
                   type="text"
@@ -1303,33 +1685,39 @@ export function InvestorPage({
                   value={regForm.organization}
                   onChange={(e) => setRegForm((p) => ({ ...p, organization: e.target.value }))}
                   placeholder="Organization / Fund *"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <select
                   value={regForm.investorType}
                   onChange={(e) => setRegForm((p) => ({ ...p, investorType: e.target.value }))}
                   aria-label="Investor category"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 >
                   {PORTAL_INVESTOR_CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
                   ))}
                 </select>
                 <input
                   type="text"
                   value={regForm.investmentExperience}
-                  onChange={(e) => setRegForm((p) => ({ ...p, investmentExperience: e.target.value }))}
+                  onChange={(e) =>
+                    setRegForm((p) => ({ ...p, investmentExperience: e.target.value }))
+                  }
                   placeholder="Investment Experience (e.g. 10 deals)"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <select
                   value={regForm.investmentRange}
                   onChange={(e) => setRegForm((p) => ({ ...p, investmentRange: e.target.value }))}
                   aria-label="Investment range"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 >
                   {INVESTMENT_RANGES.map((r) => (
-                    <option key={r} value={r}>{r}</option>
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
                   ))}
                 </select>
                 <input
@@ -1337,14 +1725,14 @@ export function InvestorPage({
                   value={regForm.linkedin}
                   onChange={(e) => setRegForm((p) => ({ ...p, linkedin: e.target.value }))}
                   placeholder="LinkedIn Profile URL"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
                 <input
                   type="url"
                   value={regForm.website}
                   onChange={(e) => setRegForm((p) => ({ ...p, website: e.target.value }))}
                   placeholder="Website URL"
-                  className="h-10 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 text-sm"
+                  className="h-10 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm"
                 />
               </div>
 
@@ -1359,7 +1747,7 @@ export function InvestorPage({
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.preferredIndustries.includes(c)
                           ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
-                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]'
                       }`}
                     >
                       {c}
@@ -1379,7 +1767,7 @@ export function InvestorPage({
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.investmentStages.includes(s)
                           ? 'border-[#2F3CC8] bg-[#EEF0FC] text-[#2F3CC8]'
-                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]'
                       }`}
                     >
                       {s}
@@ -1399,7 +1787,7 @@ export function InvestorPage({
                       className={`rounded-full border px-3 py-1 text-xs font-medium ${
                         regForm.preferredLocations.includes(st.name)
                           ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#3B49DF]'
-                          : 'border-[#DCDCD4] bg-[#F4F4F0] text-[#4E5258]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]'
                       }`}
                     >
                       {st.name}
@@ -1413,7 +1801,7 @@ export function InvestorPage({
                 value={regForm.bio}
                 onChange={(e) => setRegForm((p) => ({ ...p, bio: e.target.value }))}
                 placeholder="Professional Biography & Investment Thesis"
-                className="w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-3 text-sm"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3 text-sm"
               />
 
               {regError && (
@@ -1439,21 +1827,153 @@ export function InvestorPage({
         </div>
       </section>
 
-      {/* 13. Investment Risk Disclaimer */}
-      <section className="bg-[#FFFFFF] py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-start gap-3 rounded-xl border border-[#DCDCD4] bg-[#F4F4F0] p-4 text-xs leading-relaxed text-[#4E5258]">
+      {/* 9. Strong Final Investor CTA + Risk Disclaimer */}
+      <section className="bg-[var(--surface)] py-14">
+        <div className="studylf-container space-y-6">
+          <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-dark)] px-6 py-12 text-center text-white sm:px-12">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#818CF8] uppercase">
+              Build Your Deal Pipeline
+            </span>
+            <h2 className="mx-auto mt-3 max-w-2xl font-serif text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.08]">
+              Discover High-Conviction Indian Startups Before Everyone Else.
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-[var(--muted-on-dark)]">
+              Create your investor thesis profile, request private data rooms, and connect directly
+              with founders across India.
+            </p>
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              {userSession?.role === 'investor' ? (
+                <button
+                  type="button"
+                  onClick={onOpenWorkspace}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F3CC8]"
+                >
+                  <span>Open Investor Workspace</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth?.('investor')}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#3B49DF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2F3CC8]"
+                >
+                  <span>Join as Investor</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+              <Link
+                to="/opportunities"
+                className="studylf-btn-dark-outline inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+              >
+                <span>Explore Full Ecosystem</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs leading-relaxed text-[var(--text-muted)]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#3B49DF]" />
             <p>
-              <strong className="text-[#0E1012]">Investment Risk Disclaimer:</strong> Early-stage
-              startup investing carries high capital risk and illiquidity. STUDYLF provides startup
-              discovery tools and informational AI analysis only and does not offer SEBI-registered
-              investment, legal, or tax advice. Perform independent legal and financial due diligence
-              before committing capital.
+              <strong className="text-[var(--text)]">Investment Risk Disclaimer:</strong>{' '}
+              Early-stage startup investing carries high capital risk and illiquidity. STUDYLF
+              provides startup discovery tools and informational AI analysis only and does not offer
+              SEBI-registered investment, legal, or tax advice. Perform independent legal and
+              financial due diligence before committing capital.
             </p>
           </div>
         </div>
       </section>
+
+      {/* Interactive Pitch Deck Preview Modal */}
+      {deckPreviewStartup && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/60 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${deckPreviewStartup.name} pitch deck preview`}
+          onClick={() => setDeckPreviewStartup(null)}
+        >
+          <div
+            className="relative w-full max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setDeckPreviewStartup(null)}
+              aria-label="Close pitch deck preview"
+              className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:text-[var(--text)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center gap-3 pr-10">
+              <StartupLogo startup={deckPreviewStartup} size="sm" />
+              <div>
+                <p className="font-mono text-[10.5px] font-semibold text-[#2F3CC8] uppercase">
+                  Pitch Deck Summary Preview
+                </p>
+                <h3 className="text-lg font-bold text-[var(--text)]">
+                  {deckPreviewStartup.name}
+                </h3>
+              </div>
+            </div>
+
+            {/* Slide selector */}
+            <div className="mt-5 flex gap-2">
+              {deckSlides.map((sl, idx) => (
+                <button
+                  key={sl.title}
+                  type="button"
+                  onClick={() => setDeckSlideIdx(idx)}
+                  className={`flex-1 rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-semibold transition-colors ${
+                    deckSlideIdx === idx
+                      ? 'border-[#3B49DF] bg-[#EEF0FC] text-[#2F3CC8]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {sl.title}
+                </button>
+              ))}
+            </div>
+
+            {deckSlides[deckSlideIdx] && (
+              <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-dark)] p-6 text-white">
+                <p className="font-mono text-[11px] font-semibold text-[#818CF8] uppercase">
+                  {deckSlides[deckSlideIdx].title}
+                </p>
+                <h4 className="mt-2 font-serif text-2xl text-white">
+                  {deckSlides[deckSlideIdx].heading}
+                </h4>
+                <p className="mt-3 text-sm leading-relaxed text-[#F4F4F0]/90">
+                  {deckSlides[deckSlideIdx].body}
+                </p>
+                <div className="mt-5 inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-xs text-[#818CF8]">
+                  {deckSlides[deckSlideIdx].highlight}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <Link
+                to={`/startups/${deckPreviewStartup.id}`}
+                className="text-xs font-semibold text-[#2F3CC8] hover:underline"
+              >
+                Open Full Startup Profile →
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = deckPreviewStartup;
+                  setDeckPreviewStartup(null);
+                  openConnectScheduler(target);
+                }}
+                className="rounded-lg bg-[#3B49DF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2F3CC8]"
+              >
+                Connect &amp; Schedule Call
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 }

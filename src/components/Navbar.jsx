@@ -2,21 +2,24 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 const NAV_LINKS = [
-  { id: 'ecosystem', label: 'Ecosystem', href: '/#ecosystem' },
   { id: 'investors', label: 'For Investors', href: '/investors' },
   { id: 'founders', label: 'For Founders', href: '/founders' },
-  { id: 'opportunities', label: 'Opportunities', href: '/#opportunities' },
-  { id: 'reels', label: 'Stories', href: '/#reels' },
-  { id: 'about', label: 'About Us', href: '/#about' },
+  { id: 'mentors', label: 'For Mentors', href: '/mentors' },
+  { id: 'opportunities', label: 'Opportunities', href: '/opportunities' },
+  { id: 'about', label: 'About Us', href: '/about' },
 ];
 
-export function Navbar({ visible = true, activeSection, onNavigateSection }) {
+export function Navbar({ visible = true, activeSection, onNavigateSection, onNavigateRoute }) {
   const shouldReduceMotion = useReducedMotion();
   const [hoveredId, setHoveredId] = useState(null);
 
-  const handleNavClick = (e, sectionId) => {
+  const handleNavClick = (e, link) => {
     e.preventDefault();
-    onNavigateSection(sectionId);
+    if (onNavigateRoute) {
+      onNavigateRoute(link.href);
+    } else {
+      onNavigateSection?.(link.id);
+    }
   };
 
   return (
@@ -53,7 +56,7 @@ export function Navbar({ visible = true, activeSection, onNavigateSection }) {
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.id)}
+                    onClick={(e) => handleNavClick(e, link)}
                     onMouseEnter={() => setHoveredId(link.id)}
                     aria-current={isActive ? 'location' : undefined}
                     className={`group relative shrink-0 rounded-[10px] px-3 py-1.5 font-sans text-[12px] tracking-[0.05em] uppercase whitespace-nowrap transition-colors duration-[250ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-[12.5px] ${
