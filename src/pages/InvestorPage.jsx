@@ -418,7 +418,7 @@ export function InvestorPage({
     if (!userSession) {
       setAiLiveOutput(null);
       setAiLiveNote(
-        'Showing structured baseline analysis. Sign in as an Investor for live AI runs.'
+        'Showing structured baseline analysis. Login as an Investor for live AI runs.'
       );
       return;
     }
@@ -526,7 +526,7 @@ export function InvestorPage({
     }
     const slot = MEETING_SLOTS.find((s) => s.id === selectedSlotId) || MEETING_SLOTS[0];
     setMeetingSentFor(
-      `Diligence call slot (${slot.day} · ${slot.time}) staged for ${scheduledStartup.name}. Sign in or register below to send the live founder invite.`
+      `Diligence call slot (${slot.day} · ${slot.time}) staged for ${scheduledStartup.name}. Login or register below to send the live founder invite.`
     );
   };
 
@@ -1262,7 +1262,7 @@ export function InvestorPage({
                         onClick={() => onOpenAuth?.('investor')}
                         className="studylf-btn-secondary rounded-lg px-3.5 py-2 text-xs font-semibold"
                       >
-                        Investor Sign In
+                        Login
                       </button>
                     )}
                   </div>
@@ -1404,7 +1404,7 @@ export function InvestorPage({
                 onClick={() => onOpenAuth?.('signin')}
                 className="studylf-btn-secondary rounded-lg px-4 py-2 text-xs font-semibold"
               >
-                Investor Sign In
+                Login
               </button>
             )}
           </div>
@@ -1551,7 +1551,7 @@ export function InvestorPage({
               <h3 className="text-base font-semibold">Manage Investor Profile</h3>
               {userSession?.role !== 'investor' ? (
                 <p className="mt-2 text-xs text-[var(--text-muted)]">
-                  Sign in as an Investor or submit the Investor Registration form below to manage
+                  Login as an Investor or submit the Investor Registration form below to manage
                   your live profile, meeting requests, and connections.
                 </p>
               ) : (

@@ -16,7 +16,7 @@ import { EcosystemVideoSection } from './components/EcosystemVideoSection';
 import { EcosystemSection } from './components/EcosystemSection';
 import { EditorialBanner } from './components/EditorialBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { SubpageHeader } from './components/SubpageHeader';
+import { RolePortalHeader } from './components/RolePortalHeader';
 
 const InvestorPage = lazy(() =>
   import('./pages/InvestorPage').then((m) => ({
@@ -113,10 +113,11 @@ export default function App() {
     setWorkspaceOpenState(open);
   }, []);
 
-  // Scroll-triggered navigation: hidden at top while India Map Hero fills 100svh
+  // Scroll-triggered navigation: hidden at top while India Map Hero fills 100svh, and hidden inside fullscreen drawing footer
   const heroRef = useRef(null);
   const cleanupScrollCorrectionRef = useRef(null);
   const [navVisible, setNavVisible] = useState(false);
+  const [footerActive, setFooterActive] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
 
   const savedStartups = useMemo(
@@ -166,8 +167,9 @@ export default function App() {
     }
   }, [refreshPublicData]);
 
-  // Scroll to top when entering /investors or /founders directly
+  // Scroll to top and reset footer overlay state when switching routes
   useEffect(() => {
+    setFooterActive(false);
     if (!isHomeRoute) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -556,7 +558,7 @@ export default function App() {
 
   const navbarEl = (
     <Navbar
-      visible={isHomeRoute ? navVisible : true}
+      visible={(isHomeRoute ? navVisible : true) && !footerActive}
       activeSection={resolvedActiveNav}
       showBackHome={!isHomeRoute}
       onNavigateSection={handleNavigateSection}
@@ -569,9 +571,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] pb-24 text-[var(--text)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       {!isHomeRoute && (
-        <SubpageHeader
+        <RolePortalHeader
+          hidden={footerActive}
           userSession={userSession}
           onOpenAuth={(mode) => setAuthModalMode(mode)}
           onOpenWorkspace={() => setWorkspaceOpen(true)}
@@ -883,6 +886,7 @@ export default function App() {
       <Footer
         onOpenInfo={(type) => setLegalModalType(type)}
         onNavigateSection={handleNavigateSection}
+        onActiveChange={setFooterActive}
       />
 
       {/* Modals */}

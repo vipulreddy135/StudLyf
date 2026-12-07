@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { InteractiveIndiaMap } from './InteractiveIndiaMap';
+import { StudlyfLogo } from './StudlyfLogo';
 
 const HEADLINE_WORDS = ['Building', 'a', 'Startup', 'is'];
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
@@ -52,13 +53,13 @@ export const Hero = React.forwardRef(function Hero(
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' })}
-          className="inline-flex items-center gap-2 font-mono text-[14px] font-medium tracking-[0.22em] text-[var(--text)] uppercase transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          aria-label="STUDLYF"
+          className="inline-flex items-center transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
-          <span>STUDLYF</span>
-          <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <StudlyfLogo size="lg" surface="light" />
         </Link>
 
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {userSession ? (
             <button
               type="button"
@@ -72,16 +73,16 @@ export const Hero = React.forwardRef(function Hero(
               <button
                 type="button"
                 onClick={() => onOpenAuth?.('login')}
-                className="studylf-btn-secondary px-4 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:text-[13px]"
+                className="studylf-btn-secondary px-3.5 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:px-4 sm:text-[13px]"
               >
-                Sign In
+                Login
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth?.('founder')}
-                className="studylf-btn-primary hidden px-4 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:inline-flex sm:text-[13px]"
+                className="studylf-btn-primary px-3.5 py-1.5 font-sans text-[12px] font-medium tracking-[0.04em] sm:px-4 sm:text-[13px]"
               >
-                Join Network
+                Join STUDLYF
               </button>
             </>
           )}

@@ -450,7 +450,7 @@ export function FounderPage({
       onOpenWorkspace?.();
     } else {
       setFeedbackNotice(
-        `Added ${label} to your active intent list — sign in or register below to submit.`
+        `Added ${label} to your active intent list — log in or register below to submit.`
       );
       onOpenAuth?.('founder');
     }

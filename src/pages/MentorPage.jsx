@@ -150,7 +150,7 @@ export function MentorPage({
     }
     const slot = MENTOR_SLOTS.find((s) => s.id === selectedSlotId) || MENTOR_SLOTS[0];
     setSessionConfirmed(
-      `Office hours preview locked for ${activeProblem.startupName} (${slot.day} at ${slot.time}). Sign in or apply as a Mentor to publish your live availability.`
+      `Office hours preview locked for ${activeProblem.startupName} (${slot.day} at ${slot.time}). Login or apply as a Mentor to publish your live availability.`
     );
   };
 

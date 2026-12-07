@@ -16,7 +16,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { BrandLogo } from '../components/BrandLogo';
+import { StudlyfLogo } from '../components/StudlyfLogo';
 import { ProofBadge } from '../components/ProofBadge';
 import { SectionReveal } from '../components/PageWidgets';
 
@@ -127,7 +127,7 @@ export function AboutPage({ userSession, onOpenAuth, onOpenWorkspace }) {
               accelerators, and operator mentorship on merit and clarity alone.
             </p>
             <div className="mt-7">
-              <BrandLogo size="lg" showTag />
+              <StudlyfLogo size="lg" surface="light" showTag />
             </div>
           </div>
 

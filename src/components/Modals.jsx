@@ -230,7 +230,7 @@ export function StartupDetailModal({
               }}
               className="inline-flex items-center gap-2 rounded-lg bg-[#0E1012] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black"
             >
-              <span>Sign In as Investor to Connect</span>
+              <span>Login as Investor to Connect</span>
             </button>
           )}
         </div>
@@ -241,7 +241,7 @@ export function StartupDetailModal({
 
 export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
   const [activeTab, setActiveTab] = useState(
-    mode === 'signin' ? 'signin' : mode || 'founder'
+    mode === 'signin' || mode === 'login' ? 'signin' : mode || 'founder'
   );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -292,7 +292,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
     setError('');
     setSuccessMsg('');
     setResetMode('none');
-    if (mode === 'signin') setActiveTab('signin');
+    if (mode === 'signin' || mode === 'login') setActiveTab('signin');
     else if (mode === 'investor') setActiveTab('investor');
     else if (mode === 'mentor' || mode === 'expert') {
       setActiveTab('mentor');
@@ -393,7 +393,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
         </span>
         <h3 className="mt-1 font-serif text-3xl text-[#0E1012]">
           {activeTab === 'signin'
-            ? 'Sign In to Your Workspace'
+            ? 'Login to Your Workspace'
             : activeTab === 'investor'
               ? 'Investor Registration'
               : activeTab === 'mentor'
@@ -408,7 +408,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
           { id: 'founder', label: 'Founder' },
           { id: 'investor', label: 'Investor' },
           { id: 'mentor', label: 'Mentor / Expert' },
-          { id: 'signin', label: 'Sign In' },
+          { id: 'signin', label: 'Login' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -505,7 +505,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                       token: resetToken.trim(),
                       newPassword: newResetPassword,
                     });
-                    setSuccessMsg('Password updated. You can sign in now.');
+                    setSuccessMsg('Password updated. You can log in now.');
                     setResetMode('none');
                     setResetToken('');
                     setNewResetPassword('');
@@ -558,7 +558,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               }}
               className="text-xs font-semibold text-[#2F3CC8] hover:text-[#3B49DF]"
             >
-              Back to Sign In
+              Back to Login
             </button>
           </div>
         ) : (
@@ -631,7 +631,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               disabled={submitting}
               className="w-full rounded-lg bg-[#0E1012] py-3 text-sm font-semibold text-white hover:bg-black disabled:opacity-50"
             >
-              {submitting ? 'Signing In...' : 'Sign In'}
+              {submitting ? 'Logging In...' : 'Login'}
             </button>
           </form>
         )

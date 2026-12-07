@@ -136,7 +136,7 @@ export function OpportunitiesPage({
       return;
     }
     setActionMessage(
-      `Ready to apply for "${opp.title}". Sign in or create your free Founder profile to submit directly.`
+      `Ready to apply for "${opp.title}". Login or create your free Founder profile to submit directly.`
     );
     onOpenAuth?.('founder');
   };
@@ -148,10 +148,14 @@ export function OpportunitiesPage({
         <div className="studylf-container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#3B49DF]" />
                 <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#2F3CC8] uppercase">
-                  STUDLYF Opportunity Discovery
+                  STUDLYF • OPPORTUNITIES
+                </span>
+                <span className="hidden text-[var(--border)] sm:inline">|</span>
+                <span className="hidden font-mono text-[10px] font-medium tracking-[0.12em] text-[var(--text-muted)] uppercase sm:inline">
+                  DISCOVER → FILTER → EXPLORE → CONNECT
                 </span>
               </div>
               <h1 className="mt-1 font-sans text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
