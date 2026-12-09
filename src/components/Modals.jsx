@@ -563,32 +563,6 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
           </div>
         ) : (
           <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
-            <div className="rounded-lg border border-[#DCDCD4] bg-white p-3.5 text-xs text-[#4E5258]">
-              <p className="font-semibold text-[#0E1012]">Demo Evaluation Accounts:</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('investor@studylf.in');
-                    setPassword('Studylf@2026');
-                  }}
-                  className="rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 font-medium text-[#0E1012] hover:border-[#2F3CC8]"
-                >
-                  Fill Investor (investor@studylf.in)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('founder@studylf.in');
-                    setPassword('Studylf@2026');
-                  }}
-                  className="rounded border border-[#DCDCD4] bg-[#F4F4F0] px-2.5 py-1 font-medium text-[#0E1012] hover:border-[#2F3CC8]"
-                >
-                  Fill Founder (founder@studylf.in)
-                </button>
-              </div>
-            </div>
-
             <div>
               <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Email *

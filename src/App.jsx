@@ -4,14 +4,14 @@ import { SAMPLE_STARTUPS } from './data/ecosystemData';
 import { api, getStoredToken, setStoredToken } from './services/api';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { InvestorsSection } from './components/InvestorsSection';
-import { FoundersSection } from './components/FoundersSection';
+import { EcosystemAudienceSection } from './components/EcosystemAudienceSection';
 import { OpportunitiesNetwork } from './components/OpportunitiesNetwork';
 import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ReelsSection } from './components/ReelsSection';
 import { FounderJourneySection } from './components/FounderJourneySection';
+import { StartupJourney } from './components/StartupJourney';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
 import { EcosystemSection } from './components/EcosystemSection';
 import { EditorialBanner } from './components/EditorialBanner';
@@ -607,6 +607,9 @@ export default function App() {
                   {/* White-glass pill Navbar placed in normal document flow immediately AFTER Hero */}
                   {navbarEl}
 
+                  {/* Interactive 7-Stage Startup Journey */}
+                  <StartupJourney onNavigateSection={handleNavigateSection} />
+
                   {/* 1b. Full-width editorial image banner */}
                   <EditorialBanner />
 
@@ -627,23 +630,12 @@ export default function App() {
                   {/* 4. Everything Around Your Startup – Ecosystem Section */}
                   <EcosystemSection onNavigateSection={handleNavigateSection} />
 
-                  {/* 4. For Investors */}
-                  <InvestorsSection
-                    savedStartups={savedStartups}
-                    onViewDetails={handleViewDetails}
-                    onJoinInvestor={() =>
-                      userSession?.role === 'investor'
+                  {/* 4. Unified Funding & Ecosystem Hub (For Investors / For Founders / For Mentors) */}
+                  <EcosystemAudienceSection
+                    onJoinMentor={() =>
+                      userSession?.role === 'mentor'
                         ? setWorkspaceOpen(true)
-                        : setAuthModalMode('investor')
-                    }
-                  />
-
-                  {/* 4. For Founders */}
-                  <FoundersSection
-                    onBringStartup={() =>
-                      userSession?.role === 'founder'
-                        ? setWorkspaceOpen(true)
-                        : setAuthModalMode('founder')
+                        : setAuthModalMode('mentor')
                     }
                   />
 
