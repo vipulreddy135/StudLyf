@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { STARTUP_CATEGORIES } from '../data/ecosystemData';
 import { StartupLogo } from './StartupLogo';
+import { AuthOrDivider, GoogleAuthButton } from './GoogleAuthButton';
 import { api } from '../services/api';
 
 function ModalShell({ open, onClose, title, maxWidth = 'max-w-2xl', children }) {
@@ -244,6 +245,51 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
     mode === 'signin' || mode === 'login' ? 'signin' : mode || 'founder'
   );
   const [submitting, setSubmitting] = useState(false);
+  const [pendingGoogleCredential, setPendingGoogleCredential] = useState('');
+
+  const handleGoogleCredential = async (credential, explicitRole) => {
+    setSubmitting(true);
+    setError('');
+    setSuccessMsg('');
+    try {
+      const targetRole =
+        explicitRole ||
+        (activeTab === 'signin'
+          ? undefined
+          : activeTab === 'mentor'
+            ? networkRole
+            : activeTab);
+
+      const res = await api.googleAuth({
+        credential,
+        role: targetRole,
+      });
+
+      if (res?.needsRoleSelection) {
+        setPendingGoogleCredential(credential);
+        if (res.profile?.name) setFullName(res.profile.name);
+        if (res.profile?.email) setEmail(res.profile.email);
+        setActiveTab('founder');
+        setSuccessMsg(
+          `Google account verified (${res.profile?.email}). Select your role (Founder, Investor, or Mentor / Expert) and click "Complete Google Sign-Up" below.`
+        );
+        return;
+      }
+
+      setPendingGoogleCredential('');
+      onAuthSuccess(res.token, res.user);
+      setSuccessMsg(
+        res.isNewUser
+          ? 'Google account connected and registered on STUDYLF!'
+          : 'Signed in with Google!'
+      );
+      setTimeout(() => onClose(), 550);
+    } catch (err) {
+      setError(err?.message || 'Google authentication failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -562,7 +608,16 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
+          <div className="mt-6">
+            <GoogleAuthButton
+              label="Continue with Google"
+              disabled={submitting}
+              onCredential={(cred) => handleGoogleCredential(cred)}
+              onError={(msg) => setError(msg)}
+            />
+            <AuthOrDivider />
+
+            <form onSubmit={handleLogin} noValidate className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-[#4E5258] uppercase">
                 Email *
@@ -608,9 +663,60 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               {submitting ? 'Logging In...' : 'Login'}
             </button>
           </form>
+          </div>
         )
       ) : (
-        <form onSubmit={handleRegister} className="mt-5 space-y-3.5">
+        <div className="mt-5">
+          {pendingGoogleCredential ? (
+            <div className="mb-4 rounded-xl border border-[#3B49DF]/30 bg-[#EEF2FF] p-3.5">
+              <p className="text-xs font-medium text-[#11162B]">
+                Completing Google sign-up for <strong>{email}</strong> as{' '}
+                <span className="font-semibold capitalize">
+                  {activeTab === 'mentor' ? networkRole : activeTab}
+                </span>
+                .
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() =>
+                    handleGoogleCredential(
+                      pendingGoogleCredential,
+                      activeTab === 'mentor' ? networkRole : activeTab
+                    )
+                  }
+                  className="rounded-lg bg-[#0E1012] px-4 py-2 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
+                >
+                  {submitting
+                    ? 'Creating Account...'
+                    : `Complete Google Sign-Up as ${activeTab === 'mentor' ? networkRole : activeTab}`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPendingGoogleCredential('');
+                    setSuccessMsg('');
+                  }}
+                  className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-xs font-semibold text-[#4E5258]"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <GoogleAuthButton
+                label="Continue with Google"
+                disabled={submitting}
+                onCredential={(cred) => handleGoogleCredential(cred)}
+                onError={(msg) => setError(msg)}
+              />
+              <AuthOrDivider />
+            </>
+          )}
+
+          <form onSubmit={handleRegister} className="space-y-3.5">
           {activeTab === 'mentor' && (
             <div className="flex gap-2">
               {['mentor', 'expert'].map((r) => (
@@ -1103,6 +1209,7 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             {submitting ? 'Creating Account...' : 'Create STUDYLF Account'}
           </button>
         </form>
+        </div>
       )}
     </ModalShell>
   );

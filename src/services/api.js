@@ -115,6 +115,8 @@ export const api = {
     apiFetch('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) =>
     apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
+  googleAuth: (payload) =>
+    apiFetch('/api/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
   forgotPassword: (email) =>
     apiFetch('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
   resetPassword: (payload) =>

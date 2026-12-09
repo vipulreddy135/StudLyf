@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import { db, initSchema, seedPublicReferenceData, UPLOAD_DIR } from './db.js';
 import { requireAuth, requireRole, signToken, verifyToken } from './auth.js';
+import { verifyGoogleIdToken } from './googleAuth.js';
 import {
   createNotificationAndEmail,
   getEmailProviderConfig,
@@ -64,6 +65,7 @@ const authLimiter = createRateLimiter({ windowMs: 60 * 1000, max: 30 });
 const aiLimiter = createRateLimiter({ windowMs: 60 * 1000, max: 20 });
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/google', authLimiter);
 app.use('/api/auth/forgot-password', authLimiter);
 app.use('/api/ai/assist', aiLimiter);
 
@@ -556,6 +558,149 @@ app.post('/api/auth/login', async (req, res) => {
     console.error('[AUTH_LOGIN_UNEXPECTED_ERROR]', { message: err?.message });
     return res.status(500).json({
       error: 'Something went wrong. Please try again.',
+      code: 'SERVER_ERROR',
+    });
+  }
+});
+
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const { credential, role } = req.body || {};
+    if (typeof credential !== 'string' || !credential.trim()) {
+      return res.status(400).json({
+        error: 'Google credential token is required.',
+        code: 'MISSING_GOOGLE_CREDENTIAL',
+      });
+    }
+
+    const googleClientId = (process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '').trim();
+    let profile;
+    try {
+      profile = await verifyGoogleIdToken(credential.trim(), googleClientId);
+    } catch (verifyErr) {
+      const status =
+        verifyErr?.code === 'GOOGLE_OAUTH_NOT_CONFIGURED'
+          ? 503
+          : verifyErr?.code === 'GOOGLE_EMAIL_UNVERIFIED'
+            ? 403
+            : 401;
+      return res.status(status).json({
+        error: verifyErr?.message || 'Google authentication failed.',
+        code: verifyErr?.code || 'INVALID_GOOGLE_TOKEN',
+      });
+    }
+
+    // Look up by google_id first, then by verified email
+    let existing = db
+      .prepare(
+        'SELECT id, full_name, email, phone, role, email_verified, google_id, avatar_url, created_at FROM users WHERE google_id = ?'
+      )
+      .get(profile.googleId);
+
+    if (!existing) {
+      existing = db
+        .prepare(
+          'SELECT id, full_name, email, phone, role, email_verified, google_id, avatar_url, created_at FROM users WHERE email = ?'
+        )
+        .get(profile.email);
+    }
+
+    if (existing) {
+      if (existing.google_id && existing.google_id !== profile.googleId) {
+        return res.status(409).json({
+          error: 'This email is already linked to a different Google account.',
+          code: 'GOOGLE_ACCOUNT_MISMATCH',
+        });
+      }
+
+      // Securely link Google identity to existing account while preserving existing role
+      if (!existing.google_id || !existing.avatar_url || !existing.email_verified) {
+        db.prepare(
+          'UPDATE users SET google_id = ?, email_verified = 1, avatar_url = COALESCE(NULLIF(avatar_url, \'\'), ?) WHERE id = ?'
+        ).run(profile.googleId, profile.picture || null, existing.id);
+      }
+
+      const user = {
+        id: existing.id,
+        full_name: existing.full_name,
+        email: existing.email,
+        phone: existing.phone,
+        role: existing.role,
+        email_verified: true,
+        avatar_url: existing.avatar_url || profile.picture || null,
+        created_at: existing.created_at,
+      };
+      const token = signToken(user);
+      return res.json({ token, user });
+    }
+
+    // New user: enforce explicit role selection (never auto-grant privileged roles)
+    const allowedSignupRoles = ['founder', 'investor', 'mentor', 'expert', 'institution'];
+    if (!role || !allowedSignupRoles.includes(role)) {
+      return res.json({
+        needsRoleSelection: true,
+        code: 'ROLE_SELECTION_REQUIRED',
+        profile: {
+          name: profile.name,
+          email: profile.email,
+          picture: profile.picture,
+        },
+      });
+    }
+
+    const userId = `usr-${crypto.randomUUID()}`;
+    const now = new Date().toISOString();
+    const randomPasswordHash = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
+
+    db.exec('BEGIN TRANSACTION;');
+    try {
+      db.prepare(`
+        INSERT INTO users (id, full_name, email, phone, password_hash, role, email_verified, google_id, avatar_url, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+      `).run(
+        userId,
+        profile.name,
+        profile.email,
+        null,
+        randomPasswordHash,
+        role,
+        profile.googleId,
+        profile.picture || null,
+        now
+      );
+
+      if (role === 'founder') {
+        db.prepare(
+          'INSERT OR IGNORE INTO founder_profiles (user_id, bio, linkedin, location) VALUES (?, ?, ?, ?)'
+        ).run(userId, '', '', '');
+      } else if (role === 'investor') {
+        db.prepare(
+          'INSERT OR IGNORE INTO investor_profiles (user_id, organization, investor_type, location) VALUES (?, ?, ?, ?)'
+        ).run(userId, '', 'Angel Investor', '');
+      }
+
+      db.exec('COMMIT;');
+    } catch (txErr) {
+      db.exec('ROLLBACK;');
+      throw txErr;
+    }
+
+    const user = {
+      id: userId,
+      full_name: profile.name,
+      email: profile.email,
+      phone: null,
+      role,
+      email_verified: true,
+      avatar_url: profile.picture || null,
+      created_at: now,
+    };
+    const token = signToken(user);
+    return res.status(201).json({ token, user, isNewUser: true });
+  } catch (err) {
+    console.error('[AUTH_GOOGLE_ERROR]', { message: err?.message });
+    return res.status(500).json({
+      error: 'Google authentication failed. Please try again.',
       code: 'SERVER_ERROR',
     });
   }

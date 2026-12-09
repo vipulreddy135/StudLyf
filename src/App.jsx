@@ -10,6 +10,7 @@ import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ReelsSection } from './components/ReelsSection';
+import { StartupNewsSection } from './components/StartupNewsSection';
 import { FounderJourneySection } from './components/FounderJourneySection';
 import { StartupJourney } from './components/StartupJourney';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
@@ -46,6 +47,11 @@ const AboutPage = lazy(() =>
 const StartupProfilePage = lazy(() =>
   import('./pages/StartupProfilePage').then((m) => ({
     default: m.StartupProfilePage,
+  }))
+);
+const NewsArticlePage = lazy(() =>
+  import('./pages/NewsArticlePage').then((m) => ({
+    default: m.NewsArticlePage,
   }))
 );
 
@@ -662,6 +668,9 @@ export default function App() {
                   {/* 6. Curated 9:16 Reels */}
                   <ReelsSection />
 
+                  {/* 6b. Startup News & Insights Editorial Hub */}
+                  <StartupNewsSection />
+
                   {/* 7. About STUDYLF */}
                   <AboutSection
                     onJoinFounder={() => setAuthModalMode('founder')}
@@ -867,6 +876,21 @@ export default function App() {
                 ) : (
                   <Navigate to="/" replace />
                 )
+              }
+            />
+
+            <Route
+              path="/news/:slug"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
+                      Loading Article...
+                    </div>
+                  }
+                >
+                  <NewsArticlePage />
+                </Suspense>
               }
             />
 

@@ -499,6 +499,9 @@ function runSafeMigrations() {
   ensureColumn('users', 'email_verified', 'INTEGER NOT NULL DEFAULT 0');
   ensureColumn('users', 'reset_token', 'TEXT');
   ensureColumn('users', 'reset_expires_at', 'TEXT');
+  ensureColumn('users', 'google_id', 'TEXT');
+  ensureColumn('users', 'avatar_url', 'TEXT');
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_google_id ON users(google_id) WHERE google_id IS NOT NULL;');
 
   ensureColumn('investor_profiles', 'is_verified', 'INTEGER NOT NULL DEFAULT 0');
   ensureColumn('investor_profiles', 'linkedin', "TEXT DEFAULT ''");
