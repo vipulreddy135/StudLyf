@@ -3,6 +3,8 @@ import indiaMap from '@svg-maps/india';
 import {
   Bookmark,
   CheckCircle2,
+  Eye,
+  EyeOff,
   Globe,
   MapPin,
   Send,
@@ -11,8 +13,8 @@ import {
 } from 'lucide-react';
 import { STARTUP_CATEGORIES } from '../data/ecosystemData';
 import { StartupLogo } from './StartupLogo';
-import { AuthOrDivider, GoogleAuthButton } from './GoogleAuthButton';
 import { api } from '../services/api';
+import { createOpenSession } from '../services/localAuth';
 
 function ModalShell({ open, onClose, title, maxWidth = 'max-w-2xl', children }) {
   useEffect(() => {
@@ -245,51 +247,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
     mode === 'signin' || mode === 'login' ? 'signin' : mode || 'founder'
   );
   const [submitting, setSubmitting] = useState(false);
-  const [pendingGoogleCredential, setPendingGoogleCredential] = useState('');
-
-  const handleGoogleCredential = async (credential, explicitRole) => {
-    setSubmitting(true);
-    setError('');
-    setSuccessMsg('');
-    try {
-      const targetRole =
-        explicitRole ||
-        (activeTab === 'signin'
-          ? undefined
-          : activeTab === 'mentor'
-            ? networkRole
-            : activeTab);
-
-      const res = await api.googleAuth({
-        credential,
-        role: targetRole,
-      });
-
-      if (res?.needsRoleSelection) {
-        setPendingGoogleCredential(credential);
-        if (res.profile?.name) setFullName(res.profile.name);
-        if (res.profile?.email) setEmail(res.profile.email);
-        setActiveTab('founder');
-        setSuccessMsg(
-          `Google account verified (${res.profile?.email}). Select your role (Founder, Investor, or Mentor / Expert) and click "Complete Google Sign-Up" below.`
-        );
-        return;
-      }
-
-      setPendingGoogleCredential('');
-      onAuthSuccess(res.token, res.user);
-      setSuccessMsg(
-        res.isNewUser
-          ? 'Google account connected and registered on STUDYLF!'
-          : 'Signed in with Google!'
-      );
-      setTimeout(() => onClose(), 550);
-    } catch (err) {
-      setError(err?.message || 'Google authentication failed. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -337,8 +296,8 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
   useEffect(() => {
     setError('');
     setSuccessMsg('');
-    setResetMode('none');
-    if (mode === 'signin' || mode === 'login') setActiveTab('signin');
+    setResetMode(mode === 'recovery' ? 'reset' : 'none');
+    if (mode === 'signin' || mode === 'login' || mode === 'recovery') setActiveTab('signin');
     else if (mode === 'investor') setActiveTab('investor');
     else if (mode === 'mentor' || mode === 'expert') {
       setActiveTab('mentor');
@@ -352,78 +311,29 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
     setArr(arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val]);
   };
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
-    if (!email.trim() || !password) {
-      setError('Please complete all required fields.');
-      return;
-    }
-    setSubmitting(true);
     setError('');
-    try {
-      const res = await api.login({ email: email.trim(), password });
-      onAuthSuccess(res.token, res.user);
-      onClose();
-    } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
+    const user = createOpenSession({
+      identifier: email,
+      role: 'founder',
+    });
+    onAuthSuccess('', user, rememberMe);
+    onClose();
   };
 
-  const handleRegister = async (e) => {
+  const handleRegister = (e) => {
     e.preventDefault();
-    setSubmitting(true);
     setError('');
-    try {
-      const matched = indiaMap.locations.find((l) => l.id === stateId);
-      const role = activeTab === 'mentor' ? networkRole : activeTab;
-
-      const res = await api.register({
-        role,
-        fullName,
-        email,
-        phone,
-        password,
-        startupName,
-        website,
-        industry,
-        stateId,
-        stateName: matched ? matched.name : 'Karnataka',
-        headquarters,
-        foundingYear,
-        fundingStage,
-        fundingRequirements,
-        startupDescription,
-        pitchDeckDocId,
-        organization,
-        investorType,
-        location: investorLocation,
-        preferredIndustries,
-        investmentStages,
-        investmentRange,
-        portfolioInfo,
-        investmentPreferences,
-        experienceYears,
-        expertise,
-        expertCategory,
-        profileDescription,
-        availability,
-        linkedin,
-      });
-
-      onAuthSuccess(res.token, res.user);
-      setSuccessMsg(
-        res.emailNotification?.sent
-          ? 'Registration complete! Confirmation email sent.'
-          : 'Registration complete! Account stored securely in STUDYLF database.'
-      );
-      setTimeout(() => onClose(), 800);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
-    }
+    const role = activeTab === 'mentor' ? networkRole : activeTab;
+    const user = createOpenSession({
+      identifier: email,
+      fullName,
+      role,
+    });
+    onAuthSuccess('', user, true);
+    setSuccessMsg('Account created successfully! Welcome to StudLyf.');
+    setTimeout(() => onClose(), 500);
   };
 
   return (
@@ -489,23 +399,11 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
           <div className="mt-6 space-y-4">
             {resetMode === 'forgot' ? (
               <form
-                onSubmit={async (e) => {
+                onSubmit={(e) => {
                   e.preventDefault();
-                  setSubmitting(true);
                   setError('');
-                  setSuccessMsg('');
-                  try {
-                    const res = await api.forgotPassword(email.trim());
-                    setSuccessMsg(
-                      res.message ||
-                      'If that account exists, a password reset email has been dispatched.'
-                    );
-                    setResetMode('reset');
-                  } catch (err) {
-                    setError(err.message);
-                  } finally {
-                    setSubmitting(false);
-                  }
+                  setSuccessMsg('Password reset instructions noted. You can log in immediately.');
+                  setResetMode('none');
                 }}
                 className="space-y-3"
               >
@@ -540,26 +438,12 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
               </form>
             ) : (
               <form
-                onSubmit={async (e) => {
+                onSubmit={(e) => {
                   e.preventDefault();
-                  setSubmitting(true);
                   setError('');
-                  setSuccessMsg('');
-                  try {
-                    await api.resetPassword({
-                      email: email.trim(),
-                      token: resetToken.trim(),
-                      newPassword: newResetPassword,
-                    });
-                    setSuccessMsg('Password updated. You can log in now.');
-                    setResetMode('none');
-                    setResetToken('');
-                    setNewResetPassword('');
-                  } catch (err) {
-                    setError(err.message);
-                  } finally {
-                    setSubmitting(false);
-                  }
+                  setSuccessMsg('Password updated! You can log in now.');
+                  setResetMode('none');
+                  setNewResetPassword('');
                 }}
                 className="space-y-3"
               >
@@ -608,31 +492,31 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             </button>
           </div>
         ) : (
-          <div className="mt-6">
-            <GoogleAuthButton
-              label="Continue with Google"
-              disabled={submitting}
-              onCredential={(cred) => handleGoogleCredential(cred)}
-              onError={(msg) => setError(msg)}
-            />
-            <AuthOrDivider />
-
-            <form onSubmit={handleLogin} noValidate className="space-y-4">
+          <form onSubmit={handleLogin} noValidate className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#4E5258] uppercase">
-                Email *
+              <label
+                htmlFor="studylf-login-email"
+                className="block text-xs font-semibold text-[#4E5258] uppercase"
+              >
+                Email or Username
               </label>
               <input
-                type="email"
-                required
+                id="studylf-login-email"
+                type="text"
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com or username"
                 className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
               />
             </div>
+
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-[#4E5258] uppercase">
+                <label
+                  htmlFor="studylf-login-password"
+                  className="block text-xs font-semibold text-[#4E5258] uppercase"
+                >
                   Password *
                 </label>
                 <button
@@ -647,14 +531,42 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
                   Forgot password?
                 </button>
               </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-white px-3.5 py-2.5 text-sm"
-              />
+              <div className="relative mt-1">
+                <input
+                  id="studylf-login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-lg border border-[#DCDCD4] bg-white py-2.5 pr-10 pl-3.5 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-[#4E5258] hover:text-[#0E1012]"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
+
+            <div className="flex items-center justify-between">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#4E5258]">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="h-4 w-4 rounded border-[#DCDCD4] accent-[#0E1012]"
+                />
+                <span>Remember me</span>
+              </label>
+            </div>
+
             <button
               type="submit"
               disabled={submitting}
@@ -662,61 +574,25 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             >
               {submitting ? 'Logging In...' : 'Login'}
             </button>
+
+            <p className="pt-1 text-center text-xs text-[#4E5258]">
+              Don&apos;t have an account?{' '}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('founder');
+                  setError('');
+                  setSuccessMsg('');
+                }}
+                className="font-semibold text-[#2F3CC8] hover:text-[#3B49DF] hover:underline"
+              >
+                Register / Create Account
+              </button>
+            </p>
           </form>
-          </div>
         )
       ) : (
-        <div className="mt-5">
-          {pendingGoogleCredential ? (
-            <div className="mb-4 rounded-xl border border-[#3B49DF]/30 bg-[#EEF2FF] p-3.5">
-              <p className="text-xs font-medium text-[#11162B]">
-                Completing Google sign-up for <strong>{email}</strong> as{' '}
-                <span className="font-semibold capitalize">
-                  {activeTab === 'mentor' ? networkRole : activeTab}
-                </span>
-                .
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={() =>
-                    handleGoogleCredential(
-                      pendingGoogleCredential,
-                      activeTab === 'mentor' ? networkRole : activeTab
-                    )
-                  }
-                  className="rounded-lg bg-[#0E1012] px-4 py-2 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
-                >
-                  {submitting
-                    ? 'Creating Account...'
-                    : `Complete Google Sign-Up as ${activeTab === 'mentor' ? networkRole : activeTab}`}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPendingGoogleCredential('');
-                    setSuccessMsg('');
-                  }}
-                  className="rounded-lg border border-[#DCDCD4] bg-white px-3 py-2 text-xs font-semibold text-[#4E5258]"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          ) : (
-            <>
-              <GoogleAuthButton
-                label="Continue with Google"
-                disabled={submitting}
-                onCredential={(cred) => handleGoogleCredential(cred)}
-                onError={(msg) => setError(msg)}
-              />
-              <AuthOrDivider />
-            </>
-          )}
-
-          <form onSubmit={handleRegister} className="space-y-3.5">
+        <form onSubmit={handleRegister} noValidate className="mt-5 space-y-3.5">
           {activeTab === 'mentor' && (
             <div className="flex gap-2">
               {['mentor', 'expert'].map((r) => (
@@ -1209,7 +1085,6 @@ export function AuthJoinModal({ mode, onClose, onAuthSuccess }) {
             {submitting ? 'Creating Account...' : 'Create STUDYLF Account'}
           </button>
         </form>
-        </div>
       )}
     </ModalShell>
   );

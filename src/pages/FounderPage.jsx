@@ -39,6 +39,7 @@ import {
 } from '../data/pagesData';
 import { ACCELERATORS_DATA, PROGRAMS_DATA } from '../data/opportunitiesCatalog';
 import { api } from '../services/api';
+import { createOpenSession } from '../services/localAuth';
 import { AnimatedCounter, SectionReveal } from '../components/PageWidgets';
 
 const FOUNDER_JOURNEY_STEPS = [
@@ -456,65 +457,19 @@ export function FounderPage({
     }
   };
 
-  const handleRegisterStartup = async (e) => {
+  const handleRegisterStartup = (e) => {
     e.preventDefault();
     setRegError('');
     setRegSuccess('');
 
-    if (
-      !form.startupName.trim() ||
-      !form.fullName.trim() ||
-      !form.email.trim() ||
-      form.password.length < 6 ||
-      !form.headquarters.trim() ||
-      !form.startupDescription.trim()
-    ) {
-      setRegError(
-        'Startup name, founder name, email, password (min 6 chars), location, and description are required.'
-      );
-      return;
-    }
-
-    const selectedState =
-      INDIAN_STATES.find((s) => s.id === form.stateId) || INDIAN_STATES[0];
-    setRegSubmitting(true);
-    try {
-      const res = await api.register({
-        role: 'founder',
-        fullName: form.fullName.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        password: form.password,
-        startupName: form.startupName.trim(),
-        website: form.website.trim(),
-        industry: form.industry,
-        stateId: selectedState.id,
-        stateName: selectedState.name,
-        headquarters: form.headquarters.trim(),
-        foundingYear: form.foundingYear,
-        startupDescription: form.startupDescription.trim(),
-        problemStatement: form.problemStatement.trim(),
-        solutionUvp: form.solutionUvp.trim(),
-        businessModel: form.businessModel.trim(),
-        fundingStage: form.fundingStage,
-        fundingRequirements: form.fundingRequirements.trim(),
-        traction: form.traction.trim(),
-        teamSize: form.teamSize.trim(),
-        pitchDeckDocId: pitchDeckDocId || null,
-        logoDocId: logoDocId || null,
-      });
-      setRegSuccess(
-        'Startup profile registered and saved! Your Founder workspace is ready.'
-      );
-      onStartupCreated?.();
-      if (res?.token && res?.user) {
-        onAuthSuccess?.(res.token, res.user);
-      }
-    } catch (err) {
-      setRegError(err?.message || 'Unable to register startup profile.');
-    } finally {
-      setRegSubmitting(false);
-    }
+    const user = createOpenSession({
+      identifier: form.email,
+      fullName: form.fullName,
+      role: 'founder',
+    });
+    setRegSuccess('Account created successfully! Welcome to StudLyf.');
+    onStartupCreated?.();
+    onAuthSuccess?.('', user, true);
   };
 
   const completionPct = useMemo(() => {

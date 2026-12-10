@@ -11,7 +11,7 @@ const apiProxyConfig = {
         res.writeHead(503, { 'Content-Type': 'application/json' });
         res.end(
           JSON.stringify({
-            error: 'Unable to connect to the server.',
+            error: 'Backend API server is not running on port 3001. Start it with "npm run dev".',
             code: 'BACKEND_UNAVAILABLE',
           })
         );

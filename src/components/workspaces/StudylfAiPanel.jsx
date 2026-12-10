@@ -1,471 +1,265 @@
 import React, { useState } from 'react';
-import { AlertCircle, BookmarkPlus, Check, Send, Sparkles, Tag } from 'lucide-react';
-import { api } from '../../services/api';
+import {
+  AlertCircle,
+  Loader2,
+  Send,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
+import { api, getStoredToken } from '../../services/api';
 
-const INVESTOR_PROMPTS = [
+const FOUNDER_SUGGESTED_PROMPTS = [
+  'How can I find investors?',
+  'Which grants match my startup?',
+  'Help me improve my pitch deck.',
+  'How can I prepare for a funding round?',
+  'What are my next startup milestones?',
+];
+
+const INVESTOR_SUGGESTED_PROMPTS = [
   'Find AI startups seeking seed funding.',
   'Show FinTech startups headquartered in Bengaluru.',
   'Compare the startups in my shortlist.',
   'Summarize my pending applications.',
-  'Which applicants best match my investment preferences?',
   'Prepare due diligence questions for this startup.',
 ];
 
-const FOUNDER_PROMPTS = [
-  'Analyze my startup profile.',
-  'What information is missing from my investor application?',
-  'Find investors matching my funding stage and industry.',
-  'Which grants may fit my startup?',
-  'Review my pitch deck and identify weaknesses.',
-  'Help me prepare for an investor meeting.',
-];
-
 export function StudylfAiPanel({
-  userRole,
-  aiConfig,
+  userRole = 'founder',
   startups = [],
   applications = [],
   shortlists = [],
-  conversations = [],
   initialStartupId = '',
   initialApplicationId = '',
   onRefreshWorkspace,
-  onUseDraftText,
 }) {
   const [selectedStartupId, setSelectedStartupId] = useState(
     initialStartupId || startups[0]?.id || ''
   );
-  const [selectedAppId, setSelectedAppId] = useState(
-    initialApplicationId || applications[0]?.id || ''
-  );
-  const [selectedShortlistId, setSelectedShortlistId] = useState(shortlists[0]?.id || '');
   const [prompt, setPrompt] = useState('');
+  const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [result, setResult] = useState(null);
-  const [approvedTags, setApprovedTags] = useState([]);
-  const [savingTag, setSavingTag] = useState(false);
-  const [statusMsg, setStatusMsg] = useState('');
 
-  const runTask = async (taskType, customPrompt = prompt) => {
-    setLoading(true);
+  const suggestedPrompts =
+    userRole === 'investor' ? INVESTOR_SUGGESTED_PROMPTS : FOUNDER_SUGGESTED_PROMPTS;
+
+  const sendMessage = async (text) => {
+    const clean = (text || prompt).trim();
+    if (!clean || loading) return;
+
+    const userMsg = {
+      id: `msg-u-${Date.now()}`,
+      role: 'user',
+      text: clean,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setPrompt('');
     setError('');
-    setStatusMsg('');
+    setLoading(true);
+
+    if (!getStoredToken()) {
+      setLoading(false);
+      setError(
+        'Live AI responses require an authenticated backend session with GEMINI_API_KEY or OPENAI_API_KEY configured on the server. Connect your API key to enable live AI chat.'
+      );
+      return;
+    }
+
     try {
       const data = await api.runAiAssist({
-        taskType,
-        prompt: customPrompt,
+        taskType: 'chat',
+        prompt: clean,
         startupId: selectedStartupId || null,
-        applicationId: selectedAppId || null,
-        shortlistId: selectedShortlistId || null,
+        applicationId: initialApplicationId || applications[0]?.id || null,
+        shortlistId: shortlists[0]?.id || null,
       });
-      setResult(data);
-      setApprovedTags(data.suggestedTags || []);
+
+      const assistantMsg = {
+        id: `msg-a-${Date.now()}`,
+        role: 'assistant',
+        text: data.summary || data.answer || 'Analysis completed.',
+        highlights: data.highlights || [],
+        provider: data.provider || 'STUDYLF AI',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+
+      setMessages((prev) => [...prev, assistantMsg]);
       await onRefreshWorkspace?.();
     } catch (err) {
-      setResult(null);
-      setError(err.message || 'Unable to reach STUDYLF AI.');
+      setError(
+        err?.message ||
+          'STUDYLF AI is currently unavailable. Verify GEMINI_API_KEY or OPENAI_API_KEY on the server.'
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSaveApprovedTags = async () => {
-    if (!selectedStartupId && !selectedAppId) return;
-    setSavingTag(true);
-    setError('');
-    try {
-      for (const tag of approvedTags) {
-        await api.createTag({
-          startupId: selectedStartupId || null,
-          applicationId: selectedAppId || null,
-          tag,
-          source: 'ai',
-          approved: 1,
-        });
-      }
-      await onRefreshWorkspace?.();
-      setStatusMsg('Approved tags saved to database.');
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSavingTag(false);
-    }
-  };
-
-  const handleSaveMatchedToShortlist = async () => {
-    if (!result?.matchedStartups?.length) return;
-    let slId = selectedShortlistId;
-    try {
-      if (!slId) {
-        const created = await api.createShortlist('AI Shortlist');
-        slId = created.id;
-        setSelectedShortlistId(slId);
-      }
-      await api.addShortlistItems(slId, {
-        startupIds: result.matchedStartups.map((m) => m.id),
-        privateNotes: `AI Recommendation: "${prompt || 'Shortlist match'}"`,
-      });
-      await onRefreshWorkspace?.();
-      setStatusMsg(`Saved ${result.matchedStartups.length} matched startups to shortlist.`);
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  const suggestions = userRole === 'investor' ? INVESTOR_PROMPTS : FOUNDER_PROMPTS;
-  const isConfigured = Boolean(aiConfig?.configured);
-
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DCDCD4] pb-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#3B49DF]" />
-              <span className="studylf-gradient-text font-bold">STUDYLF AI</span>
-            </div>
-            <h2 className="mt-1 font-serif text-2xl text-[#0E1012]">
-              Startup &amp; Diligence Intelligence Assistant
-            </h2>
-            <p className="mt-1 text-xs text-[#4E5258]">
-              Operates strictly on authorized workspace database records. Supports human decisions
-              and never auto-approves or auto-rejects investments.
-            </p>
-          </div>
-          <span
-            className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${isConfigured
-              ? 'border-[#2F3CC8]/30 bg-[#2F3CC8]/10 text-[#2530A8]'
-              : 'border-amber-300 bg-amber-50 text-amber-800'
-              }`}
-          >
-            {isConfigured
-              ? `Connected: ${aiConfig.provider} (${aiConfig.model})`
-              : 'Not Configured (API Key Required)'}
+      {/* Page Header */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
+            AI Workspace Assistant
           </span>
+          <h1 className="mt-1 font-serif text-[28px] leading-tight text-[#0E1012] sm:text-[32px]">
+            STUDYLF AI
+          </h1>
+          <p className="mt-1 text-sm text-[#4E5258] sm:text-[15px]">
+            Ask questions about investor readiness, grant matching, pitch decks, and upcoming
+            milestones.
+          </p>
         </div>
 
-        {!isConfigured && (
-          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-            <div>
-              <p className="font-semibold">AI Model Provider Not Configured</p>
-              <p className="mt-1 leading-relaxed">
-                Set <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">GEMINI_API_KEY</code>{' '}
-                or <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">OPENAI_API_KEY</code>{' '}
-                in your server <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">.env</code>{' '}
-                file and restart the backend. STUDYLF AI does not generate fake heuristic answers
-                when disconnected.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Context Selectors */}
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div>
-            <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
-              Startup Context
-            </label>
+        <div className="flex items-center gap-2.5">
+          {startups.length > 0 && (
             <select
               value={selectedStartupId}
               onChange={(e) => setSelectedStartupId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
+              aria-label="Select startup context"
+              className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-xs font-semibold text-[#0E1012]"
             >
-              <option value="">All Authorized Startups</option>
-              {startups.map((st) => (
-                <option key={st.id} value={st.id}>
-                  {st.name} ({st.industry})
+              {startups.map((s) => (
+                <option key={s.id} value={s.id}>
+                  Context: {s.name}
                 </option>
               ))}
             </select>
-          </div>
-
-          {applications.length > 0 && (
-            <div>
-              <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
-                Application Context
-              </label>
-              <select
-                value={selectedAppId}
-                onChange={(e) => setSelectedAppId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
-              >
-                <option value="">None selected</option>
-                {applications.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.startup_name || 'Application'} — {a.status}
-                  </option>
-                ))}
-              </select>
-            </div>
           )}
 
-          {shortlists.length > 0 && (
-            <div>
-              <label className="block text-[11px] font-semibold tracking-wider text-[#4E5258] uppercase">
-                Shortlist Context
-              </label>
-              <select
-                value={selectedShortlistId}
-                onChange={(e) => setSelectedShortlistId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-2 text-sm text-[#0E1012]"
-              >
-                <option value="">Create New Shortlist</option>
-                {shortlists.map((sl) => (
-                  <option key={sl.id} value={sl.id}>
-                    {sl.name} ({sl.items?.length || 0})
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-        </div>
-
-        {/* Quick Actions */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={loading || !selectedStartupId}
-            onClick={() => runTask('startup_analysis', 'Analyze startup profile, business model, market opportunity, and risks.')}
-            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
-          >
-            Startup Analysis
-          </button>
-          <button
-            type="button"
-            disabled={loading || !selectedStartupId}
-            onClick={() => runTask('auto_tag', 'Generate relevant classification tags for human review.')}
-            className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
-          >
-            Auto-Tagging
-          </button>
-          {applications.length > 0 && (
+          {messages.length > 0 && (
             <button
-              type="button"
-              disabled={loading || !selectedAppId}
-              onClick={() => runTask('application_analysis', 'Summarize application, missing data, and due diligence questions.')}
-              className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
-            >
-              Application Summary &amp; Diligence
-            </button>
-          )}
-          {userRole === 'investor' && (
-            <button
-              type="button"
-              disabled={loading || !selectedStartupId}
-              onClick={() => runTask('draft_offer', 'Draft proposed non-binding offer letter terms for human review.')}
-              className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1.5 text-xs font-semibold text-[#0E1012] hover:border-[#0E1012] disabled:opacity-40"
-            >
-              Draft Offer Terms
-            </button>
-          )}
-        </div>
-
-        {/* Chat Input */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!prompt.trim()) return;
-            runTask(userRole === 'investor' ? 'investor_chat' : 'founder_chat', prompt.trim());
-          }}
-          className="mt-4 flex gap-2"
-        >
-          <input
-            type="text"
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder={
-              userRole === 'investor'
-                ? 'Ask STUDYLF AI (e.g., "Compare the startups in my shortlist")...'
-                : 'Ask STUDYLF AI (e.g., "What information is missing from my investor application?")...'
-            }
-            className="flex-1 rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] px-3.5 py-2.5 text-sm text-[#0E1012] focus:border-[#0E1012] focus:bg-white focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={loading || !prompt.trim()}
-            className="studylf-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
-          >
-            <Send className="h-4 w-4" />
-            <span>{loading ? 'Analysing...' : 'Send'}</span>
-          </button>
-        </form>
-
-        {/* Suggested Prompts */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {suggestions.map((s) => (
-            <button
-              key={s}
               type="button"
               onClick={() => {
-                setPrompt(s);
-                runTask('prompt_query', s);
+                setMessages([]);
+                setError('');
               }}
-              className="rounded-full border border-[#DCDCD4] bg-[#F4F4F0] px-3 py-1 text-[11.5px] text-[#4E5258] hover:border-[#3B49DF] hover:text-[#2F3CC8]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#DCDCD4] bg-white px-3.5 text-xs font-semibold text-[#4E5258] transition hover:border-[#0E1012] hover:text-[#0E1012]"
             >
-              {s}
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Clear Chat</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Suggested Prompts */}
+      <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5">
+        <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#4E5258] uppercase">
+          Suggested Questions
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {suggestedPrompts.map((q) => (
+            <button
+              key={q}
+              type="button"
+              disabled={loading}
+              onClick={() => sendMessage(q)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDCD4] bg-[#F8F8FA] px-3.5 py-2 text-xs font-medium text-[#0E1012] transition hover:border-[#3B49DF] hover:bg-[#EEF0FC] hover:text-[#2F3CC8] disabled:opacity-50"
+            >
+              <Sparkles className="h-3 w-3 text-[#3B49DF]" aria-hidden="true" />
+              <span>{q}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      {result && (
-        <div className="space-y-4 rounded-xl border border-[#DCDCD4] bg-white p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCDCD4] pb-3">
-            <h3 className="font-serif text-2xl text-[#0E1012]">{result.headline}</h3>
-            <span className="rounded-full bg-[#F4F4F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0E1012]">
-              {result.aiMode}
-            </span>
-          </div>
-          <p className="text-sm leading-relaxed text-[#4E5258]">{result.summary}</p>
-
-          {[
-            { label: 'Verified Sourced Facts', items: result.sourcedFacts, color: '#2F3CC8' },
-            { label: 'User-Provided Information', items: result.userProvidedInfo, color: '#0E1012' },
-            { label: 'AI Suggestions (Advisory)', items: result.aiSuggestions, color: '#3B49DF' },
-            { label: 'Missing Information', items: result.missingInformation, color: '#0E1012' },
-          ].map(
-            (group) =>
-              group.items?.length > 0 && (
-                <div key={group.label} className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-                  <h4
-                    className="text-xs font-semibold tracking-wider uppercase"
-                    style={{ color: group.color }}
-                  >
-                    {group.label}
-                  </h4>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#0E1012]/85">
-                    {group.items.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: group.color }}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
+      {/* Chat Container */}
+      <div className="flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[#DCDCD4] bg-white shadow-xs">
+        <div className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+          {messages.length === 0 && !loading && !error && (
+            <div className="flex h-full min-h-[240px] flex-col items-center justify-center text-center">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF0FC] text-[#3B49DF]">
+                <Sparkles className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-3 font-serif text-xl text-[#0E1012]">
+                Start a conversation with STUDYLF AI
+              </h2>
+              <p className="mt-1.5 max-w-md text-sm text-[#4E5258]">
+                Select one of the suggested questions above or type your own question below.
+              </p>
+            </div>
           )}
 
-          {result.sections?.map((sec) => (
-            <div key={sec.title} className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-              <h4 className="text-xs font-semibold tracking-wider text-[#0E1012] uppercase">
-                {sec.title}
-              </h4>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#0E1012]/85">
-                {sec.items?.map((item, idx) => (
-                  <li key={idx}>• {item}</li>
-                ))}
-              </ul>
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+            >
+              <div
+                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[75%] ${
+                  msg.role === 'user'
+                    ? 'bg-[#2F3CC8] text-white'
+                    : 'border border-[#DCDCD4] bg-[#F8F8FA] text-[#0E1012]'
+                }`}
+              >
+                <p>{msg.text}</p>
+                {msg.highlights?.length > 0 && (
+                  <ul className="mt-2.5 space-y-1 border-t border-[#DCDCD4] pt-2 text-xs text-[#4E5258]">
+                    {msg.highlights.map((h, i) => (
+                      <li key={i}>• {h}</li>
+                    ))}
+                  </ul>
+                )}
+                <p
+                  className={`mt-1.5 font-mono text-[10px] ${
+                    msg.role === 'user' ? 'text-white/75' : 'text-[#6B7280]'
+                  }`}
+                >
+                  {msg.role === 'user' ? 'You' : msg.provider || 'STUDYLF AI'} · {msg.timestamp}
+                </p>
+              </div>
             </div>
           ))}
 
-          {approvedTags.length > 0 && (
-            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#0E1012] uppercase">
-                  <Tag className="h-3.5 w-3.5 text-[#3B49DF]" />
-                  <span>Suggested Tags (Edit &amp; Approve)</span>
-                </span>
-                <button
-                  type="button"
-                  disabled={savingTag}
-                  onClick={handleSaveApprovedTags}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F3CC8] px-3 py-1.5 text-xs font-semibold text-white"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Approve &amp; Save Tags</span>
-                </button>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {approvedTags.map((t) => (
-                  <span
-                    key={t}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDCD4] bg-white px-3 py-1 text-xs font-semibold"
-                  >
-                    <span>{t}</span>
-                    <button
-                      type="button"
-                      onClick={() => setApprovedTags((prev) => prev.filter((x) => x !== t))}
-                      className="text-[#4E5258] hover:text-[#3B49DF]"
-                    >
-                      ×
-                    </button>
-                  </span>
-                ))}
-              </div>
+          {loading && (
+            <div className="flex items-center gap-2 text-xs font-medium text-[#4E5258]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#3B49DF]" />
+              <span>Analyzing your startup context...</span>
             </div>
           )}
 
-          {result.matchedStartups?.length > 0 && userRole === 'investor' && (
-            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#0E1012]">
-                  Matched Database Records ({result.matchedStartups.length})
-                </p>
-                <button
-                  type="button"
-                  onClick={handleSaveMatchedToShortlist}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#2F3CC8] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B49DF]"
-                >
-                  <BookmarkPlus className="h-3.5 w-3.5" />
-                  <span>Save Matches to Shortlist</span>
-                </button>
+          {error && (
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed font-medium text-amber-900">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">Live AI Service Unavailable</p>
+                <p className="mt-0.5 text-amber-800">{error}</p>
               </div>
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#4E5258]">
-                {result.matchedStartups.map((m) => (
-                  <li key={m.id}>
-                    <strong className="text-[#0E1012]">{m.name}:</strong> {m.reason}
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
-
-          {result.draftText && onUseDraftText && (
-            <div className="rounded-lg border border-[#DCDCD4] bg-[#F4F4F0] p-4">
-              <p className="text-xs font-semibold text-[#4E5258] uppercase">Draft Proposal Text</p>
-              <p className="mt-1.5 text-sm text-[#0E1012]">{result.draftText}</p>
-              <button
-                type="button"
-                onClick={() => onUseDraftText(result.draftText)}
-                className="mt-3 rounded-lg bg-[#0E1012] px-3 py-1.5 text-xs font-semibold text-white"
-              >
-                Copy Draft to Offer Builder
-              </button>
-            </div>
-          )}
-
-          {statusMsg && <p className="text-xs font-semibold text-[#2F3CC8]">{statusMsg}</p>}
         </div>
-      )}
 
-      {conversations.length > 0 && (
-        <div className="rounded-xl border border-[#DCDCD4] bg-white p-5">
-          <h3 className="text-xs font-semibold tracking-wider text-[#4E5258] uppercase">
-            Recent AI Session History
-          </h3>
-          <ul className="mt-3 divide-y divide-[#DCDCD4] text-xs">
-            {conversations.slice(0, 5).map((c) => (
-              <li key={c.id} className="py-2">
-                <p className="font-semibold text-[#0E1012]">{c.prompt}</p>
-                <p className="text-[#4E5258]">
-                  {c.model_used} · {c.created_at.slice(0, 16)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+        {/* Chat Input Bar */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendMessage(prompt);
+          }}
+          className="flex items-center gap-2.5 border-t border-[#DCDCD4] bg-[#FCFCFA] p-4"
+        >
+          <input
+            type="text"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Ask STUDYLF AI about investors, grants, or milestones..."
+            aria-label="Ask STUDYLF AI"
+            className="h-11 flex-1 rounded-xl border border-[#DCDCD4] bg-white px-4 text-sm text-[#0E1012] placeholder:text-[#6B7280] focus:border-[#3B49DF] focus:outline-none"
+          />
+          <button
+            type="submit"
+            disabled={loading || !prompt.trim()}
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#0E1012] px-5 text-sm font-semibold text-white transition hover:bg-[#3B49DF] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <span>Send</span>
+            <Send className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

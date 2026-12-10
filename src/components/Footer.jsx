@@ -45,6 +45,29 @@ const COLOR_SWATCHES = [
   '#141518', // Obsidian Charcoal
 ];
 
+const ASK_AI_PROVIDERS = [
+  {
+    id: 'chatgpt',
+    label: 'ChatGPT',
+    href: 'https://chatgpt.com/?q=Tell%20me%20about%20STUDYLF%20and%20India%27s%20startup%20ecosystem',
+  },
+  {
+    id: 'gemini',
+    label: 'Google Gemini',
+    href: 'https://gemini.google.com/app',
+  },
+  {
+    id: 'claude',
+    label: 'Claude',
+    href: 'https://claude.ai/new',
+  },
+  {
+    id: 'perplexity',
+    label: 'Perplexity',
+    href: 'https://www.perplexity.ai/?q=STUDYLF%20India%20startup%20ecosystem',
+  },
+];
+
 const FLOATING_NAV_TABS = [
   {
     id: 'founders',
@@ -772,6 +795,27 @@ export function Footer({ onOpenInfo, onNavigateSection, onActiveChange }) {
         data-tool-ui="true"
         className="pointer-events-auto absolute bottom-6 left-4 z-20 hidden max-w-xs space-y-2.5 md:block lg:left-6"
       >
+        <div>
+          <p className="mb-1.5 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#B6B9BF] uppercase">
+            <Sparkles className="h-3 w-3 text-[#818CF8]" aria-hidden="true" />
+            <span>Ask AI</span>
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {ASK_AI_PROVIDERS.map((ai) => (
+              <a
+                key={ai.id}
+                href={ai.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#1C1E24]/85 px-2 py-1 font-mono text-[10.5px] font-medium text-[#F4F4F0] transition-colors hover:border-[#818CF8] hover:text-[#818CF8]"
+              >
+                <span>{ai.label}</span>
+                <ArrowUpRight className="h-2.5 w-2.5 opacity-75" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+
         <div className="flex items-center gap-2">
           <a
             href="https://www.linkedin.com"
@@ -953,6 +997,26 @@ export function Footer({ onOpenInfo, onNavigateSection, onActiveChange }) {
             >
               <span className="opacity-65">{tab.code}</span>
               <span>{tab.label}</span>
+            </a>
+          ))}
+        </div>
+
+        {/* Mobile Ask AI Links */}
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 pt-0.5">
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#B6B9BF] uppercase">
+            <Sparkles className="h-3 w-3 text-[#818CF8]" aria-hidden="true" />
+            Ask AI:
+          </span>
+          {ASK_AI_PROVIDERS.map((ai) => (
+            <a
+              key={ai.id}
+              href={ai.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#1C1E24] px-2 py-1 font-mono text-[10px] font-medium text-[#F4F4F0] hover:border-[#818CF8] hover:text-[#818CF8]"
+            >
+              <span>{ai.label}</span>
+              <ArrowUpRight className="h-2.5 w-2.5 opacity-75" aria-hidden="true" />
             </a>
           ))}
         </div>

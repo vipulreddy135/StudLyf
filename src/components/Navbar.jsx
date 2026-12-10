@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { id: 'founders', label: 'For Founders', href: '/founders' },
   { id: 'mentors', label: 'For Mentors', href: '/mentors' },
   { id: 'opportunities', label: 'Opportunities', href: '/opportunities' },
+  { id: 'templates', label: 'Templates', href: '/templates' },
   { id: 'about', label: 'About Us', href: '/about' },
 ];
 

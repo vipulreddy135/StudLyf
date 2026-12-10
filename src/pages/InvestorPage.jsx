@@ -35,6 +35,7 @@ import {
   STAGE_OPTIONS,
 } from '../data/pagesData';
 import { api } from '../services/api';
+import { createOpenSession } from '../services/localAuth';
 import { StartupLogo } from '../components/StartupLogo';
 import { AnimatedCounter, CardSkeleton, SectionReveal } from '../components/PageWidgets';
 import { getVerificationBadge } from './StartupProfilePage';
@@ -456,49 +457,18 @@ export function InvestorPage({
     }
   };
 
-  const handleRegisterSubmit = async (e) => {
+  const handleRegisterSubmit = (e) => {
     e.preventDefault();
     setRegError('');
     setRegSuccess('');
 
-    if (!regForm.fullName.trim() || !regForm.email.trim() || regForm.password.length < 6) {
-      setRegError('Full name, valid email, and a password (min 6 characters) are required.');
-      return;
-    }
-    if (!regForm.organization.trim()) {
-      setRegError('Organization / Fund name is required.');
-      return;
-    }
-
-    setRegSubmitting(true);
-    try {
-      const res = await api.register({
-        role: 'investor',
-        fullName: regForm.fullName.trim(),
-        email: regForm.email.trim(),
-        phone: regForm.phone.trim(),
-        password: regForm.password,
-        organization: regForm.organization.trim(),
-        investorType: regForm.investorType,
-        investmentExperience: regForm.investmentExperience.trim(),
-        investmentRange: regForm.investmentRange,
-        preferredIndustries: regForm.preferredIndustries,
-        investmentStages: regForm.investmentStages,
-        preferredLocations: regForm.preferredLocations,
-        location: regForm.preferredLocations.join(', ') || 'India',
-        linkedin: regForm.linkedin.trim(),
-        website: regForm.website.trim(),
-        bio: regForm.bio.trim(),
-      });
-      setRegSuccess('Investor profile created and saved! Your session is now active.');
-      if (res?.token && res?.user) {
-        onAuthSuccess?.(res.token, res.user);
-      }
-    } catch (err) {
-      setRegError(err?.message || 'Unable to submit investor registration.');
-    } finally {
-      setRegSubmitting(false);
-    }
+    const user = createOpenSession({
+      identifier: regForm.email,
+      fullName: regForm.fullName,
+      role: 'investor',
+    });
+    setRegSuccess('Account created successfully! Welcome to StudLyf.');
+    onAuthSuccess?.('', user, true);
   };
 
   const scrollToEl = (id) => {

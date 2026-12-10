@@ -1,7 +1,12 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SAMPLE_STARTUPS } from './data/ecosystemData';
-import { api, getStoredToken, setStoredToken } from './services/api';
+import { api, setStoredToken } from './services/api';
+import {
+  clearLocalSession,
+  getLocalSession,
+  setLocalSession,
+} from './services/localAuth';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { EcosystemAudienceSection } from './components/EcosystemAudienceSection';
@@ -11,7 +16,6 @@ import { Footer } from './components/Footer';
 import { AuthJoinModal, LegalInfoModal, StartupDetailModal } from './components/Modals';
 import { ReelsSection } from './components/ReelsSection';
 import { StartupNewsSection } from './components/StartupNewsSection';
-import { FounderJourneySection } from './components/FounderJourneySection';
 import { StartupJourney } from './components/StartupJourney';
 import { EcosystemVideoSection } from './components/EcosystemVideoSection';
 import { EcosystemSection } from './components/EcosystemSection';
@@ -54,6 +58,11 @@ const NewsArticlePage = lazy(() =>
     default: m.NewsArticlePage,
   }))
 );
+const TemplatesPage = lazy(() =>
+  import('./pages/TemplatesPage').then((m) => ({
+    default: m.TemplatesPage,
+  }))
+);
 
 const InvestorWorkspace = lazy(() =>
   import('./components/workspaces/InvestorWorkspace').then((m) => ({
@@ -91,6 +100,7 @@ export default function App() {
   const isFoundersRoute = location.pathname === '/founders';
   const isMentorsRoute = location.pathname === '/mentors';
   const isOpportunitiesRoute = location.pathname === '/opportunities';
+  const isTemplatesRoute = location.pathname === '/templates';
   const isAboutRoute = location.pathname === '/about';
 
   const [startups, setStartups] = useState(SAMPLE_STARTUPS);
@@ -106,8 +116,8 @@ export default function App() {
   const [selectedStartup, setSelectedStartup] = useState(null);
   const [authModalMode, setAuthModalMode] = useState(null);
   const [legalModalType, setLegalModalType] = useState(null);
-  const [userSession, setUserSession] = useState(null);
-  const [authChecking, setAuthChecking] = useState(() => Boolean(getStoredToken()));
+  const [userSession, setUserSession] = useState(() => getLocalSession());
+  const [authChecking, setAuthChecking] = useState(false);
   const [workspaceOpen, setWorkspaceOpenState] = useState(false);
 
   const setWorkspaceOpen = useCallback((open) => {
@@ -149,28 +159,14 @@ export default function App() {
 
   useEffect(() => {
     refreshPublicData();
-    const token = getStoredToken();
-    if (token) {
-      api
-        .me()
-        .then((res) => {
-          if (res?.user) {
-            setUserSession(res.user);
-            if (localStorage.getItem('studylf_workspace_open') === '1') {
-              setWorkspaceOpenState(true);
-            }
-          }
-        })
-        .catch(() => {
-          setStoredToken('');
-          localStorage.removeItem('studylf_workspace_open');
-        })
-        .finally(() => {
-          setAuthChecking(false);
-        });
-    } else {
-      setAuthChecking(false);
+    const existing = getLocalSession();
+    if (existing) {
+      setUserSession(existing);
+      if (localStorage.getItem('studylf_workspace_open') === '1') {
+        setWorkspaceOpenState(true);
+      }
     }
+    setAuthChecking(false);
   }, [refreshPublicData]);
 
   // Scroll to top and reset footer overlay state when switching routes
@@ -181,44 +177,22 @@ export default function App() {
     }
   }, [isHomeRoute, location.pathname]);
 
-  // Reveal sticky navigation only after visitor scrolls past both Hero and FounderJourneySection
+  // Reveal sticky navigation once visitor scrolls past Hero
   useEffect(() => {
     if (workspaceOpen || !isHomeRoute) return;
     const heroEl = heroRef.current;
-    const journeyEl = document.getElementById('founder-journey');
     if (!heroEl) return;
-
-    let heroInView = true;
-    let journeyInView = false;
-
-    const syncVisibility = () => {
-      setNavVisible(!heroInView && !journeyInView);
-    };
 
     const heroObserver = new IntersectionObserver(
       ([entry]) => {
-        heroInView = entry.isIntersecting;
-        syncVisibility();
+        setNavVisible(!entry.isIntersecting);
       },
       { threshold: 0.08 }
     );
     heroObserver.observe(heroEl);
 
-    let journeyObserver = null;
-    if (journeyEl) {
-      journeyObserver = new IntersectionObserver(
-        ([entry]) => {
-          journeyInView = entry.isIntersecting;
-          syncVisibility();
-        },
-        { rootMargin: '-12% 0px -12% 0px', threshold: 0 }
-      );
-      journeyObserver.observe(journeyEl);
-    }
-
     return () => {
       heroObserver.disconnect();
-      journeyObserver?.disconnect();
     };
   }, [workspaceOpen, isHomeRoute]);
 
@@ -441,16 +415,18 @@ export default function App() {
     );
   };
 
-  const handleAuthSuccess = (token, user) => {
-    setStoredToken(token);
+  const handleAuthSuccess = (token, user, remember = true) => {
+    setStoredToken(token || '', remember);
+    setLocalSession(user, remember);
     setUserSession(user);
     refreshPublicData();
-    if (['investor', 'founder', 'mentor', 'expert', 'admin'].includes(user.role)) {
+    if (['investor', 'founder', 'mentor', 'expert', 'admin'].includes(user?.role)) {
       setWorkspaceOpen(true);
     }
   };
 
   const handleSignOut = () => {
+    clearLocalSession();
     setStoredToken('');
     setUserSession(null);
     setWorkspaceOpen(false);
@@ -558,9 +534,11 @@ export default function App() {
         ? 'mentors'
         : isOpportunitiesRoute
           ? 'opportunities'
-          : isAboutRoute
-            ? 'about'
-            : activeSection;
+          : isTemplatesRoute
+            ? 'templates'
+            : isAboutRoute
+              ? 'about'
+              : activeSection;
 
   const navbarEl = (
     <Navbar
@@ -619,18 +597,7 @@ export default function App() {
                   {/* 1b. Full-width editorial image banner */}
                   <EditorialBanner />
 
-                  {/* 2. Interactive Scroll-Driven Founder Journey */}
-                  <FounderJourneySection
-                    startups={startups}
-                    savedIds={savedIds}
-                    onToggleSave={handleToggleSave}
-                    opportunities={opportunities}
-                    onViewDetails={handleViewDetails}
-                    onNavigateSection={handleNavigateSection}
-                    onOpenFounderJoin={() => setAuthModalMode('founder')}
-                  />
-
-                  {/* 3. Who We Are / What We Do Cinematic Video */}
+                  {/* 2. Who We Are / What We Do Cinematic Video */}
                   <EcosystemVideoSection />
 
                   {/* 4. Everything Around Your Startup – Ecosystem Section */}
@@ -814,21 +781,22 @@ export default function App() {
             <Route
               path="/workspace/founder"
               element={
-                authChecking ? (
-                  <div className="p-8 text-sm text-[#4E5258]">Verifying session...</div>
-                ) : userSession?.role === 'founder' ? (
-                  <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Founder Workspace...</div>}>
-                    <FounderWorkspace
-                      user={userSession}
-                      opportunities={opportunities}
-                      onCloseWorkspace={() => navigate('/')}
-                      onSignOut={handleSignOut}
-                      onStartupUpdated={refreshPublicData}
-                    />
-                  </Suspense>
-                ) : (
-                  <Navigate to="/founders" replace />
-                )
+                <Suspense fallback={<div className="p-8 text-sm text-[#4E5258]">Loading Founder Workspace...</div>}>
+                  <FounderWorkspace
+                    user={
+                      userSession || {
+                        id: 'demo-founder',
+                        full_name: 'Founder Demo',
+                        email: 'founder@studylf.in',
+                        role: 'founder',
+                      }
+                    }
+                    opportunities={opportunities}
+                    onCloseWorkspace={() => navigate('/')}
+                    onSignOut={handleSignOut}
+                    onStartupUpdated={refreshPublicData}
+                  />
+                </Suspense>
               }
             />
             <Route
@@ -876,6 +844,21 @@ export default function App() {
                 ) : (
                   <Navigate to="/" replace />
                 )
+              }
+            />
+
+            <Route
+              path="/templates"
+              element={
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[70vh] items-center justify-center pt-18 text-sm text-[#4E5258]">
+                      Loading Startup Templates...
+                    </div>
+                  }
+                >
+                  <TemplatesPage />
+                </Suspense>
               }
             />
 

@@ -1,17 +1,38 @@
 const TOKEN_KEY = 'studylf_auth_token';
 
+const EMAIL_VALIDATION_REGEX = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
+
+export function normalizeEmail(rawEmail) {
+  return typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
+}
+
+export function isValidEmail(rawEmail) {
+  const normalized = normalizeEmail(rawEmail);
+  return Boolean(normalized) && EMAIL_VALIDATION_REGEX.test(normalized);
+}
+
 export function getStoredToken() {
   try {
-    return localStorage.getItem(TOKEN_KEY) || '';
+    return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || '';
   } catch {
     return '';
   }
 }
 
-export function setStoredToken(token) {
+export function setStoredToken(token, remember = true) {
   try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
+    if (token) {
+      if (remember) {
+        localStorage.setItem(TOKEN_KEY, token);
+        sessionStorage.removeItem(TOKEN_KEY);
+      } else {
+        sessionStorage.setItem(TOKEN_KEY, token);
+        localStorage.removeItem(TOKEN_KEY);
+      }
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+    }
   } catch { }
 }
 
@@ -46,7 +67,10 @@ async function apiFetch(path, options = {}) {
     if (err?.name === 'AbortError') {
       throw new ApiRequestError('Request timed out. Please try again.', { status: 408 });
     }
-    throw new ApiRequestError('Unable to connect to the server.', { status: 0 });
+    throw new ApiRequestError(
+      'Network error: unable to reach the authentication server. Check your connection and ensure the backend API is running.',
+      { status: 0, code: 'NETWORK_ERROR' }
+    );
   } finally {
     clearTimeout(timer);
   }
@@ -69,12 +93,31 @@ async function apiFetch(path, options = {}) {
         payload: data,
       });
     }
-    if (res.status === 503 || data?.code === 'BACKEND_UNAVAILABLE' || data?.code === 'DB_UNAVAILABLE') {
-      throw new ApiRequestError(data?.error || 'Unable to connect to the server.', {
-        status: res.status,
-        code: data?.code || 'SERVICE_UNAVAILABLE',
-        payload: data,
-      });
+    if (data?.code === 'BACKEND_UNAVAILABLE') {
+      throw new ApiRequestError(
+        'Backend API server is not running on port 3001. Start it with "npm run dev" (or "npm run server").',
+        {
+          status: res.status,
+          code: data.code,
+          payload: data,
+        }
+      );
+    }
+    if (res.status === 503 || data?.code === 'DB_UNAVAILABLE') {
+      throw new ApiRequestError(
+        data?.error || 'Service temporarily unavailable. Please try again in a moment.',
+        {
+          status: res.status,
+          code: data?.code || 'SERVICE_UNAVAILABLE',
+          payload: data,
+        }
+      );
+    }
+    if (!data && res.status === 404 && path.startsWith('/api/')) {
+      throw new ApiRequestError(
+        'API endpoint not found (404). Verify the backend server is deployed and /api routes are configured.',
+        { status: 404, code: 'API_NOT_FOUND' }
+      );
     }
     if (res.status === 401 && path.includes('/api/auth/login')) {
       throw new ApiRequestError('Incorrect email or password.', { status: 401 });
@@ -115,8 +158,6 @@ export const api = {
     apiFetch('/api/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
   login: (payload) =>
     apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
-  googleAuth: (payload) =>
-    apiFetch('/api/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
   forgotPassword: (email) =>
     apiFetch('/api/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
   resetPassword: (payload) =>
