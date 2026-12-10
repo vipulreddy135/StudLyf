@@ -588,10 +588,10 @@ export function FounderWorkspace({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F8FA] text-[#0E1012]">
+    <div className="flex min-h-screen flex-col bg-[#F8F8FA] text-[#0E1012]">
       {/* Full-Width Balanced Top Header */}
       <header className="sticky top-0 z-30 border-b border-[#DCDCD4] bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex w-[94%] max-w-[1440px] items-center justify-between gap-3 py-3.5">
+        <div className="mx-auto flex w-[96%] max-w-[1600px] items-center justify-between gap-3 py-3.5">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -652,13 +652,13 @@ export function FounderWorkspace({
         )}
       </AnimatePresence>
 
-      {/* Main Enterprise Container (~94% width, max 1440px) */}
-      <div className="mx-auto flex w-[94%] max-w-[1440px] flex-col gap-6 py-6 lg:flex-row lg:items-start lg:gap-7 lg:py-8">
-        <aside className="hidden lg:sticky lg:top-[76px] lg:block lg:w-[260px] lg:shrink-0">
+      {/* Main Enterprise Container (~96% width, max 1600px, full height) */}
+      <div className="mx-auto flex w-[96%] max-w-[1600px] flex-1 flex-col gap-6 py-5 lg:flex-row lg:items-stretch lg:gap-7 lg:py-6">
+        <aside className="hidden lg:sticky lg:top-[76px] lg:block lg:w-[260px] lg:shrink-0 lg:self-start">
           {renderSidebarNav()}
         </aside>
 
-        <main className="min-w-0 flex-1 space-y-6">
+        <main className="flex min-w-0 flex-1 flex-col space-y-5">
           {feedback && (
             <div className="flex items-center gap-2 rounded-xl border border-[#2F3CC8]/30 bg-[#EEF0FC] p-3.5 text-sm font-medium text-[#2530A8]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -703,7 +703,7 @@ export function FounderWorkspace({
                   animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="space-y-6"
+                  className={activeTab === 'ai' ? 'flex flex-1 flex-col' : 'space-y-6'}
                 >
                   {/* 01. OVERVIEW */}
                   {activeTab === 'overview' && (

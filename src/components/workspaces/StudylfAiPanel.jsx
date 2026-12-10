@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
-  AlertCircle,
-  Loader2,
+  Info,
   Send,
   Sparkles,
   Trash2,
@@ -24,6 +24,52 @@ const INVESTOR_SUGGESTED_PROMPTS = [
   'Prepare due diligence questions for this startup.',
 ];
 
+function buildDemoPreviewGuidance(question, startup) {
+  const name = startup?.name || 'Kinetix AI Labs';
+  const sector = startup?.industry || 'AI';
+  const stage = startup?.fundingStage || 'Seed';
+  const q = question.toLowerCase();
+
+  if (q.includes('grant')) {
+    return {
+      text: `Sample Startup Guidance for ${name} (${sector} · ${stage}):`,
+      highlights: [
+        'Startup India Seed Fund Scheme (SISFS) — check approved incubator portals for future cycles.',
+        'NIDHI-PRAYAS (DST) — prototype development support through accredited TBIs.',
+        'Ensure your DPIIT recognition certificate and problem statement are uploaded in Documents.',
+      ],
+    };
+  }
+  if (q.includes('pitch') || q.includes('deck')) {
+    return {
+      text: `Sample Pitch Deck Checklist for ${name}:`,
+      highlights: [
+        'Lead with the quantified problem and 90-day pilot retention metrics.',
+        'Show clear unit economics, target customer segment, and 18-month capital milestones.',
+        'Include a concise competitive wedge slide explaining why your team wins.',
+      ],
+    };
+  }
+  if (q.includes('investor') || q.includes('funding')) {
+    return {
+      text: `Sample Fundraising Guidance for ${name} (${stage}):`,
+      highlights: [
+        'Filter the Investors tab by your current stage and sector thesis before reaching out.',
+        'Attach a 1-page executive summary and updated data-room checklist.',
+        'Track outreach and follow-up tasks directly in Applications and Assignments.',
+      ],
+    };
+  }
+  return {
+    text: `Sample Milestone Guidance for ${name} (${sector} · ${stage}):`,
+    highlights: [
+      'Complete 100% of your Startup Profile so investors and grant reviewers see verified context.',
+      'Shortlist 3–5 aligned angel syndicates or seed funds in the Investors tab.',
+      'Upload your latest pitch deck and financials in the Documents vault.',
+    ],
+  };
+}
+
 export function StudylfAiPanel({
   userRole = 'founder',
   startups = [],
@@ -33,16 +79,49 @@ export function StudylfAiPanel({
   initialApplicationId = '',
   onRefreshWorkspace,
 }) {
+  const shouldReduceMotion = useReducedMotion();
   const [selectedStartupId, setSelectedStartupId] = useState(
     initialStartupId || startups[0]?.id || ''
   );
   const [prompt, setPrompt] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [liveAiStatus, setLiveAiStatus] = useState({ checked: false, configured: false });
+  const [inlineNotice, setInlineNotice] = useState('');
+  const messagesEndRef = useRef(null);
 
   const suggestedPrompts =
     userRole === 'investor' ? INVESTOR_SUGGESTED_PROMPTS : FOUNDER_SUGGESTED_PROMPTS;
+
+  const selectedStartup =
+    startups.find((s) => s.id === selectedStartupId) || startups[0] || null;
+
+  useEffect(() => {
+    let active = true;
+    api
+      .health()
+      .then((res) => {
+        if (!active) return;
+        setLiveAiStatus({
+          checked: true,
+          configured: Boolean(res?.ai?.configured && getStoredToken()),
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+        setLiveAiStatus({ checked: true, configured: false });
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: shouldReduceMotion ? 'auto' : 'smooth',
+      block: 'end',
+    });
+  }, [messages, loading, shouldReduceMotion]);
 
   const sendMessage = async (text) => {
     const clean = (text || prompt).trim();
@@ -57,14 +136,26 @@ export function StudylfAiPanel({
 
     setMessages((prev) => [...prev, userMsg]);
     setPrompt('');
-    setError('');
+    setInlineNotice('');
     setLoading(true);
 
-    if (!getStoredToken()) {
-      setLoading(false);
-      setError(
-        'Live AI responses require an authenticated backend session with GEMINI_API_KEY or OPENAI_API_KEY configured on the server. Connect your API key to enable live AI chat.'
-      );
+    if (!getStoredToken() || !liveAiStatus.configured) {
+      window.setTimeout(() => {
+        const demo = buildDemoPreviewGuidance(clean, selectedStartup);
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-a-${Date.now()}`,
+            role: 'assistant',
+            isDemoPreview: true,
+            text: demo.text,
+            highlights: demo.highlights,
+            provider: 'Demo Preview (Not Live AI)',
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          },
+        ]);
+        setLoading(false);
+      }, shouldReduceMotion ? 0 : 280);
       return;
     }
 
@@ -77,51 +168,59 @@ export function StudylfAiPanel({
         shortlistId: shortlists[0]?.id || null,
       });
 
-      const assistantMsg = {
-        id: `msg-a-${Date.now()}`,
-        role: 'assistant',
-        text: data.summary || data.answer || 'Analysis completed.',
-        highlights: data.highlights || [],
-        provider: data.provider || 'STUDYLF AI',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `msg-a-${Date.now()}`,
+          role: 'assistant',
+          isDemoPreview: false,
+          text: data.summary || data.answer || 'Analysis completed.',
+          highlights: data.highlights || [],
+          provider: data.provider || 'STUDYLF AI',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
       await onRefreshWorkspace?.();
     } catch (err) {
-      setError(
-        err?.message ||
-          'STUDYLF AI is currently unavailable. Verify GEMINI_API_KEY or OPENAI_API_KEY on the server.'
+      setInlineNotice(
+        err?.message || 'Live AI request could not be completed. Showing demo preview mode.'
       );
     } finally {
       setLoading(false);
     }
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage(prompt);
+    }
+  };
+
   return (
-    <div className="space-y-5">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+    <div className="flex flex-1 flex-col gap-4">
+      {/* 3. AI Workspace Header */}
+      <div className="flex flex-col gap-4 border-b border-[#E5E5DF] pb-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-3xl">
           <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#3B49DF] uppercase">
             AI Workspace Assistant
           </span>
           <h1 className="mt-1 font-serif text-[28px] leading-tight text-[#0E1012] sm:text-[32px]">
             STUDYLF AI
           </h1>
-          <p className="mt-1 text-sm text-[#4E5258] sm:text-[15px]">
-            Ask questions about investor readiness, grant matching, pitch decks, and upcoming
-            milestones.
+          <p className="mt-1 text-sm leading-relaxed text-[#4E5258] sm:text-[15px]">
+            Your AI-powered startup assistant for investor readiness, grant discovery, pitch decks
+            and business growth.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           {startups.length > 0 && (
             <select
               value={selectedStartupId}
               onChange={(e) => setSelectedStartupId(e.target.value)}
               aria-label="Select startup context"
-              className="h-10 rounded-lg border border-[#DCDCD4] bg-white px-3 text-xs font-semibold text-[#0E1012]"
+              className="h-10 rounded-xl border border-[#DCDCD4] bg-white px-3.5 text-xs font-semibold text-[#0E1012]"
             >
               {startups.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -136,9 +235,9 @@ export function StudylfAiPanel({
               type="button"
               onClick={() => {
                 setMessages([]);
-                setError('');
+                setInlineNotice('');
               }}
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#DCDCD4] bg-white px-3.5 text-xs font-semibold text-[#4E5258] transition hover:border-[#0E1012] hover:text-[#0E1012]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#DCDCD4] bg-white px-3.5 text-xs font-semibold text-[#4E5258] transition hover:border-[#0E1012] hover:text-[#0E1012]"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Clear Chat</span>
@@ -147,8 +246,35 @@ export function StudylfAiPanel({
         </div>
       </div>
 
-      {/* Suggested Prompts */}
-      <div className="rounded-2xl border border-[#DCDCD4] bg-white p-5">
+      {/* Compact Single Informational Alert (when live AI key/session isn't active) */}
+      {liveAiStatus.checked && !liveAiStatus.configured && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#3B49DF]/20 bg-[#EEF0FC]/70 px-4 py-2.5 text-xs text-[#2530A8]">
+          <div className="flex items-center gap-2">
+            <Info className="h-4 w-4 shrink-0 text-[#3B49DF]" aria-hidden="true" />
+            <span>
+              <strong>Demo Preview Mode:</strong> Interactive sample guidance is active. Configure{' '}
+              <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px]">
+                GEMINI_API_KEY
+              </code>{' '}
+              or{' '}
+              <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px]">
+                OPENAI_API_KEY
+              </code>{' '}
+              on the server for live AI responses.
+            </span>
+          </div>
+        </div>
+      )}
+
+      {inlineNotice && (
+        <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900">
+          <Info className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+          <span>{inlineNotice}</span>
+        </div>
+      )}
+
+      {/* 4. Suggested Questions */}
+      <div className="rounded-2xl border border-[#DCDCD4] bg-white p-4 sm:p-5">
         <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#4E5258] uppercase">
           Suggested Questions
         </p>
@@ -159,101 +285,117 @@ export function StudylfAiPanel({
               type="button"
               disabled={loading}
               onClick={() => sendMessage(q)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCDCD4] bg-[#F8F8FA] px-3.5 py-2 text-xs font-medium text-[#0E1012] transition hover:border-[#3B49DF] hover:bg-[#EEF0FC] hover:text-[#2F3CC8] disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCDCD4] bg-[#F8F8FA] px-3.5 py-2 text-xs font-semibold text-[#0E1012] transition duration-150 hover:-translate-y-0.5 hover:border-[#3B49DF] hover:bg-[#EEF0FC] hover:text-[#2F3CC8] disabled:opacity-50 sm:text-[13px]"
             >
-              <Sparkles className="h-3 w-3 text-[#3B49DF]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#3B49DF]" aria-hidden="true" />
               <span>{q}</span>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Chat Container */}
-      <div className="flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border border-[#DCDCD4] bg-white shadow-xs">
+      {/* 5. Main Flexible Chat Window */}
+      <div className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-2xl border border-[#DCDCD4] bg-white shadow-xs">
         <div className="flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
-          {messages.length === 0 && !loading && !error && (
-            <div className="flex h-full min-h-[240px] flex-col items-center justify-center text-center">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF0FC] text-[#3B49DF]">
-                <Sparkles className="h-6 w-6" aria-hidden="true" />
+          {messages.length === 0 && !loading && (
+            <div className="flex h-full min-h-[260px] flex-col items-center justify-center text-center">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF0FC] text-[#3B49DF]">
+                <Sparkles className="h-7 w-7" aria-hidden="true" />
               </span>
-              <h2 className="mt-3 font-serif text-xl text-[#0E1012]">
+              <h2 className="mt-4 font-serif text-2xl text-[#0E1012]">
                 Start a conversation with STUDYLF AI
               </h2>
-              <p className="mt-1.5 max-w-md text-sm text-[#4E5258]">
-                Select one of the suggested questions above or type your own question below.
+              <p className="mt-1.5 max-w-lg text-sm text-[#4E5258]">
+                Click any suggested question above or type your startup question below. Press{' '}
+                <kbd className="rounded border border-[#DCDCD4] bg-[#F8F8FA] px-1.5 py-0.5 font-mono text-[11px]">
+                  Enter
+                </kbd>{' '}
+                to send or{' '}
+                <kbd className="rounded border border-[#DCDCD4] bg-[#F8F8FA] px-1.5 py-0.5 font-mono text-[11px]">
+                  Shift + Enter
+                </kbd>{' '}
+                for a new line.
               </p>
             </div>
           )}
 
           {messages.map((msg) => (
-            <div
+            <motion.div
               key={msg.id}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[75%] ${
+                className={`max-w-[88%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed sm:max-w-[76%] ${
                   msg.role === 'user'
-                    ? 'bg-[#2F3CC8] text-white'
+                    ? 'bg-gradient-to-r from-[#2F3CC8] to-[#4F46E5] text-white shadow-xs'
                     : 'border border-[#DCDCD4] bg-[#F8F8FA] text-[#0E1012]'
                 }`}
               >
-                <p>{msg.text}</p>
+                {msg.isDemoPreview && (
+                  <span className="mb-1.5 inline-block rounded-full border border-[#3B49DF]/25 bg-[#EEF0FC] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#2F3CC8] uppercase">
+                    Demo Preview · Not Live AI
+                  </span>
+                )}
+                <p className="whitespace-pre-wrap">{msg.text}</p>
                 {msg.highlights?.length > 0 && (
-                  <ul className="mt-2.5 space-y-1 border-t border-[#DCDCD4] pt-2 text-xs text-[#4E5258]">
+                  <ul className="mt-2.5 space-y-1.5 border-t border-[#E2E2DC] pt-2.5 text-xs text-[#4E5258]">
                     {msg.highlights.map((h, i) => (
-                      <li key={i}>• {h}</li>
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B49DF]" />
+                        <span>{h}</span>
+                      </li>
                     ))}
                   </ul>
                 )}
                 <p
-                  className={`mt-1.5 font-mono text-[10px] ${
+                  className={`mt-2 font-mono text-[10px] ${
                     msg.role === 'user' ? 'text-white/75' : 'text-[#6B7280]'
                   }`}
                 >
                   {msg.role === 'user' ? 'You' : msg.provider || 'STUDYLF AI'} · {msg.timestamp}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
 
           {loading && (
-            <div className="flex items-center gap-2 text-xs font-medium text-[#4E5258]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#3B49DF]" />
-              <span>Analyzing your startup context...</span>
+            <div className="flex items-center gap-2.5 rounded-2xl border border-[#DCDCD4] bg-[#F8F8FA] px-4 py-3 text-xs font-medium text-[#4E5258] w-fit">
+              <span className="flex gap-1" aria-hidden="true">
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#3B49DF] [animation-delay:-0.2s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#3B49DF] [animation-delay:-0.1s]" />
+                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#3B49DF]" />
+              </span>
+              <span>Preparing response...</span>
             </div>
           )}
 
-          {error && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed font-medium text-amber-900">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-              <div>
-                <p className="font-semibold">Live AI Service Unavailable</p>
-                <p className="mt-0.5 text-amber-800">{error}</p>
-              </div>
-            </div>
-          )}
+          <div ref={messagesEndRef} />
         </div>
 
-        {/* Chat Input Bar */}
+        {/* 6. Fixed Bottom Chat Input */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             sendMessage(prompt);
           }}
-          className="flex items-center gap-2.5 border-t border-[#DCDCD4] bg-[#FCFCFA] p-4"
+          className="flex items-end gap-3 border-t border-[#DCDCD4] bg-[#FCFCFA] p-3.5 sm:p-4"
         >
-          <input
-            type="text"
+          <textarea
+            rows={1}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Ask STUDYLF AI about investors, grants, or milestones..."
+            onKeyDown={handleKeyDown}
+            placeholder="Ask STUDYLF AI about investors, grants, pitch decks, or milestones..."
             aria-label="Ask STUDYLF AI"
-            className="h-11 flex-1 rounded-xl border border-[#DCDCD4] bg-white px-4 text-sm text-[#0E1012] placeholder:text-[#6B7280] focus:border-[#3B49DF] focus:outline-none"
+            className="max-h-36 min-h-[46px] flex-1 resize-y rounded-xl border border-[#DCDCD4] bg-white px-4 py-2.5 text-sm text-[#0E1012] placeholder:text-[#6B7280] focus:border-[#3B49DF] focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading || !prompt.trim()}
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#0E1012] px-5 text-sm font-semibold text-white transition hover:bg-[#3B49DF] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-[46px] shrink-0 items-center gap-2 rounded-xl bg-[#0E1012] px-5 text-sm font-semibold text-white transition hover:bg-[#3B49DF] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <span>Send</span>
             <Send className="h-4 w-4" aria-hidden="true" />
